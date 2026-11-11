@@ -12,7 +12,7 @@ from .errors import StudyError
 ROOT = Path(__file__).resolve().parent.parent  # the project folder
 DEFAULT_CONFIG = ROOT / "config.yaml"
 
-REQUIRED_KEYS = ["paths", "seeds", "tuning", "limits", "splits", "models", "baselines", "domains"]
+REQUIRED_KEYS = ["paths", "seeds", "tuning", "stats", "limits", "splits", "models", "baselines", "domains"]
 
 
 def load_config(path: Path | str = DEFAULT_CONFIG, quick: bool = False) -> dict:

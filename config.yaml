@@ -18,6 +18,10 @@ tuning:
   cv_folds: 5        # folds of the inner cross-validation used to pick the best
   n_jobs: -1         # CPU cores to use (-1 = all)
 
+# README rule: differences are only called real after a statistical test.
+stats:
+  alpha: 0.05   # a result is "significant" when its p-value is below this
+
 # Safety limits that keep run time finite. They apply to every dataset.
 limits:
   # An SVM with a linear kernel and a large C can grind for minutes on noisy
@@ -92,6 +96,9 @@ domains:
     #    well but label every patient healthy (recall 0). See DECISIONS.md.
     metrics: [recall, roc_auc]
     tune_on: f1
+    # The metric used to RANK models in the statistics. ROC-AUC, because recall
+    # on its own can be inflated by simply calling more patients sick.
+    primary_metric: roc_auc
     datasets:
       heart_disease:
         url: https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data

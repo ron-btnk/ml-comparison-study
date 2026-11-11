@@ -4,6 +4,9 @@
     python run.py all              run every domain in config.yaml
     python run.py medical --quick  fast smoke test (small budget, not for reporting)
     python run.py leakage          data-leakage checks on the market datasets
+    python run.py stats            Friedman + post-hoc tests, saved as one JSON file
+    python run.py charts           charts with error bars (docs/charts/)
+    python run.py methods          a picture of how each of the 7 methods works (docs/methods/)
     python run.py list             show what is configured
 """
 
@@ -68,8 +71,37 @@ def step_leakage(cfg: dict) -> None:
         print("  No sign of leakage. What was checked is listed at the top of mlstudy/leakage.py.")
 
 
+def step_stats(cfg: dict) -> None:
+    from mlstudy.stats import clean_nans, compute_stats, save_stats, stats_text
+    print("\n=== Statistics ===")
+    stats = clean_nans(compute_stats(cfg, quick=cfg["quick"]))
+    path = save_stats(stats, cfg)
+    print("  Result files used: " + ", ".join(stats["result_files"].values()))
+    missing = [d for d in cfg["domains"] if d not in stats["result_files"]]
+    if missing:
+        print(f"  NOTE: no results yet for {', '.join(missing)}. Run them and repeat this step.")
+    print(stats_text(stats))
+    print(f"\n  Saved: {path.relative_to(path.parent.parent)}")
+
+
+def step_charts(cfg: dict) -> None:
+    from mlstudy.charts import draw_charts
+    from mlstudy.stats import latest_stats
+    print("\n=== Charts ===")
+    stats, path = latest_stats(cfg, quick=cfg["quick"])
+    print(f"  Drawing from {path.name}")
+    draw_charts(stats, cfg)
+
+
+def step_methods(cfg: dict) -> None:
+    from mlstudy.methods import draw_all
+    print("\n=== How each method works (pictures) ===")
+    draw_all()
+    print("  Each picture is drawn by the visualise() function in that method's file in mlstudy/methods/.")
+
+
 # Steps that are not domains. Each takes the loaded config.
-STEPS = {"leakage": step_leakage}
+STEPS = {"leakage": step_leakage, "stats": step_stats, "charts": step_charts, "methods": step_methods}
 
 
 def show_list(cfg: dict) -> None:

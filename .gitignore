@@ -15,3 +15,9 @@ data/*
 
 # Quick smoke-test results are throwaway and never reported.
 results/*_quick_*
+
+# Charts and statistics from quick smoke tests are throwaway too.
+docs/charts_quick/
+
+# Trained LLM checkpoints are large and are rebuilt by training.
+models/
