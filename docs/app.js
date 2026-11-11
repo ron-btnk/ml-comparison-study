@@ -104,7 +104,7 @@ function reportBlock(entry, llmText) {
   // If the small language model wrote a text that passed the number check, show
   // it; the fixed template text is always available as the fallback.
   const text = llmText || entry.text;
-  const src = llmText ? "Written by the study's own small language model. Numbers verified against the statistics."
+  const src = llmText ? "Written by RonGPT, the study's own small language model. Numbers, names and verdict verified against the statistics."
                       : "Template text. Numbers verified against the statistics.";
   return h("p", { class: "report" }, text, h("span", { class: "src" }, src));
 }
@@ -222,6 +222,7 @@ function start() {
     b.addEventListener("click", () => show(id));
     tabs.append(b);
   }
+  tabs.append(h("a", { href: "rongpt.html" }, "Ask RonGPT →"));
   tabs.append(h("a", { href: "how-it-works.html" }, "How it works →"));
 
   const st = S.stats.settings;

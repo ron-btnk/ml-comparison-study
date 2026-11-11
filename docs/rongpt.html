@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask RonGPT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Ask RonGPT</h1>
+    <p class="sub">Questions about the experiment, answered from its own records.</p>
+    <nav class="tabs">
+      <a href="index.html">← Results</a>
+      <a href="how-it-works.html">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="small" id="kb-note" style="margin-top:18px"></p>
+
+    <section class="card chat-card">
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="ask" class="ask" autocomplete="off">
+        <input id="q" type="text" placeholder="e.g. How did the SVM do on heart disease?" aria-label="Your question">
+        <button type="submit">Ask</button>
+      </form>
+      <div id="suggest" class="chips" aria-label="Example questions"></div>
+    </section>
+
+    <h2>How RonGPT answers</h2>
+    <ol class="steps">
+      <li><b>Everything is written down first.</b> Python turns the whole experiment into a few hundred small fact
+        cards: every score of every model on every dataset, every setting, every statistical test, every decision
+        and rule, and an explanation of every method and concept.</li>
+      <li><b>Numbers are checked.</b> Each card built from computed results is verified: a card containing a
+        number that is not in the statistics is rejected and the build stops.</li>
+      <li><b>Your question is matched to cards.</b> Nicknames are expanded (KNN, SVM, AUC), the datasets and
+        methods you name are spotted, and each card is scored by the words it shares with your question. Rare
+        words count more than common ones.</li>
+      <li><b>The best card answers.</b> If no card fits well enough, RonGPT says it does not know. It never
+        makes up a result.</li>
+    </ol>
+    <p class="small">Why not let a neural network answer freely? A model small enough to train on a laptop cannot
+      store hundreds of exact scores in its weights. Asked for one, it would write a plausible-looking number.
+      Keeping the facts outside the model, and using the model only for wording, is how the answers stay true.
+      The same idea, at a much larger scale, is called retrieval-augmented generation.</p>
+  </main>
+
+  <footer><p>This is a learning and research project. Nothing here is medical or financial advice, and no real money is involved.</p></footer>
+
+  <script src="data/knowledge.js"></script>
+  <script src="rongpt.js"></script>
+</body>
+</html>
