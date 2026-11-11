@@ -88,6 +88,7 @@ markets:
 # cross-validated search optimises (defaults to the first metric listed).
 domains:
   medical:
+    title: Medical diagnosis
     # Recall = share of sick patients the model finds. ROC-AUC = how well it
     # ranks sick above healthy. These two are what we REPORT.
     # Tuning uses F1 (balance of recall and precision), because:
@@ -108,6 +109,7 @@ domains:
         url: https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv
 
   daytoday:
+    title: Day-to-day predictions
     datasets:
       house_prices:
         url: https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv
@@ -124,6 +126,7 @@ domains:
         metrics: [f1]
 
   games:
+    title: Games
     # Settings of the simulated ping pong game (see mlstudy/pingpong.py).
     simulation:
       seed: 0
@@ -147,6 +150,7 @@ domains:
 
   # Next-day direction, one dataset per ticker in the `markets` lists above.
   markets_short:
+    title: Markets, next day
     market: short            # tells the code to build the dataset list from `markets`
     # Ten years of daily rows (about 2,500 per ticker). The full history since
     # 2004 would more than double the run time of this, the slowest domain.
@@ -157,6 +161,7 @@ domains:
   # 3, 6 and 12 month direction. All tickers are pooled per horizon, with
   # NON-overlapping windows (see mlstudy/loaders/markets.py for why).
   markets_long:
+    title: Markets, 3 to 12 months
     market: long
     metrics: [accuracy, net_return]
     tune_on: accuracy

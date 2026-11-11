@@ -7,6 +7,8 @@
     python run.py stats            Friedman + post-hoc tests, saved as one JSON file
     python run.py charts           charts with error bars (docs/charts/)
     python run.py methods          a picture of how each of the 7 methods works (docs/methods/)
+    python run.py dashboard        write the report and the data for the website in docs/
+    python run.py finish           stats + charts + methods + leakage + dashboard, in one go
     python run.py list             show what is configured
 """
 
@@ -100,8 +102,22 @@ def step_methods(cfg: dict) -> None:
     print("  Each picture is drawn by the visualise() function in that method's file in mlstudy/methods/.")
 
 
+def step_dashboard(cfg: dict) -> None:
+    from mlstudy.dashboard import build_dashboard
+    print("\n=== Report and dashboard ===")
+    index = build_dashboard(cfg)
+    print(f"  Open this file in your browser:  {index}")
+
+
+def step_finish(cfg: dict) -> None:
+    """Everything that comes after the experiments, in the right order."""
+    for step in (step_stats, step_charts, step_methods, step_leakage, step_dashboard):
+        step(cfg)
+
+
 # Steps that are not domains. Each takes the loaded config.
-STEPS = {"leakage": step_leakage, "stats": step_stats, "charts": step_charts, "methods": step_methods}
+STEPS = {"leakage": step_leakage, "stats": step_stats, "charts": step_charts, "methods": step_methods,
+         "dashboard": step_dashboard, "finish": step_finish}
 
 
 def show_list(cfg: dict) -> None:

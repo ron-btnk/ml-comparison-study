@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the study works</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>How the study works</h1>
+    <p class="sub">A slightly simplified picture of what the code does, step by step.</p>
+    <nav class="tabs"><a href="index.html">← Back to the results</a></nav>
+  </header>
+
+  <main>
+    <h2>1. One experiment, start to finish</h2>
+    <p>Every model on every dataset goes through exactly the same steps. That sameness is what makes the
+      comparison fair: the only thing that changes between two rows of a leaderboard is the method.</p>
+    <section class="card">
+      <svg class="diagram" viewBox="0 0 980 250" role="img"
+           aria-label="Flow: dataset, split into train and test, tune on train, score once on test, repeat over seeds, statistics, report">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#898781"/></marker></defs>
+        <!-- row 1 -->
+        <rect class="box" x="10" y="20" width="150" height="64" rx="8"/>
+        <text x="85" y="46" text-anchor="middle">Dataset</text>
+        <text class="soft" x="85" y="66" text-anchor="middle">loader → X, y</text>
+        <path class="arrow" d="M160 52 H196" marker-end="url(#ah)"/>
+        <rect class="box" x="200" y="20" width="170" height="64" rx="8"/>
+        <text x="285" y="46" text-anchor="middle">Split</text>
+        <text class="soft" x="285" y="66" text-anchor="middle">train part · test part</text>
+        <path class="arrow" d="M370 52 H406" marker-end="url(#ah)"/>
+        <rect class="box" x="410" y="20" width="190" height="64" rx="8"/>
+        <text x="505" y="46" text-anchor="middle">Tune on the train part</text>
+        <text class="soft" x="505" y="66" text-anchor="middle">20 settings, cross-validated</text>
+        <path class="arrow" d="M600 52 H636" marker-end="url(#ah)"/>
+        <rect class="box" x="640" y="20" width="170" height="64" rx="8"/>
+        <text x="725" y="46" text-anchor="middle">Score on the test part</text>
+        <text class="soft" x="725" y="66" text-anchor="middle">once, never before</text>
+        <path class="arrow" d="M810 52 H846" marker-end="url(#ah)"/>
+        <rect class="box" x="850" y="20" width="120" height="64" rx="8"/>
+        <text x="910" y="46" text-anchor="middle">Result row</text>
+        <text class="soft" x="910" y="66" text-anchor="middle">saved to CSV</text>
+        <!-- baselines branch -->
+        <path class="arrow" d="M285 84 V128 H636" marker-end="url(#ah)"/>
+        <rect class="box" x="640" y="100" width="170" height="56" rx="8"/>
+        <text x="725" y="124" text-anchor="middle">Baselines</text>
+        <text class="soft" x="725" y="143" text-anchor="middle">no learning, same test part</text>
+        <path class="arrow" d="M810 128 H910 V88" marker-end="url(#ah)"/>
+        <!-- repeat + stats -->
+        <text class="soft" x="490" y="186" text-anchor="middle">repeated for 5 seeds × 7 models × every dataset</text>
+        <path class="arrow" d="M910 84 V214 H660" marker-end="url(#ah)"/>
+        <rect class="box" x="450" y="194" width="206" height="44" rx="8"/>
+        <text x="553" y="221" text-anchor="middle">Statistics (Friedman, post-hoc)</text>
+        <path class="arrow" d="M450 216 H414" marker-end="url(#ah)"/>
+        <rect class="box" x="200" y="194" width="210" height="44" rx="8"/>
+        <text x="305" y="221" text-anchor="middle">Report, numbers verified</text>
+        <path class="arrow" d="M200 216 H164" marker-end="url(#ah)"/>
+        <rect class="box" x="10" y="194" width="150" height="44" rx="8"/>
+        <text x="85" y="221" text-anchor="middle">This dashboard</text>
+      </svg>
+    </section>
+
+    <h2>2. Why the data is split twice</h2>
+    <p>A model can score well on rows it has already seen simply by memorising them. So the score that
+      counts is measured on rows it has never seen. Choosing the best settings is also a kind of learning,
+      so that choice is made inside the training part, by splitting it again.</p>
+    <section class="card">
+      <svg class="diagram" viewBox="0 0 980 200" role="img" aria-label="Outer split into train and test; inner five-fold cross-validation on the train part">
+        <text x="10" y="22">All rows</text>
+        <rect class="train" x="150" y="8" width="640" height="20" rx="3"/>
+        <rect class="test" x="794" y="8" width="176" height="20" rx="3"/>
+        <text class="soft" x="470" y="46" text-anchor="middle">train part (80%)</text>
+        <text class="soft" x="882" y="46" text-anchor="middle">test part (20%), locked away</text>
+        <text x="10" y="84">Tuning, fold 1</text>
+        <text x="10" y="110">Tuning, fold 2</text>
+        <text x="10" y="136">Tuning, fold 3</text>
+        <text x="10" y="162">Tuning, fold 4</text>
+        <text x="10" y="188">Tuning, fold 5</text>
+        <g id="folds"></g>
+        <rect class="unused" x="794" y="70" width="176" height="124" rx="3"/>
+        <text class="soft" x="882" y="136" text-anchor="middle">not touched during tuning</text>
+      </svg>
+      <p class="small">Blue = used to fit. Orange = used to check. Each of the 20 candidate settings is fitted five
+        times, checked on a different fifth each time, and the setting with the best average wins. Only then
+        is the winner scored once on the locked test part.</p>
+    </section>
+
+    <h2>3. Time-ordered data: walk-forward</h2>
+    <p>For markets and bike demand, rows are days in order. Shuffling them would let a model train on
+      next month to predict last week. So the split always moves forward in time, and a small gap is left
+      wherever a training answer would otherwise still be "in the future" at test time.</p>
+    <section class="card">
+      <svg class="diagram" viewBox="0 0 980 190" role="img" aria-label="Five expanding walk-forward folds with a gap before each test block">
+        <g id="wf"></g>
+        <text class="soft" x="150" y="182">past</text>
+        <text class="soft" x="970" y="182" text-anchor="end">future →</text>
+      </svg>
+      <p class="small">Blue = training rows, grey = the gap, orange = the test block. The training window grows;
+        the test block is always later than everything the model has seen.</p>
+    </section>
+
+    <h2>4. Try one method yourself: k-nearest neighbours</h2>
+    <p>This is a working miniature of the method in <code>mlstudy/methods/k_nearest_neighbours.py</code>. Move
+      the pointer (or tap) anywhere: the model finds the <i>k</i> closest known points and lets them vote.
+      The background shows the vote's result for every spot at once.</p>
+    <section class="card demo">
+      <label>k = <b id="kval">5</b> &nbsp; <input id="k" type="range" min="1" max="41" step="2" value="5" aria-label="number of neighbours"></label>
+      <canvas id="knn" width="700" height="500" aria-label="Interactive nearest-neighbour demonstration"></canvas>
+      <p class="small" id="vote">Move over the picture to see a prediction.</p>
+      <p class="small">With k = 1 the model copies its single nearest point, so every stray point gets its own
+        island (overfitting). With a very large k distant points outvote local detail (underfitting).
+        The study lets cross-validation choose k.</p>
+    </section>
+
+    <h2>5. From scores to a verdict</h2>
+    <ol class="steps">
+      <li><b>Rank.</b> On each dataset the methods are ranked: 1 for the best score, 2 for the next, and so on.
+        Ranks make an error in dollars and an accuracy between 0 and 1 comparable.</li>
+      <li><b>Friedman test.</b> If the methods were equally good, their average ranks would be about equal.
+        The test asks whether they differ by more than chance would produce.</li>
+      <li><b>Post-hoc test.</b> Only if the Friedman test says "yes" do we ask which pairs differ. Two methods
+        differ when their average ranks are further apart than the critical difference.</li>
+      <li><b>Baselines.</b> Separately, on every dataset the best model is tested against the best baseline.
+        A model that cannot beat "always guess the majority" has not learned anything useful.</li>
+      <li><b>Report.</b> Sentences are filled with the computed numbers, and a checker rejects any text that
+        contains a number not found in the statistics.</li>
+    </ol>
+
+    <div id="llm-section"></div>
+  </main>
+
+  <footer><p>This is a learning and research project. Nothing here is medical or financial advice, and no real money is involved.</p></footer>
+
+  <script src="data/llm-trace.js" onerror="void 0"></script>
+  <script src="how.js"></script>
+</body>
+</html>
