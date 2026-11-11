@@ -52,7 +52,97 @@ baselines:
   - same_as_yesterday
   - random
 
-# Datasets are added here phase by phase. Each entry names a loader function
+# ---------------------------------------------------------------------------
+# MARKETS. Paper study only: nothing here places orders or uses real money.
+# To study other assets, edit the two lists below (see HOWTO.md).
+#   stocks: Yahoo Finance symbols, e.g. AAPL, MSFT, JPM, KO
+#   forex:  currency pairs end in "=X", e.g. EURUSD=X
+# ---------------------------------------------------------------------------
+markets:
+  stocks: [AAPL, MSFT, JPM]
+  forex: ["EURUSD=X", "GBPUSD=X", "USDJPY=X"]
+  # Fixed dates, so a re-run years from now uses the same prices.
+  # Yahoo's forex history starts around 2004.
+  start: "2004-01-01"
+  end: "2025-12-31"
+  # Cost of one trade in basis points (1 bp = 0.01% of the amount traded).
+  cost_bps: {stocks: 5, forex: 1}
+  # README rule: "Suspiciously good market results are checked for data leakage
+  # first." Any market accuracy above these is flagged by `python run.py leakage`.
+  suspicious_accuracy: {short: 0.56, long: 0.75}
+
+# Each dataset entry names a loader function Each entry names a loader function
 # in mlstudy/loaders/ plus the metrics to report. `tune_on` is the metric the
 # cross-validated search optimises (defaults to the first metric listed).
-domains: {}
+domains:
+  medical:
+    # Recall = share of sick patients the model finds. ROC-AUC = how well it
+    # ranks sick above healthy. These two are what we REPORT.
+    # Tuning uses F1 (balance of recall and precision), because:
+    #  - tuning on recall alone rewards calling everyone sick (recall 1.0, useless)
+    #  - tuning on ROC-AUC was tried first and picked settings that rank patients
+    #    well but label every patient healthy (recall 0). See DECISIONS.md.
+    metrics: [recall, roc_auc]
+    tune_on: f1
+    datasets:
+      heart_disease:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data
+      breast_cancer:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data
+      diabetes:
+        url: https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv
+
+  daytoday:
+    datasets:
+      house_prices:
+        url: https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv
+        metrics: [rmse]      # in dollars
+        # 20,640 rows would take the SVM hours. A fixed random subset keeps the
+        # run practical. Every model gets the same rows.
+        max_rows: 4000
+        max_rows_seed: 0
+      bike_share:
+        url: https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
+        metrics: [rmse]      # in bikes rented per day
+      spam:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/spambase/spambase.data
+        metrics: [f1]
+
+  games:
+    # Settings of the simulated ping pong game (see mlstudy/pingpong.py).
+    simulation:
+      seed: 0
+      n_samples: 4000
+      width: 1.0             # court size (arbitrary units)
+      height: 1.0
+      min_speed: 0.5
+      max_speed: 1.5
+      max_angle_deg: 70      # steepest ball direction, measured from horizontal
+      away_fraction: 0.3     # share of moments where the ball flies away from the paddle
+      dead_zone: 0.05        # paddle "stays" when it is this close to its target
+      sensor_noise: 0.02     # measurement error, as a fraction of court size / top speed
+    datasets:
+      tic_tac_toe:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/tic-tac-toe/tic-tac-toe.data
+        metrics: [accuracy]
+      pingpong_mechanics:
+        metrics: [rmse]      # error of the predicted landing height, in court heights
+      pingpong_strategy:
+        metrics: [accuracy]
+
+  # Next-day direction, one dataset per ticker in the `markets` lists above.
+  markets_short:
+    market: short            # tells the code to build the dataset list from `markets`
+    metrics: [accuracy, net_return]   # net_return = yearly return after costs
+    tune_on: accuracy
+
+  # 3, 6 and 12 month direction. All tickers are pooled per horizon, with
+  # NON-overlapping windows (see mlstudy/loaders/markets.py for why).
+  markets_long:
+    market: long
+    metrics: [accuracy, net_return]
+    tune_on: accuracy
+    datasets:
+      long_3m:  {horizon_days: 63}
+      long_6m:  {horizon_days: 126}
+      long_12m: {horizon_days: 252}

@@ -81,10 +81,11 @@ def summary_text(df: pd.DataFrame) -> str:
             for m in metrics:
                 r = block[(block["model"] == model) & (block["metric"] == m)]
                 if r.empty or pd.isna(r["mean"].iloc[0]):
-                    cells += f"{'n/a':>20}"
+                    cells += f"{'n/a':>13}{'':7}"
                 else:
                     star = "*" if best.get(m) == model else " "
-                    cells += f"{r['mean'].iloc[0]:>11.3f} ± {r['std'].iloc[0]:<5.3f}{star}"
+                    # "+/-" rather than the ± sign, which the Windows console can garble.
+                    cells += f"{r['mean'].iloc[0]:>9.3f} +/- {r['std'].iloc[0]:<5.3f}{star}"
             label = f"[baseline] {model}" if kind == "baseline" else model
             lines.append(f"  {label:<22}{cells}")
         # Honest one-liner: does the best model actually beat the best baseline?
@@ -100,6 +101,6 @@ def summary_text(df: pd.DataFrame) -> str:
             beats = best_model > best_base if hib else best_model < best_base
             verdict = "beats" if beats else "does NOT beat"
             lines.append(f"    {m}: best model ({best[m]}, {best_model:.3f}) {verdict} the best baseline ({best_base:.3f})")
-    lines.append("\n  * = best model for that metric. Values are mean ± std over seeds.")
+    lines.append("\n  * = best model for that metric. Values are mean +/- std over seeds.")
     lines.append("  Whether a difference is real is decided by the statistical tests (python run.py stats), not by this table.")
     return "\n".join(lines)

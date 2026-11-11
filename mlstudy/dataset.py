@@ -75,6 +75,15 @@ class Dataset:
                 "The loader should one-hot encode text columns (pd.get_dummies).",
             )
 
+    def take(self, positions) -> "Dataset":
+        """A new Dataset holding only the given rows (order preserved)."""
+        return Dataset(
+            self.name, self.X.iloc[positions], self.y.iloc[positions], self.task, self.split,
+            y_prev=None if self.y_prev is None else self.y_prev.iloc[positions],
+            always_class=self.always_class, gap=self.gap,
+            extra=None if self.extra is None else self.extra.iloc[positions],
+        )
+
     @property
     def n_classes(self) -> int | None:
         return int(self.y.nunique()) if self.task == "classification" else None

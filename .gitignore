@@ -12,3 +12,6 @@ data/*
 # These patterns are a safety net in case one ever appears.
 .env
 *.key
+
+# Quick smoke-test results are throwaway and never reported.
+results/*_quick_*

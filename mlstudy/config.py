@@ -45,6 +45,8 @@ def load_config(path: Path | str = DEFAULT_CONFIG, quick: bool = False) -> dict:
         )
     cfg["domains"] = cfg["domains"] or {}
 
+    _expand_markets(cfg)
+
     q = cfg.get("quick") or {}
     if quick:
         # Quick mode only shrinks the amount of work. The method stays the same.
@@ -53,6 +55,34 @@ def load_config(path: Path | str = DEFAULT_CONFIG, quick: bool = False) -> dict:
         cfg["tuning"]["cv_folds"] = q.get("cv_folds", 3)
     cfg["quick"] = bool(quick)  # from here on, just a flag: was this a quick run?
     return cfg
+
+
+def _expand_markets(cfg: dict) -> None:
+    """Market domains take their tickers, dates and costs from the single
+    `markets` section, so tickers are chosen in exactly one place."""
+    for name, dom in cfg["domains"].items():
+        kind = (dom or {}).get("market")
+        if not kind:
+            continue
+        m = cfg.get("markets")
+        if not m or not (m.get("stocks") or m.get("forex")):
+            raise StudyError(
+                f"Domain '{name}' needs tickers, but the 'markets' section of config.yaml lists none.",
+                "Add e.g.  stocks: [AAPL, MSFT, JPM]  under 'markets'.",
+            )
+        tickers = list(m.get("stocks") or []) + list(m.get("forex") or [])
+        if any(not isinstance(t, str) for t in tickers):
+            raise StudyError("Every ticker in config.yaml must be text.", 'Put quotes around it, e.g. "EURUSD=X".')
+        dom.update({"start": str(m["start"]), "end": str(m["end"]), "cost_bps": m["cost_bps"],
+                    "stocks": list(m.get("stocks") or []), "forex": list(m.get("forex") or [])})
+        if kind == "short":
+            dom["loader"] = "market_short"
+            dom["datasets"] = {t: {"ticker": t} for t in tickers}
+        elif kind == "long":
+            dom["loader"] = "market_long"
+        else:
+            raise StudyError(f"Domain '{name}': market must be 'short' or 'long', not '{kind}'.",
+                             "Fix the 'market:' line of that domain in config.yaml.")
 
 
 def dataset_settings(cfg: dict, domain: str, name: str) -> dict:

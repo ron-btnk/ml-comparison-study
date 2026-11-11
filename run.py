@@ -69,6 +69,8 @@ def main(argv=None) -> int:
     parser.add_argument("--quick", action="store_true", help="small budget smoke test")
     parser.add_argument("--config", default=None, help="path to another config file")
     args = parser.parse_args(argv)
+    # Show each progress line immediately, even when output goes to a file.
+    sys.stdout.reconfigure(line_buffering=True)
     try:
         cfg = load_config(args.config, quick=args.quick) if args.config else load_config(quick=args.quick)
         if args.step == "list":

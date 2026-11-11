@@ -49,7 +49,33 @@ def _rmse(y, p, s, extra):
     return float(np.sqrt(skm.mean_squared_error(y, p)))
 
 
+def _net_return(y, p, s, extra):
+    """Yearly return, after trading costs, of the simplest possible strategy:
+    hold the asset for the next period when the model says "up", hold cash
+    otherwise. Paper arithmetic only: no orders, no real money.
+
+    A cost is charged every time the position changes (buying or selling), so a
+    model that flips its mind daily pays for it. "Always up" is buy-and-hold:
+    it pays once.
+    """
+    if extra is None:
+        raise StudyError("The metric 'net_return' only works on market datasets.",
+                         "Remove net_return from that dataset's metrics in config.yaml.")
+    position = (np.asarray(p) == 1).astype(float)
+    net = np.zeros(len(position))
+    assets = extra["asset"].to_numpy()
+    fwd, cost = extra["fwd_return"].to_numpy(), extra["cost"].to_numpy()
+    for a in np.unique(assets):                  # pooled datasets hold several assets
+        rows = np.flatnonzero(assets == a)       # this asset's rows, already in date order
+        trades = np.abs(np.diff(position[rows], prepend=0.0))   # every test block starts in cash
+        net[rows] = position[rows] * fwd[rows] - trades * cost[rows]
+    # Average return per period, scaled to one year so that daily and yearly
+    # horizons can be compared.
+    return float(net.mean() * extra["periods_per_year"].iloc[0])
+
+
 METRICS: dict[str, Metric] = {
+    "net_return": Metric(_net_return, True, "classification", None),
     "accuracy": Metric(lambda y, p, s, e: skm.accuracy_score(y, p), True, "classification", "accuracy"),
     "recall": Metric(_recall, True, "classification", "recall_macro"),
     "f1": Metric(_f1, True, "classification", "f1_macro"),

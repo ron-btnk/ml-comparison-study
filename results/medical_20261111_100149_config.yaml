@@ -1,0 +1,85 @@
+paths:
+  data_dir: data
+  results_dir: results
+  docs_dir: docs
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+tuning:
+  n_candidates: 20
+  cv_folds: 5
+  n_jobs: -1
+quick: false
+splits:
+  shuffle:
+    test_size: 0.2
+  walk_forward:
+    n_folds: 5
+    min_train_fraction: 0.5
+models:
+- linear_regression
+- logistic_regression
+- knn
+- svm
+- decision_tree
+- random_forest
+- gradient_boosting
+baselines:
+- majority
+- same_as_yesterday
+- random
+domains:
+  medical:
+    metrics:
+    - recall
+    - roc_auc
+    tune_on: f1
+    datasets:
+      heart_disease:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data
+      breast_cancer:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data
+      diabetes:
+        url: https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv
+  daytoday:
+    datasets:
+      house_prices:
+        url: https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv
+        metrics:
+        - rmse
+        max_rows: 4000
+        max_rows_seed: 0
+      bike_share:
+        url: https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
+        metrics:
+        - rmse
+      spam:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/spambase/spambase.data
+        metrics:
+        - f1
+  games:
+    simulation:
+      seed: 0
+      n_samples: 4000
+      width: 1.0
+      height: 1.0
+      min_speed: 0.5
+      max_speed: 1.5
+      max_angle_deg: 70
+      away_fraction: 0.3
+      dead_zone: 0.05
+      sensor_noise: 0.02
+    datasets:
+      tic_tac_toe:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/tic-tac-toe/tic-tac-toe.data
+        metrics:
+        - accuracy
+      pingpong_mechanics:
+        metrics:
+        - rmse
+      pingpong_strategy:
+        metrics:
+        - accuracy
