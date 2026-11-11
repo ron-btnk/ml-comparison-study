@@ -51,3 +51,76 @@ Status
 Disclaimer
 
 This is a learning and research project. Nothing here is medical or financial advice, and no real money is involved.
+
+---
+
+Everything below was added while building the project. The plan above is unchanged.
+
+## SETUP (Windows, PowerShell)
+
+You need Python 3.11 or newer (`python --version`). Open PowerShell in the project folder, then:
+
+```powershell
+# 1. Create a private Python environment for this project (once)
+python -m venv .venv
+
+# 2. Activate it (every time you open a new PowerShell window)
+.\.venv\Scripts\Activate.ps1
+
+# 3. Install the libraries (once; takes a few minutes)
+pip install -r requirements.txt
+
+# 4. Check that everything works (under a minute)
+pytest -q
+
+# 5. Run a fast smoke test of one domain, then look at the result table
+python run.py medical --quick
+```
+
+If step 2 says scripts are disabled, run this once in the same window and try again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process RemoteSigned
+```
+
+The very first time Python loads the freshly installed libraries it can take several minutes
+with no output (Windows scans the new files). Later runs start in seconds.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `python run.py list` | Show the configured models, baselines, seeds and datasets |
+| `python run.py medical` | Run one domain (`medical`, `daytoday`, `games`, `markets_short`, `markets_long`) |
+| `python run.py all` | Run every domain. Takes hours; results are saved domain by domain |
+| `python run.py <domain> --quick` | Small-budget smoke test. Never used for reporting |
+| `python run.py leakage` | Data-leakage checks on the market datasets |
+| `python run.py stats` | Friedman and post-hoc tests, saved as `results/stats_<time>.json` |
+| `python run.py charts` | Charts with error bars in `docs/charts/` |
+| `python run.py methods` | A picture of how each method works in `docs/methods/` |
+| `python run.py dashboard` | Write the verified report and the website data in `docs/` |
+| `python run.py finish` | `stats`, `charts`, `methods`, `leakage` and `dashboard` in one go |
+| `pytest -q` | Quick tests |
+
+Then open `docs/index.html` in a browser.
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `config.yaml` | Every setting: datasets, tickers, models, metrics, seeds, tuning budget |
+| `run.py` | The single entry point |
+| `mlstudy/methods/` | One file per method: explanation, the `MODEL` definition, a `visualise()` picture |
+| `mlstudy/loaders/` | One small loader per dataset, all returning the same `Dataset` format |
+| `mlstudy/evaluate.py` | The shared evaluation loop used by every model on every dataset |
+| `mlstudy/splits.py`, `baselines.py`, `metrics.py` | Train/test splitting, baselines, metrics |
+| `mlstudy/leakage.py`, `stats.py`, `charts.py`, `report.py`, `dashboard.py` | Leakage checks, statistics, charts, verified report, website data |
+| `src/llm/` | The small language model trained from scratch (see `docs/LLM.md`) |
+| `data/` | Downloaded datasets (not in git; re-created by the code) |
+| `results/` | Timestamped result files. Old files are never overwritten |
+| `docs/` | The static dashboard (GitHub Pages serves this folder) |
+| `tests/` | Quick tests |
+| `HOWTO.md` | The few steps only you can do, with exact commands |
+| `DECISIONS.md` | Every judgment call the plan left open, and every change made after seeing a result |
+
+No API keys, accounts or external AI services are used anywhere in this project.
