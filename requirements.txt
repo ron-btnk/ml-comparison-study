@@ -1,0 +1,14 @@
+# Install with:  pip install -r requirements.txt
+# Lower bounds only, so pip can pick versions that work with your Python.
+# The exact versions used for the published results are in requirements-lock.txt.
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+xgboost>=2.1          # gradient boosting
+pyyaml>=6.0           # reads config.yaml
+pyarrow>=16.0         # Parquet files in data/
+yfinance>=0.2.50      # market prices (free, no account needed)
+matplotlib>=3.9       # charts
+scikit-posthocs>=0.9  # Nemenyi post-hoc test after Friedman
+pytest>=8.0           # quick tests

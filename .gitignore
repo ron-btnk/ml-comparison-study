@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded datasets are re-created by the code, so they are not committed.
+data/*
+!data/.gitkeep
+
+# No secrets exist in this project (no API keys, no external services).
+# These patterns are a safety net in case one ever appears.
+.env
+*.key

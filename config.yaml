@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# config.yaml: every setting of the study lives here, not in the code.
+# Change a value, re-run, and a NEW timestamped results file is written
+# (old results are never overwritten).
+# ---------------------------------------------------------------------------
+
+paths:
+  data_dir: data          # downloaded datasets (CSV / Parquet)
+  results_dir: results    # timestamped result CSVs
+  docs_dir: docs          # static dashboard (GitHub Pages)
+
+# Each experiment is repeated once per seed; we report mean +/- std over seeds.
+seeds: [0, 1, 2, 3, 4]
+
+# README rule: "Every method gets the same tuning budget, using cross-validation."
+tuning:
+  n_candidates: 20   # hyperparameter settings tried per model (random search)
+  cv_folds: 5        # folds of the inner cross-validation used to pick the best
+  n_jobs: -1         # CPU cores to use (-1 = all)
+
+# `python run.py <domain> --quick` uses these smaller values for a fast smoke
+# test. Quick results are saved with "quick" in the file name and are never
+# shown on the dashboard.
+quick:
+  seeds: [0, 1]
+  n_candidates: 3
+  cv_folds: 3
+
+splits:
+  # Ordinary (non time-ordered) data: a random train/test split per seed.
+  shuffle:
+    test_size: 0.2
+  # Time-ordered data: train on the past, test on the next block, move forward.
+  walk_forward:
+    n_folds: 5                # number of consecutive test blocks
+    min_train_fraction: 0.5   # the first test block starts after this share of rows
+
+# The seven methods. Remove a name to leave a model out.
+models:
+  - linear_regression      # regression tasks only
+  - logistic_regression    # classification tasks only
+  - knn
+  - svm
+  - decision_tree
+  - random_forest
+  - gradient_boosting
+
+# Baselines run on every task. "same_as_yesterday" needs time-ordered rows,
+# so it reports n/a on datasets that have no "yesterday" (see mlstudy/baselines.py).
+baselines:
+  - majority             # most common class ("always up" in markets, the mean for regression)
+  - same_as_yesterday
+  - random
+
+# Datasets are added here phase by phase. Each entry names a loader function
+# in mlstudy/loaders/ plus the metrics to report. `tune_on` is the metric the
+# cross-validated search optimises (defaults to the first metric listed).
+domains: {}
