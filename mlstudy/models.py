@@ -71,3 +71,8 @@ def get_models(names: list[str]) -> list[ModelSpec]:
             f"Available models: {', '.join(REGISTRY) or '(none defined yet)'}.",
         )
     return [REGISTRY[n] for n in names]
+
+
+# Importing the definitions fills REGISTRY. It sits at the bottom because the
+# definitions need ModelSpec and register from this file.
+from . import model_definitions  # noqa: E402,F401
