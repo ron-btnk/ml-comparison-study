@@ -18,6 +18,14 @@ tuning:
   cv_folds: 5        # folds of the inner cross-validation used to pick the best
   n_jobs: -1         # CPU cores to use (-1 = all)
 
+# Safety limits that keep run time finite. They apply to every dataset.
+limits:
+  # An SVM with a linear kernel and a large C can grind for minutes on noisy
+  # data (measured: over 10 minutes for four fits on daily stock prices). The
+  # solver is stopped after this many iterations and the model it has reached
+  # is used. See DECISIONS.md.
+  svm_max_iter: 20000
+
 # `python run.py <domain> --quick` uses these smaller values for a fast smoke
 # test. Quick results are saved with "quick" in the file name and are never
 # shown on the dashboard.
@@ -133,6 +141,9 @@ domains:
   # Next-day direction, one dataset per ticker in the `markets` lists above.
   markets_short:
     market: short            # tells the code to build the dataset list from `markets`
+    # Ten years of daily rows (about 2,500 per ticker). The full history since
+    # 2004 would more than double the run time of this, the slowest domain.
+    start: "2016-01-01"
     metrics: [accuracy, net_return]   # net_return = yearly return after costs
     tune_on: accuracy
 

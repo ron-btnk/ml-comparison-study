@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import Iterator
 
 import numpy as np
-from sklearn.model_selection import KFold, StratifiedKFold, TimeSeriesSplit, train_test_split
+from sklearn.model_selection import KFold, StratifiedKFold, train_test_split
 
 from .dataset import Dataset
 from .errors import StudyError
@@ -61,13 +61,12 @@ def inner_cv(ds: Dataset, seed: int, cfg: dict, n_train: int):
     """Cross-validation used on the training part to choose hyperparameters."""
     folds = cfg["tuning"]["cv_folds"]
     if ds.split == "walk_forward":
-        # Same idea as the outer split: validate only on rows later than the fit rows.
-        if n_train < (folds + 1) * (ds.gap + 2):
-            raise StudyError(
-                f"'{ds.name}': only {n_train} training rows for {folds}-fold time-series CV (gap {ds.gap}).",
-                "Lower tuning.cv_folds in config.yaml, or use a longer date range.",
-            )
-        return TimeSeriesSplit(n_splits=folds, gap=ds.gap)
+        # The same walk-forward scheme as the outer split, applied inside the
+        # training rows: validate only on rows later than the fit rows, with
+        # the same gap. Starting at half the training data keeps even the
+        # first fold large enough to fit a model.
+        wf = cfg["splits"]["walk_forward"]
+        return list(walk_forward(n_train, folds, wf["min_train_fraction"], ds.gap, ds.name))
     if ds.task == "classification":
         return StratifiedKFold(n_splits=folds, shuffle=True, random_state=seed)
     return KFold(n_splits=folds, shuffle=True, random_state=seed)

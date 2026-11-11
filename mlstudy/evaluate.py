@@ -20,7 +20,7 @@ import time
 import warnings
 
 import numpy as np
-from sklearn.exceptions import ConvergenceWarning
+from sklearn.exceptions import ConvergenceWarning, FitFailedWarning
 from sklearn.model_selection import RandomizedSearchCV
 
 from .baselines import display_name, get_baseline
@@ -109,13 +109,27 @@ def evaluate_dataset(ds: Dataset, models: list[ModelSpec], cfg: dict, settings: 
                     random_state=seed,
                     n_jobs=cfg["tuning"]["n_jobs"],
                     refit=True,          # retrain the best setting on all training rows
-                    error_score="raise",
+                    # A setting that cannot run on a small fold (e.g. KNN asking for
+                    # 31 neighbours when only 20 rows exist) scores NaN and is
+                    # simply never chosen, instead of crashing the whole run.
+                    error_score=np.nan,
                 )
                 with warnings.catch_warnings():
-                    # Some sampled settings stop before fully converging. That is
-                    # a fair part of the search, not something to print 500 times.
+                    # Some sampled settings stop before fully converging (for the
+                    # SVM, at limits.svm_max_iter). That is a fair part of the
+                    # search, not something to print thousands of times.
                     warnings.simplefilter("ignore", ConvergenceWarning)
+                    warnings.simplefilter("ignore", FitFailedWarning)
+                    warnings.filterwarnings("ignore", message="One or more of the test scores are non-finite")
+                    warnings.filterwarnings("ignore", message="Scoring failed")
                     search.fit(X_tr, y_tr)
+                if not np.isfinite(search.best_score_):
+                    raise StudyError(
+                        f"'{ds.name}': no setting of {spec.name} could be trained during tuning "
+                        f"({len(tr)} training rows).",
+                        "The dataset is too small for this many folds. Lower tuning.cv_folds or "
+                        "splits.walk_forward.n_folds in config.yaml, or use more data.",
+                    )
                 best = search.best_estimator_
                 pred = best.predict(X_te)
                 score = _scores_for_auc(best, X_te) if ds.task == "classification" else None

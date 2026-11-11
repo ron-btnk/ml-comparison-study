@@ -16,6 +16,12 @@ README rule.
 | 5 | House prices use a fixed random subset of 4,000 of the 20,640 rows (`max_rows` in config.yaml). | The SVM would need hours on the full table. Every model gets the same rows. |
 | 6 | Bike share uses the walk-forward split, and models receive yesterday's and last week's count as features. | It is a forecasting task, so shuffling days would let models peek at neighbouring days. The lag features give the models the same information the "same as yesterday" baseline uses. |
 | 7 | Gradient boosting is XGBoost. | The plan allowed XGBoost or LightGBM; XGBoost behaves better on the small medical tables. |
+| 8 | SVM training stops after 20,000 solver iterations (`limits.svm_max_iter`). | Measured on daily stock data: four fits with a linear kernel and large C took over 10 minutes; with the cap, about 1 second each, and the already-fast settings are unaffected. Decided before any market result existed. Applies to all domains, so earlier runs are repeated with it. |
+| 9 | Long-term market data pools all six tickers per horizon (3, 6, 12 months). | One ticker gives only about 20 non-overlapping 12-month windows in 20 years, too few to train on. Rows are ordered by date and the walk-forward gap is one full period, so pooling adds no leakage (checked by `python run.py leakage`). |
+| 10 | Market strategy for the after-cost metric: hold the asset when the model says "up", cash otherwise; a cost is paid on every change of position. | The simplest strategy that turns a direction forecast into a return. No short selling, no leverage, paper only. |
+| 11 | Default tickers: AAPL, MSFT, JPM, EURUSD, GBPUSD, USDJPY, from 2004 to 2025. | Large, liquid, long histories. Note the survivorship bias: these stocks are known today to have done well, which makes "always up" a strong baseline for them. |
+| 12 | Next-day market data starts in 2016 (long-term data in 2004). | Daily data is the slowest part of the study; ten years (about 2,500 rows per ticker) keeps the full run to a few hours on a laptop. Decided before any full market result existed. |
+| 13 | Inside tuning, a hyperparameter setting that cannot run on a small fold (for example KNN with 31 neighbours on 21 rows) scores as failed and is never selected. | Otherwise one impossible setting would crash the whole run on the small long-term market tables. |
 
 ## Changes made after seeing a result
 

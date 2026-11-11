@@ -73,7 +73,7 @@ def short_term_features(close: pd.Series) -> pd.DataFrame:
     f["vs_ma50"] = close / close.rolling(50).mean() - 1
     gains, losses = r.clip(lower=0).rolling(14).mean(), (-r.clip(upper=0)).rolling(14).mean()
     f["rsi_14"] = gains / (gains + losses)         # share of recent movement that was upward
-    f["weekday"] = close.index.dayofweek
+    f["weekday"] = close.index.day_of_week
     return f
 
 
@@ -107,7 +107,7 @@ def _cost(ticker: str, settings: dict) -> float:
     return settings["cost_bps"]["forex" if is_forex(ticker) else "stocks"] / 10_000
 
 
-def _extra(fwd, dates, asset, cost, horizon: int) -> pd.DataFrame:
+def _extra(fwd, dates, asset, cost, horizon: int, day_number) -> pd.DataFrame:
     """Per-row information for the after-cost metric and the leakage checks.
     Never shown to the models."""
     return pd.DataFrame({
@@ -115,8 +115,9 @@ def _extra(fwd, dates, asset, cost, horizon: int) -> pd.DataFrame:
         "cost": np.asarray(cost, dtype=float),
         "asset": np.asarray(asset),
         "horizon_days": horizon,
+        "day_number": np.asarray(day_number),   # position of the row's day in the price history
         "periods_per_year": TRADING_DAYS_PER_YEAR / horizon,
-        "date": pd.to_datetime(dates).strftime("%Y-%m-%d"),
+        "date": pd.DatetimeIndex(pd.to_datetime(np.asarray(dates))).strftime("%Y-%m-%d"),
     })
 
 
@@ -134,7 +135,8 @@ def build_short_term(close: pd.Series, settings: dict, name: str) -> Dataset:
         )
     return Dataset(name, X[keep], y[keep].astype(int), "classification", "walk_forward",
                    y_prev=y_prev[keep], always_class=1, gap=1,
-                   extra=_extra(fwd[keep], X.index[keep], name, _cost(name, settings), 1))
+                   extra=_extra(fwd[keep], X.index[keep], name, _cost(name, settings), 1,
+                                np.flatnonzero(keep.to_numpy())))
 
 
 @loader("market_short")
@@ -174,12 +176,12 @@ def build_long_term(closes: dict[str, pd.Series], settings: dict, name: str) -> 
         part["is_forex"] = float(is_forex(ticker))
         part["_y"], part["_fwd"], part["_prev"] = y.iloc[pos], fwd.iloc[pos], prev.iloc[pos]
         part["_asset"], part["_cost"] = ticker, _cost(ticker, settings)
-        part["_order"] = i
+        part["_order"], part["_day"] = i, pos
         parts.append(part)
     df = pd.concat(parts)
     df = df[df.drop(columns=["_y", "_fwd"]).notna().all(axis=1) & df["_y"].notna()]
     df = df.rename_axis("date").reset_index().sort_values(["date", "_order"], kind="stable")
-    X = df.drop(columns=["date", "_y", "_fwd", "_prev", "_asset", "_cost", "_order"])
+    X = df.drop(columns=["date", "_y", "_fwd", "_prev", "_asset", "_cost", "_order", "_day"])
     if len(df) < 60:
         raise StudyError(
             f"'{name}': only {len(df)} non-overlapping {horizon}-day windows.",
@@ -187,7 +189,7 @@ def build_long_term(closes: dict[str, pd.Series], settings: dict, name: str) -> 
         )
     return Dataset(name, X, df["_y"].astype(int), "classification", "walk_forward",
                    y_prev=df["_prev"], always_class=1, gap=len(closes),
-                   extra=_extra(df["_fwd"], df["date"], df["_asset"], df["_cost"], horizon))
+                   extra=_extra(df["_fwd"], df["date"], df["_asset"], df["_cost"], horizon, df["_day"]))
 
 
 @loader("market_long")

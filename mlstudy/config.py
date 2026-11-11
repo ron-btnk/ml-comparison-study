@@ -12,7 +12,7 @@ from .errors import StudyError
 ROOT = Path(__file__).resolve().parent.parent  # the project folder
 DEFAULT_CONFIG = ROOT / "config.yaml"
 
-REQUIRED_KEYS = ["paths", "seeds", "tuning", "splits", "models", "baselines", "domains"]
+REQUIRED_KEYS = ["paths", "seeds", "tuning", "limits", "splits", "models", "baselines", "domains"]
 
 
 def load_config(path: Path | str = DEFAULT_CONFIG, quick: bool = False) -> dict:
@@ -73,8 +73,11 @@ def _expand_markets(cfg: dict) -> None:
         tickers = list(m.get("stocks") or []) + list(m.get("forex") or [])
         if any(not isinstance(t, str) for t in tickers):
             raise StudyError("Every ticker in config.yaml must be text.", 'Put quotes around it, e.g. "EURUSD=X".')
-        dom.update({"start": str(m["start"]), "end": str(m["end"]), "cost_bps": m["cost_bps"],
+        dom.update({"cost_bps": m["cost_bps"],
                     "stocks": list(m.get("stocks") or []), "forex": list(m.get("forex") or [])})
+        # A domain may narrow the date range (the daily data does, to keep run time sane).
+        dom["start"] = str(dom.get("start", m["start"]))
+        dom["end"] = str(dom.get("end", m["end"]))
         if kind == "short":
             dom["loader"] = "market_short"
             dom["datasets"] = {t: {"ticker": t} for t in tickers}

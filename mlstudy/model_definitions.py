@@ -21,7 +21,10 @@ from sklearn.svm import SVC, SVR
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 from xgboost import XGBClassifier, XGBRegressor
 
+from .config import load_config
 from .models import ModelSpec, register
+
+LIMITS = load_config()["limits"]
 
 # Models run one at a time on one core (n_jobs=1) because the search itself
 # already uses all cores. Doing both would make them fight over the CPU.
@@ -69,6 +72,7 @@ register(ModelSpec(
 # are in target units, so house prices in dollars and bike counts would need
 # completely different grids otherwise. Predictions are converted back
 # automatically, so RMSE is still in the original units.
+# max_iter stops the rare settings that would otherwise train for minutes.
 _svm_grid = {
     "C": [0.01, 0.1, 1.0, 10.0, 100.0],
     "gamma": ["scale", 0.001, 0.01, 0.1, 1.0],
@@ -77,8 +81,9 @@ _svm_grid = {
 register(ModelSpec(
     name="svm",
     builders={
-        "classification": lambda seed: SVC(random_state=seed),
-        "regression": lambda seed: TransformedTargetRegressor(regressor=SVR(), transformer=StandardScaler()),
+        "classification": lambda seed: SVC(random_state=seed, max_iter=LIMITS["svm_max_iter"]),
+        "regression": lambda seed: TransformedTargetRegressor(
+            regressor=SVR(max_iter=LIMITS["svm_max_iter"]), transformer=StandardScaler()),
     },
     grid=_svm_grid,
     grids_by_task={"regression": {**{f"regressor__{k}": v for k, v in _svm_grid.items()},

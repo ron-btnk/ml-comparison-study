@@ -3,6 +3,7 @@
     python run.py medical          run one domain
     python run.py all              run every domain in config.yaml
     python run.py medical --quick  fast smoke test (small budget, not for reporting)
+    python run.py leakage          data-leakage checks on the market datasets
     python run.py list             show what is configured
 """
 
@@ -27,7 +28,7 @@ def run_domain(domain: str, cfg: dict, run_id: str) -> None:
     if domain not in cfg["domains"]:
         raise StudyError(
             f"Unknown domain '{domain}'.",
-            f"Choose one of: {', '.join(cfg['domains']) or '(no domains configured yet)'}, or 'all'.",
+            f"Choose one of: {', '.join(list(cfg['domains']) + ['all', 'list'] + list(STEPS))}.",
         )
     models = get_models(cfg["models"])
     data_dir, results_dir = path_of(cfg, "data_dir"), path_of(cfg, "results_dir")
@@ -53,6 +54,24 @@ def run_domain(domain: str, cfg: dict, run_id: str) -> None:
         print("  This was a --quick run: fine for checking things work, not for reporting.")
 
 
+def step_leakage(cfg: dict) -> None:
+    from mlstudy.leakage import run_leakage_checks
+    print("\n=== Data-leakage checks (market datasets) ===")
+    checks, path = run_leakage_checks(cfg)
+    failed = [c for c in checks if not c.passed]
+    print(f"\n  {len(checks) - len(failed)} of {len(checks)} checks passed. Report: {path.relative_to(path.parent.parent)}")
+    if failed:
+        print("  NOT PASSED (do not report market results until these are understood):")
+        for c in failed:
+            print(f"    - {c.dataset}: {c.check}: {c.detail}")
+    else:
+        print("  No sign of leakage. What was checked is listed at the top of mlstudy/leakage.py.")
+
+
+# Steps that are not domains. Each takes the loaded config.
+STEPS = {"leakage": step_leakage}
+
+
 def show_list(cfg: dict) -> None:
     print("Models:   ", ", ".join(cfg["models"]))
     print("Baselines:", ", ".join(cfg["baselines"]))
@@ -65,7 +84,7 @@ def show_list(cfg: dict) -> None:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="ML comparison study")
-    parser.add_argument("step", help="a domain name from config.yaml, 'all', or 'list'")
+    parser.add_argument("step", help="a domain name from config.yaml, 'all', 'list', or a step: " + ", ".join(STEPS))
     parser.add_argument("--quick", action="store_true", help="small budget smoke test")
     parser.add_argument("--config", default=None, help="path to another config file")
     args = parser.parse_args(argv)
@@ -75,6 +94,10 @@ def main(argv=None) -> int:
         cfg = load_config(args.config, quick=args.quick) if args.config else load_config(quick=args.quick)
         if args.step == "list":
             show_list(cfg)
+            return 0
+        if args.step in STEPS:
+            STEPS[args.step](cfg)
+            print("\nAll done.")
             return 0
         run_id = new_run_id()
         domains = list(cfg["domains"]) if args.step == "all" else [args.step]
