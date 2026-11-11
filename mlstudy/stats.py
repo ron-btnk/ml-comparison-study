@@ -109,8 +109,8 @@ def corrected_t_test(diff: np.ndarray, test_train_ratio: float) -> tuple[float, 
     mean, var = float(np.mean(diff)), float(np.var(diff, ddof=1)) if j > 1 else 0.0
     if j < 2:
         return float("nan"), float("nan")
-    if var == 0.0:
-        # Every unit shows exactly the same difference: no uncertainty to test.
+    if np.ptp(diff) < 1e-12:
+        # Every unit shows the same difference (up to rounding): no uncertainty to test.
         return (float("inf") if mean != 0 else 0.0), (0.0 if mean != 0 else 1.0)
     t = mean / np.sqrt((1.0 / j + test_train_ratio) * var)
     p = 2 * ss.t.sf(abs(t), df=j - 1)
