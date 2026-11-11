@@ -61,6 +61,14 @@ def summarise(df: pd.DataFrame) -> pd.DataFrame:
     return out.rename(columns={"count": "n_seeds"})
 
 
+def fmt(x: float) -> str:
+    """Readable number: 3 decimals for scores like 0.912, fewer for big values like RMSE in dollars."""
+    if pd.isna(x):
+        return "n/a"
+    a = abs(x)
+    return f"{x:,.0f}" if a >= 1000 else f"{x:.1f}" if a >= 100 else f"{x:.3f}"
+
+
 def summary_text(df: pd.DataFrame) -> str:
     """A readable table per dataset: baselines first, then models, best marked."""
     s = summarise(df)
@@ -85,7 +93,7 @@ def summary_text(df: pd.DataFrame) -> str:
                 else:
                     star = "*" if best.get(m) == model else " "
                     # "+/-" rather than the ± sign, which the Windows console can garble.
-                    cells += f"{r['mean'].iloc[0]:>9.3f} +/- {r['std'].iloc[0]:<5.3f}{star}"
+                    cells += f"{fmt(r['mean'].iloc[0]):>9} +/- {fmt(r['std'].iloc[0]):<5}{star}"
             label = f"[baseline] {model}" if kind == "baseline" else model
             lines.append(f"  {label:<22}{cells}")
         # Honest one-liner: does the best model actually beat the best baseline?
@@ -100,7 +108,7 @@ def summary_text(df: pd.DataFrame) -> str:
             best_model = block[(block["metric"] == m) & (block["model"] == best[m])]["mean"].iloc[0]
             beats = best_model > best_base if hib else best_model < best_base
             verdict = "beats" if beats else "does NOT beat"
-            lines.append(f"    {m}: best model ({best[m]}, {best_model:.3f}) {verdict} the best baseline ({best_base:.3f})")
+            lines.append(f"    {m}: best model ({best[m]}, {fmt(best_model)}) {verdict} the best baseline ({fmt(best_base)})")
     lines.append("\n  * = best model for that metric. Values are mean +/- std over seeds.")
     lines.append("  Whether a difference is real is decided by the statistical tests (python run.py stats), not by this table.")
     return "\n".join(lines)
