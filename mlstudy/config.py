@@ -53,6 +53,10 @@ def load_config(path: Path | str = DEFAULT_CONFIG, quick: bool = False) -> dict:
         cfg["seeds"] = q.get("seeds", cfg["seeds"][:2])
         cfg["tuning"]["n_candidates"] = q.get("n_candidates", 3)
         cfg["tuning"]["cv_folds"] = q.get("cv_folds", 3)
+    if quick and "llm" in cfg:
+        # Same idea for the language model: its quick settings replace the full ones.
+        for section, values in (cfg["llm"].get("quick") or {}).items():
+            cfg["llm"][section].update(values)
     cfg["quick"] = bool(quick)  # from here on, just a flag: was this a quick run?
     return cfg
 

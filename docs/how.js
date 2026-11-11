@@ -128,9 +128,9 @@ function rect(parent, cls, x, y, w, hgt) {
   if (!T || !host) return;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
-  host.append(el("h2", "", "6. The small language model, one token at a time"));
+  host.append(el("h2", "", "6. RonGPT, the small language model, one token at a time"));
   const intro = el("p");
-  intro.textContent = `The study trains its own tiny language model (${T.parameters.toLocaleString("en-US")} parameters) to turn a block of ` +
+  intro.textContent = `The study trains its own tiny language model, RonGPT (${T.parameters.toLocaleString("en-US")} parameters), to turn a block of ` +
     "statistics into a short report. It writes one token at a time. At every step it gives each possible next token a " +
     "probability, one token is drawn from the most likely ones, and that token is appended to the input for the next step.";
   host.append(intro);
@@ -138,7 +138,7 @@ function rect(parent, cls, x, y, w, hgt) {
   const card = el("section", "card");
   card.append(el("h3", "", "Input (the stats block)"));
   const inp = el("div", "tokens");
-  for (const t of T.prompt) inp.append(el("span", "in", t));
+  for (const t of T.prompt) inp.append(el("span", "", t));
   card.append(inp, el("h3", "", "Output (click a token to see what else the model considered)"));
   const outp = el("div", "tokens"), probs = el("div", "probs"), note = el("p", "small");
   card.append(outp, note, probs);
@@ -147,7 +147,19 @@ function rect(parent, cls, x, y, w, hgt) {
   function select(i) {
     [...outp.children].forEach((c, j) => c.classList.toggle("sel", j === i));
     const step = T.steps[i];
-    note.textContent = `Step ${i + 1} of ${T.steps.length}: the model's top choices for the next token. Orange = the one that was drawn.`;
+    // Shade each input token by how much attention the model paid to it while
+    // choosing this output token (darker = more attention).
+    if (step.attention) {
+      const peak = Math.max(...step.attention) || 1;
+      [...inp.children].forEach((c, j) => {
+        const share = (step.attention[j] || 0) / peak;
+        c.style.background = `color-mix(in srgb, var(--model) ${Math.round(share * 85)}%, var(--neutral-bg))`;
+        c.style.color = share > 0.55 ? "#fff" : "";
+        c.title = `attention ${(100 * (step.attention[j] || 0)).toFixed(1)}%`;
+      });
+    }
+    note.textContent = `Step ${i + 1} of ${T.steps.length}. Above: the darker an input token, the more the model looked at it for this step. ` +
+      `Below: its top choices for the next token; orange = the one that was drawn.`;
     probs.replaceChildren();
     for (const c of step.candidates) {
       const bar = el("div", "p" + (c.token === step.chosen ? " chosen" : ""));

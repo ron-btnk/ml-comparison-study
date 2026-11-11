@@ -22,6 +22,9 @@ README rule.
 | 11 | Default tickers: AAPL, MSFT, JPM, EURUSD, GBPUSD, USDJPY, from 2004 to 2025. | Large, liquid, long histories. Note the survivorship bias: these stocks are known today to have done well, which makes "always up" a strong baseline for them. |
 | 12 | Next-day market data starts in 2016 (long-term data in 2004). | Daily data is the slowest part of the study; ten years (about 2,500 rows per ticker) keeps the full run to a few hours on a laptop. Decided before any full market result existed. |
 | 13 | Inside tuning, a hyperparameter setting that cannot run on a small fold (for example KNN with 31 neighbours on 21 rows) scores as failed and is never selected. | Otherwise one impossible setting would crash the whole run on the small long-term market tables. |
+| 14 | The language model's input has a three-valued verdict (significant, not significant, baseline ahead) instead of a yes/no flag. | The study really does contain datasets where no model beats the baseline. With only yes/no, a report would have to say "the model beat the baseline, not significantly" even when it lost. |
+| 15 | The language model's training scores are drawn from realistic ranges per domain and always agree with the verdict. | Random numbers produced examples such as a model "beating" a baseline with a worse score. The model does not interpret numbers, but its training text should not contradict itself. |
+| 16 | A language-model report is shown only if it passes a fact-check of numbers, model and baseline names, and verdict wording; otherwise the template report is shown. | The plan required the number check. Names and verdict were added because a fluent report with the right numbers and the wrong verdict would be worse than no report. |
 
 ## Changes made after seeing a result
 

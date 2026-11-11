@@ -83,12 +83,57 @@ markets:
   # first." Any market accuracy above these is flagged by `python run.py leakage`.
   suspicious_accuracy: {short: 0.56, long: 0.75}
 
+# ---------------------------------------------------------------------------
+# THE SMALL LANGUAGE MODEL (src/llm). Trained on this computer, no outside
+# service. See docs/LLM.md.
+# ---------------------------------------------------------------------------
+llm:
+  seed: 0
+  models_dir: models          # trained models are saved here (not in git)
+  use_variant: placeholder    # which variant writes the dashboard reports
+  data:
+    n_train: 60000
+    n_val: 2000
+    n_test: 2000
+    holdout_fraction: 0.15    # share of stat combinations kept out of training, for the test set
+  model:                      # about 2.8 million parameters with these values
+    d_model: 192              # width of the vector that represents one token
+    n_layers: 6               # transformer blocks stacked on top of each other
+    n_heads: 6                # attention heads per block
+    block_size: 160           # longest sequence (in tokens) the model can read
+    dropout: 0.1
+  train:
+    steps: 2500               # number of weight updates
+    batch_size: 64            # examples per update
+    lr: 0.0006                # learning rate: size of each update
+    warmup_steps: 100
+    weight_decay: 0.01
+    eval_every: 250           # measure validation loss this often
+    max_minutes: 25           # hard stop per variant, so both finish within the hour
+    threads: 0                # CPU threads (0 = let PyTorch decide)
+  sample:
+    temperature: 0.8          # 0.7-0.9: varied wording, few mistakes
+    top_k: 40                 # only the 40 most likely tokens can be chosen
+    top_p: 0.95               # ... and only the most likely ones adding up to 95%
+    max_new_tokens: 120
+    attempts: 3               # tries to get a report that passes the fact-check
+  eval:
+    n_test_prompts: 400       # held-out inputs used to measure number accuracy
+    n_samples_same_input: 20  # reports written for ONE input, to measure variety
+  # --quick uses these instead, to check the code runs in a minute or two.
+  quick:
+    data: {n_train: 3000, n_val: 200, n_test: 200}
+    model: {d_model: 64, n_layers: 2, n_heads: 2}
+    train: {steps: 150, eval_every: 50, max_minutes: 4}
+    eval: {n_test_prompts: 40}
+
 # Each dataset entry names a loader function Each entry names a loader function
 # in mlstudy/loaders/ plus the metrics to report. `tune_on` is the metric the
 # cross-validated search optimises (defaults to the first metric listed).
 domains:
   medical:
     title: Medical diagnosis
+    llm_name: medical              # how the language model refers to this domain
     # Recall = share of sick patients the model finds. ROC-AUC = how well it
     # ranks sick above healthy. These two are what we REPORT.
     # Tuning uses F1 (balance of recall and precision), because:
@@ -110,6 +155,7 @@ domains:
 
   daytoday:
     title: Day-to-day predictions
+    llm_name: day-to-day
     datasets:
       house_prices:
         url: https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv
@@ -127,6 +173,7 @@ domains:
 
   games:
     title: Games
+    llm_name: games
     # Settings of the simulated ping pong game (see mlstudy/pingpong.py).
     simulation:
       seed: 0
@@ -151,6 +198,7 @@ domains:
   # Next-day direction, one dataset per ticker in the `markets` lists above.
   markets_short:
     title: Markets, next day
+    llm_name: next-day markets
     market: short            # tells the code to build the dataset list from `markets`
     # Ten years of daily rows (about 2,500 per ticker). The full history since
     # 2004 would more than double the run time of this, the slowest domain.
@@ -162,6 +210,7 @@ domains:
   # NON-overlapping windows (see mlstudy/loaders/markets.py for why).
   markets_long:
     title: Markets, 3 to 12 months
+    llm_name: long-term markets
     market: long
     metrics: [accuracy, net_return]
     tune_on: accuracy

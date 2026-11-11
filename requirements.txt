@@ -12,3 +12,6 @@ yfinance>=0.2.50      # market prices (free, no account needed)
 matplotlib>=3.9       # charts
 scikit-posthocs>=0.9  # Nemenyi post-hoc test after Friedman
 pytest>=8.0           # quick tests
+# The small language model (src/llm). The CPU build is enough and much smaller:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2

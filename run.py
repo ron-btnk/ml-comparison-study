@@ -9,6 +9,11 @@
     python run.py methods          a picture of how each of the 7 methods works (docs/methods/)
     python run.py dashboard        write the report and the data for the website in docs/
     python run.py finish           stats + charts + methods + leakage + dashboard, in one go
+    python run.py knowledge        collect every fact about the experiment for the Ask RonGPT page
+    python run.py llm-data         make the training examples for RonGPT, the small language model
+    python run.py llm-train        train it (both number variants); loss curves go to results/
+    python run.py llm-eval         measure number accuracy and variety (written into docs/LLM.md)
+    python run.py llm-sample       let it write the reports for the real results
     python run.py list             show what is configured
 """
 
@@ -109,15 +114,65 @@ def step_dashboard(cfg: dict) -> None:
     print(f"  Open this file in your browser:  {index}")
 
 
+def step_knowledge(cfg: dict) -> None:
+    """Collect every fact about the experiment into one file for the Ask RonGPT page."""
+    try:
+        from mlstudy.knowledge import step_knowledge as run
+    except ImportError:
+        raise StudyError("The knowledge step is not available (mlstudy/knowledge.py is missing).",
+                         "Restore it with:  git checkout mlstudy/knowledge.py")
+    run(cfg)
+
+
 def step_finish(cfg: dict) -> None:
     """Everything that comes after the experiments, in the right order."""
-    for step in (step_stats, step_charts, step_methods, step_leakage, step_dashboard):
+    import importlib.util
+    steps = [step_stats, step_charts, step_methods, step_leakage]
+    if importlib.util.find_spec("mlstudy.knowledge"):
+        steps.append(step_knowledge)
+    for step in steps + [step_dashboard]:
         step(cfg)
+
+
+def _llm():
+    """Import the language-model code only when an llm step is used, with a
+    clear message if PyTorch is not installed."""
+    try:
+        import torch  # noqa: F401
+    except ImportError:
+        raise StudyError("PyTorch is not installed, and the language model needs it.",
+                         "Install the CPU version:  pip install torch --index-url https://download.pytorch.org/whl/cpu")
+    from src.llm import evaluate, train
+    return train, evaluate
+
+
+def step_llm_data(cfg: dict) -> None:
+    print("\n=== Language model: training examples ===")
+    _llm()[0].build_data(cfg)
+
+
+def step_llm_train(cfg: dict) -> None:
+    train = _llm()[0]
+    t = cfg["llm"]["train"]
+    print(f"\n=== Language model: training (up to {t['steps']} steps or {t['max_minutes']} minutes per variant) ===")
+    train.train_all(cfg)
+
+
+def step_llm_eval(cfg: dict) -> None:
+    print("\n=== Language model: evaluation on held-out inputs ===")
+    _llm()[1].evaluate(cfg)
+
+
+def step_llm_sample(cfg: dict) -> None:
+    print("\n=== Language model: reports for the real results ===")
+    _llm()[1].write_real_reports(cfg)
 
 
 # Steps that are not domains. Each takes the loaded config.
 STEPS = {"leakage": step_leakage, "stats": step_stats, "charts": step_charts, "methods": step_methods,
-         "dashboard": step_dashboard, "finish": step_finish}
+         "dashboard": step_dashboard, "finish": step_finish, "knowledge": step_knowledge,
+         "llm-data": step_llm_data, "llm-train": step_llm_train, "llm-eval": step_llm_eval,
+         "llm-sample": step_llm_sample}
 
 
 def show_list(cfg: dict) -> None:
