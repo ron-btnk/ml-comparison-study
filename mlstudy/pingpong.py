@@ -1,4 +1,4 @@
-"""A tiny simulated ping pong game, used to make two datasets.
+"""A small ping pong game, used to make two datasets.
 
 The court is a rectangle. The ball moves in a straight line and bounces off
 the top and bottom walls. A paddle sits on the right edge and can move up or

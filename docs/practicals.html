@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practicals</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="practicals/practicals.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Practicals: watch the models think</h1>
+    <p class="sub">The real trained models, running in your browser. Change the inputs, play against them, and see
+      inside each one while it decides. <a href="index.html">← Results</a> · <a href="how-it-works.html">How it works</a> ·
+      <a href="rongpt.html">Ask RonGPT</a></p>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Practicals"></nav>
+  </header>
+
+  <main id="view" class="wide"></main>
+
+  <footer>
+    <p>Models exported by <code>python run.py practicals</code>; <code>node tests/test_practicals.js</code> checks that every
+      answer here matches Python's. A learning project: nothing here is medical or financial advice.</p>
+  </footer>
+
+  <script src="practicals/engine.js"></script>
+  <script src="practicals/viz.js"></script>
+  <script src="practicals/pingpong.js"></script>
+  <script src="practicals/lab.js"></script>
+  <script src="practicals/practicals.js"></script>
+</body>
+</html>

@@ -48,6 +48,11 @@ splits:
     min_train_fraction: 0.5   # the first test block starts after this share of rows
 
 # The seven methods. Remove a name to leave a model out.
+# Overall score out of 100 (python run.py score). Each domain's weight in the
+# average; 1 = counts the same as every other domain.
+scoring:
+  domain_weights: {medical: 1, daytoday: 1, games: 1, markets_short: 1, markets_long: 1}
+
 models:
   - linear_regression      # regression tasks only
   - logistic_regression    # classification tasks only
@@ -103,12 +108,12 @@ llm:
     block_size: 160           # longest sequence (in tokens) the model can read
     dropout: 0.1
   train:
-    steps: 2500               # number of weight updates
+    steps: 1500               # number of weight updates (about 20 minutes on a laptop CPU)
     batch_size: 64            # examples per update
     lr: 0.0006                # learning rate: size of each update
-    warmup_steps: 100
+    warmup_steps: 60
     weight_decay: 0.01
-    eval_every: 250           # measure validation loss this often
+    eval_every: 100           # measure validation loss this often
     max_minutes: 25           # hard stop per variant, so both finish within the hour
     threads: 0                # CPU threads (0 = let PyTorch decide)
   sample:

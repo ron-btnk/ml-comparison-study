@@ -71,6 +71,7 @@ function createEngine(K) {
     [/\bbeats?\b|\boutperform\w*|\bbetter than\b|\bhelp(ed|s)?\b/g, "beat baseline"],
     [/\bcompar\w*|\bvs\.?\b|\bversus\b/g, "versus compare"],
     [/\bp[- ]?values?\b/g, "significant"],
+    [/\byou\b|\byour\b|\byourself\b/g, "rongpt"],
   ];
 
   /** Question or card text -> list of plain words.
@@ -121,6 +122,14 @@ function createEngine(K) {
     const domains = datasets.length ? [] : mentions(qset, domainNames);
     const wantsWhy = /\bwhy\b|\breason\b/.test(question.toLowerCase());
     const wantsOutcome = qset.has("best") || qset.has("beat") || qset.has("significant");
+    // What KIND of fact is wanted? Each kind of card answers one kind of question.
+    const lower = question.toLowerCase();
+    const wants = {
+      "params-": /setting|chose|chosen|pick|select|which k\b|parameters? (were|was|did)|best param/.test(lower),
+      "time-": /how long|seconds|\btime\b|slow|fast|\btook\b|\btake\b|duration/.test(lower),
+      "size-": /\brows?\b|how big|\bsize\b|samples|examples|how much data/.test(lower),
+    };
+    const wantsHowTo = /how (do|can|to|would)\b|\bcommand|\bwhere\b|which file|\bfolder\b|\binstall/.test(lower);
     const wantsDefinition = /what (is|are|does)|explain|define|meaning|how does|how do /.test(question.toLowerCase());
 
     const scored = cards.map(({ card, weight }) => {
@@ -137,6 +146,11 @@ function createEngine(K) {
       if (wantsWhy && (card.kind === "decision" || card.kind === "concept")) score *= 1.7;
       if (wantsOutcome && !wantsWhy && ["result", "domain", "overall", "pair"].includes(card.kind)) score *= 1.5;
       if (qset.has("rule") && card.kind === "rule") score *= 2;
+      // Cards about the runs themselves (settings chosen, time taken, rows used)
+      // answer only the matching kind of question.
+      // ("Why 4,000 rows?" asks for a reason, not for the row count.)
+      for (const [prefix, wanted] of Object.entries(wants)) if (card.id.startsWith(prefix)) score *= wanted && !wantsWhy ? 2.5 : 0.35;
+      if (card.kind === "howto") score *= wantsHowTo ? 1.6 : 0.4;
       if (wantsDefinition && (card.kind === "concept" || card.kind === "method")) score *= 1.3;
       if (!datasets.length && !models.length && (card.kind === "score")) score *= 0.5;   // too specific for a general question
       return { card, score };
@@ -188,7 +202,7 @@ if (typeof document !== "undefined") (function page() {
   const SOURCE = {
     result: "computed result", score: "computed score", overall: "computed statistics", pair: "computed statistics",
     domain: "computed result", setup: "from config.yaml", leakage: "from the leakage report", method: "from the method's file",
-    dataset: "from the dataset loader", decision: "from DECISIONS.md", rule: "from the README", concept: "explanation", rongpt: "about RonGPT",
+    dataset: "from the dataset loader", llm: "from docs/LLM.md", run: "from the raw result files", howto: "from the README", decision: "from DECISIONS.md", rule: "from the README", concept: "explanation", rongpt: "about RonGPT",
   };
 
   function addQuestion(text) { log.append(el("div", "msg you", text)); }

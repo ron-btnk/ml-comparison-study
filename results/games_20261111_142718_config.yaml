@@ -1,0 +1,217 @@
+paths:
+  data_dir: data
+  results_dir: results
+  docs_dir: docs
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+tuning:
+  n_candidates: 20
+  cv_folds: 5
+  n_jobs: -1
+stats:
+  alpha: 0.05
+limits:
+  svm_max_iter: 20000
+quick: false
+splits:
+  shuffle:
+    test_size: 0.2
+  walk_forward:
+    n_folds: 5
+    min_train_fraction: 0.5
+models:
+- linear_regression
+- logistic_regression
+- knn
+- svm
+- decision_tree
+- random_forest
+- gradient_boosting
+baselines:
+- majority
+- same_as_yesterday
+- random
+markets:
+  stocks:
+  - AAPL
+  - MSFT
+  - JPM
+  forex:
+  - EURUSD=X
+  - GBPUSD=X
+  - USDJPY=X
+  start: '2004-01-01'
+  end: '2025-12-31'
+  cost_bps: &id001
+    stocks: 5
+    forex: 1
+  suspicious_accuracy:
+    short: 0.56
+    long: 0.75
+llm:
+  seed: 0
+  models_dir: models
+  use_variant: placeholder
+  data:
+    n_train: 60000
+    n_val: 2000
+    n_test: 2000
+    holdout_fraction: 0.15
+  model:
+    d_model: 192
+    n_layers: 6
+    n_heads: 6
+    block_size: 160
+    dropout: 0.1
+  train:
+    steps: 2500
+    batch_size: 64
+    lr: 0.0006
+    warmup_steps: 100
+    weight_decay: 0.01
+    eval_every: 250
+    max_minutes: 25
+    threads: 0
+  sample:
+    temperature: 0.8
+    top_k: 40
+    top_p: 0.95
+    max_new_tokens: 120
+    attempts: 3
+  eval:
+    n_test_prompts: 400
+    n_samples_same_input: 20
+  quick:
+    data:
+      n_train: 3000
+      n_val: 200
+      n_test: 200
+    train:
+      steps: 60
+      eval_every: 20
+      max_minutes: 3
+    eval:
+      n_test_prompts: 40
+domains:
+  medical:
+    title: Medical diagnosis
+    llm_name: medical
+    metrics:
+    - recall
+    - roc_auc
+    tune_on: f1
+    primary_metric: roc_auc
+    datasets:
+      heart_disease:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data
+      breast_cancer:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data
+      diabetes:
+        url: https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv
+  daytoday:
+    title: Day-to-day predictions
+    llm_name: day-to-day
+    datasets:
+      house_prices:
+        url: https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv
+        metrics:
+        - rmse
+        max_rows: 4000
+        max_rows_seed: 0
+      bike_share:
+        url: https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
+        metrics:
+        - rmse
+      spam:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/spambase/spambase.data
+        metrics:
+        - f1
+  games:
+    title: Games
+    llm_name: games
+    simulation:
+      seed: 0
+      n_samples: 4000
+      width: 1.0
+      height: 1.0
+      min_speed: 0.5
+      max_speed: 1.5
+      max_angle_deg: 70
+      away_fraction: 0.3
+      dead_zone: 0.05
+      sensor_noise: 0.02
+    datasets:
+      tic_tac_toe:
+        url: https://archive.ics.uci.edu/ml/machine-learning-databases/tic-tac-toe/tic-tac-toe.data
+        metrics:
+        - accuracy
+      pingpong_mechanics:
+        metrics:
+        - rmse
+      pingpong_strategy:
+        metrics:
+        - accuracy
+  markets_short:
+    title: Markets, next day
+    llm_name: next-day markets
+    market: short
+    start: '2016-01-01'
+    metrics:
+    - accuracy
+    - net_return
+    tune_on: accuracy
+    cost_bps: *id001
+    stocks:
+    - AAPL
+    - MSFT
+    - JPM
+    forex:
+    - EURUSD=X
+    - GBPUSD=X
+    - USDJPY=X
+    end: '2025-12-31'
+    loader: market_short
+    datasets:
+      AAPL:
+        ticker: AAPL
+      MSFT:
+        ticker: MSFT
+      JPM:
+        ticker: JPM
+      EURUSD=X:
+        ticker: EURUSD=X
+      GBPUSD=X:
+        ticker: GBPUSD=X
+      USDJPY=X:
+        ticker: USDJPY=X
+  markets_long:
+    title: Markets, 3 to 12 months
+    llm_name: long-term markets
+    market: long
+    metrics:
+    - accuracy
+    - net_return
+    tune_on: accuracy
+    datasets:
+      long_3m:
+        horizon_days: 63
+      long_6m:
+        horizon_days: 126
+      long_12m:
+        horizon_days: 252
+    cost_bps: *id001
+    stocks:
+    - AAPL
+    - MSFT
+    - JPM
+    forex:
+    - EURUSD=X
+    - GBPUSD=X
+    - USDJPY=X
+    start: '2004-01-01'
+    end: '2025-12-31'
+    loader: market_long

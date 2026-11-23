@@ -222,6 +222,7 @@ function start() {
     b.addEventListener("click", () => show(id));
     tabs.append(b);
   }
+  tabs.append(h("a", { href: "practicals.html" }, "Practicals →"));
   tabs.append(h("a", { href: "rongpt.html" }, "Ask RonGPT →"));
   tabs.append(h("a", { href: "how-it-works.html" }, "How it works →"));
 

@@ -1,0 +1,136 @@
+run_id,domain,dataset,task,seed,fold,n_train,n_test,model,kind,best_params,n_candidates,fit_seconds,metric,value
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,majority,baseline,,0,0.0,accuracy,0.6510416666666666
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,random,baseline,,0,0.0,accuracy,0.5104166666666666
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,logistic_regression,model,"{""C"": 15.848931924611142}",20,6.29,accuracy,0.9791666666666666
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,knn,model,"{""weights"": ""uniform"", ""p"": 2, ""n_neighbors"": 11}",20,0.68,accuracy,0.890625
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,svm,model,"{""kernel"": ""linear"", ""gamma"": ""scale"", ""C"": 0.1}",20,0.75,accuracy,0.9791666666666666
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,decision_tree,model,"{""min_samples_leaf"": 1, ""max_depth"": null, ""ccp_alpha"": 0.001}",20,0.35,accuracy,0.9583333333333334
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": 0.5, ""max_depth"": null}",20,8.58,accuracy,0.9791666666666666
+20261111_142718,games,tic_tac_toe,classification,0,0,766,192,gradient_boosting,model,"{""subsample"": 1.0, ""n_estimators"": 300, ""max_depth"": 5, ""learning_rate"": 0.3, ""colsample_bytree"": 0.7}",20,4.09,accuracy,0.984375
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,majority,baseline,,0,0.0,accuracy,0.6510416666666666
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,random,baseline,,0,0.0,accuracy,0.5
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,logistic_regression,model,"{""C"": 1.0}",20,0.41,accuracy,0.9947916666666666
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,knn,model,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 15}",20,0.47,accuracy,0.953125
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,svm,model,"{""kernel"": ""linear"", ""gamma"": 0.1, ""C"": 1.0}",20,0.76,accuracy,0.9947916666666666
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,decision_tree,model,"{""min_samples_leaf"": 1, ""max_depth"": 12, ""ccp_alpha"": 0.001}",20,0.44,accuracy,0.9635416666666666
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,random_forest,model,"{""n_estimators"": 100, ""min_samples_leaf"": 2, ""max_features"": 1.0, ""max_depth"": 20}",20,8.59,accuracy,0.9895833333333334
+20261111_142718,games,tic_tac_toe,classification,1,0,766,192,gradient_boosting,model,"{""subsample"": 1.0, ""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.1, ""colsample_bytree"": 1.0}",20,1.35,accuracy,0.9947916666666666
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,majority,baseline,,0,0.0,accuracy,0.6510416666666666
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,random,baseline,,0,0.0,accuracy,0.4635416666666667
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,logistic_regression,model,"{""C"": 1.0}",20,0.43,accuracy,0.9791666666666666
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,knn,model,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 15}",20,0.48,accuracy,0.9479166666666666
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,svm,model,"{""kernel"": ""rbf"", ""gamma"": 0.01, ""C"": 100.0}",20,0.76,accuracy,1.0
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,decision_tree,model,"{""min_samples_leaf"": 1, ""max_depth"": null, ""ccp_alpha"": 0.0}",20,0.34,accuracy,0.9479166666666666
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,random_forest,model,"{""n_estimators"": 100, ""min_samples_leaf"": 1, ""max_features"": 0.5, ""max_depth"": 20}",20,8.27,accuracy,0.9895833333333334
+20261111_142718,games,tic_tac_toe,classification,2,0,766,192,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 300, ""max_depth"": 7, ""learning_rate"": 0.05, ""colsample_bytree"": 0.7}",20,1.33,accuracy,0.9895833333333334
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,majority,baseline,,0,0.0,accuracy,0.6510416666666666
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,random,baseline,,0,0.0,accuracy,0.4791666666666667
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,logistic_regression,model,"{""C"": 6.309573444801943}",20,0.39,accuracy,0.9895833333333334
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,knn,model,"{""weights"": ""uniform"", ""p"": 2, ""n_neighbors"": 11}",20,0.42,accuracy,0.8802083333333334
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,svm,model,"{""kernel"": ""rbf"", ""gamma"": ""scale"", ""C"": 10.0}",20,0.81,accuracy,1.0
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,decision_tree,model,"{""min_samples_leaf"": 1, ""max_depth"": 8, ""ccp_alpha"": 0.001}",20,0.47,accuracy,0.9583333333333334
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,random_forest,model,"{""n_estimators"": 100, ""min_samples_leaf"": 1, ""max_features"": 0.5, ""max_depth"": null}",20,12.54,accuracy,0.9895833333333334
+20261111_142718,games,tic_tac_toe,classification,3,0,766,192,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 100, ""max_depth"": 7, ""learning_rate"": 0.3, ""colsample_bytree"": 1.0}",20,2.12,accuracy,0.9947916666666666
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,majority,baseline,,0,0.0,accuracy,0.6510416666666666
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,random,baseline,,0,0.0,accuracy,0.453125
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,logistic_regression,model,"{""C"": 2.5118864315095824}",20,0.63,accuracy,0.9895833333333334
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,knn,model,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 11}",20,0.64,accuracy,0.8802083333333334
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,svm,model,"{""kernel"": ""linear"", ""gamma"": ""scale"", ""C"": 0.1}",20,1.07,accuracy,0.9895833333333334
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,decision_tree,model,"{""min_samples_leaf"": 1, ""max_depth"": 8, ""ccp_alpha"": 0.0}",20,0.49,accuracy,0.9479166666666666
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": 0.5, ""max_depth"": 10}",20,12.68,accuracy,0.9947916666666666
+20261111_142718,games,tic_tac_toe,classification,4,0,766,192,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 300, ""max_depth"": 5, ""learning_rate"": 0.05, ""colsample_bytree"": 1.0}",20,2.43,accuracy,0.9947916666666666
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,majority,baseline,,0,0.0,rmse,0.291285203501183
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,same_as_yesterday,baseline,,0,0.0,rmse,
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,random,baseline,,0,0.0,rmse,0.4176863209539535
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,linear_regression,model,"{""alpha"": 31.622776601683793}",20,0.56,rmse,0.26812664928362706
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,knn,model,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 7}",20,0.49,rmse,0.11384624288838953
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,svm,model,"{""regressor__kernel"": ""rbf"", ""regressor__gamma"": 1.0, ""regressor__epsilon"": 0.1, ""regressor__C"": 1.0}",20,6.48,rmse,0.09455540167561871
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,decision_tree,model,"{""min_samples_leaf"": 5, ""max_depth"": null, ""ccp_alpha"": 0.0}",20,0.46,rmse,0.17015316372769776
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""max_depth"": 20}",20,18.28,rmse,0.12212941520665907
+20261111_142718,games,pingpong_mechanics,regression,0,0,2287,572,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 300, ""max_depth"": 7, ""learning_rate"": 0.05, ""colsample_bytree"": 1.0}",20,4.4,rmse,0.11216579675485883
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,majority,baseline,,0,0.0,rmse,0.29354418306283225
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,same_as_yesterday,baseline,,0,0.0,rmse,
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,random,baseline,,0,0.0,rmse,0.4091122482490681
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,linear_regression,model,"{""alpha"": 31.622776601683793}",20,0.32,rmse,0.26485923208183526
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,knn,model,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 9}",20,0.34,rmse,0.11228804111005422
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,svm,model,"{""regressor__kernel"": ""rbf"", ""regressor__gamma"": 1.0, ""regressor__epsilon"": 0.01, ""regressor__C"": 10.0}",20,7.32,rmse,0.09134897248789751
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,decision_tree,model,"{""min_samples_leaf"": 5, ""max_depth"": null, ""ccp_alpha"": 0.0}",20,0.47,rmse,0.1617889448831078
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,random_forest,model,"{""n_estimators"": 100, ""min_samples_leaf"": 1, ""max_features"": 1.0, ""max_depth"": 20}",20,18.72,rmse,0.12258721496393689
+20261111_142718,games,pingpong_mechanics,regression,1,0,2287,572,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 100, ""max_depth"": 7, ""learning_rate"": 0.1, ""colsample_bytree"": 1.0}",20,21.74,rmse,0.1237430687115225
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,majority,baseline,,0,0.0,rmse,0.29373131710155603
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,same_as_yesterday,baseline,,0,0.0,rmse,
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,random,baseline,,0,0.0,rmse,0.41300983062927094
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,linear_regression,model,"{""alpha"": 31.622776601683793}",20,3.78,rmse,0.2699551230465331
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,knn,model,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 9}",20,5.83,rmse,0.10985669457519455
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,svm,model,"{""regressor__kernel"": ""rbf"", ""regressor__gamma"": 1.0, ""regressor__epsilon"": 0.1, ""regressor__C"": 10.0}",20,38.2,rmse,0.08156049252130594
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,decision_tree,model,"{""min_samples_leaf"": 5, ""max_depth"": 12, ""ccp_alpha"": 0.0}",20,3.31,rmse,0.17532613367118574
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": 1.0, ""max_depth"": 20}",20,85.57,rmse,0.12119717315941772
+20261111_142718,games,pingpong_mechanics,regression,2,0,2287,572,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 100, ""max_depth"": 7, ""learning_rate"": 0.05, ""colsample_bytree"": 1.0}",20,20.49,rmse,0.12425299061669358
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,majority,baseline,,0,0.0,rmse,0.28693886964122267
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,same_as_yesterday,baseline,,0,0.0,rmse,
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,random,baseline,,0,0.0,rmse,0.41333397671793876
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,linear_regression,model,"{""alpha"": 10.0}",20,3.29,rmse,0.2566909242537371
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,knn,model,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 7}",20,3.61,rmse,0.10345432939841834
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,svm,model,"{""regressor__kernel"": ""rbf"", ""regressor__gamma"": 1.0, ""regressor__epsilon"": 0.3, ""regressor__C"": 10.0}",20,31.08,rmse,0.0795779813731528
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,decision_tree,model,"{""min_samples_leaf"": 20, ""max_depth"": null, ""ccp_alpha"": 0.0}",20,3.29,rmse,0.1896124979922197
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": 1.0, ""max_depth"": null}",20,98.2,rmse,0.11690812598848493
+20261111_142718,games,pingpong_mechanics,regression,3,0,2287,572,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 100, ""max_depth"": 7, ""learning_rate"": 0.3, ""colsample_bytree"": 1.0}",20,13.24,rmse,0.12287218957060392
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,majority,baseline,,0,0.0,rmse,0.29403061235943945
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,same_as_yesterday,baseline,,0,0.0,rmse,
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,random,baseline,,0,0.0,rmse,0.4107631056246353
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,linear_regression,model,"{""alpha"": 3.1622776601683795}",20,0.5,rmse,0.2700847231469172
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,knn,model,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 5}",20,0.5,rmse,0.10479118075053796
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,svm,model,"{""regressor__kernel"": ""rbf"", ""regressor__gamma"": 1.0, ""regressor__epsilon"": 0.1, ""regressor__C"": 1.0}",20,9.06,rmse,0.0830877467340205
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,decision_tree,model,"{""min_samples_leaf"": 5, ""max_depth"": 12, ""ccp_alpha"": 0.0}",20,0.36,rmse,0.16489008847870706
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": 1.0, ""max_depth"": null}",20,17.17,rmse,0.11673230521755826
+20261111_142718,games,pingpong_mechanics,regression,4,0,2287,572,gradient_boosting,model,"{""subsample"": 1.0, ""n_estimators"": 300, ""max_depth"": 7, ""learning_rate"": 0.05, ""colsample_bytree"": 1.0}",20,3.82,rmse,0.11794456004963702
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,majority,baseline,,0,0.0,accuracy,0.45625
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,random,baseline,,0,0.0,accuracy,0.3425
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,logistic_regression,model,"{""C"": 0.025118864315095822}",20,0.46,accuracy,0.74
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,knn,model,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 9}",20,0.48,accuracy,0.8525
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,svm,model,"{""kernel"": ""rbf"", ""gamma"": 1.0, ""C"": 1.0}",20,7.25,accuracy,0.86375
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,decision_tree,model,"{""min_samples_leaf"": 1, ""max_depth"": null, ""ccp_alpha"": 0.001}",20,0.47,accuracy,0.835
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""max_depth"": 20}",20,34.2,accuracy,0.88125
+20261111_142718,games,pingpong_strategy,classification,0,0,3200,800,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 300, ""max_depth"": 7, ""learning_rate"": 0.05, ""colsample_bytree"": 1.0}",20,86.83,accuracy,0.88625
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,majority,baseline,,0,0.0,accuracy,0.4575
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,random,baseline,,0,0.0,accuracy,0.32125
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,logistic_regression,model,"{""C"": 100.0}",20,5.5,accuracy,0.76125
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,knn,model,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 9}",20,11.92,accuracy,0.85125
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,svm,model,"{""kernel"": ""rbf"", ""gamma"": ""scale"", ""C"": 100.0}",20,47.83,accuracy,0.88125
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,decision_tree,model,"{""min_samples_leaf"": 10, ""max_depth"": 12, ""ccp_alpha"": 0.001}",20,6.3,accuracy,0.8275
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""max_depth"": 20}",20,183.51,accuracy,0.86875
+20261111_142718,games,pingpong_strategy,classification,1,0,3200,800,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 300, ""max_depth"": 5, ""learning_rate"": 0.3, ""colsample_bytree"": 1.0}",20,82.33,accuracy,0.87625
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,majority,baseline,,0,0.0,accuracy,0.45625
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,random,baseline,,0,0.0,accuracy,0.35
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,logistic_regression,model,"{""C"": 0.01}",20,6.31,accuracy,0.76125
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,knn,model,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 15}",20,4.07,accuracy,0.845
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,svm,model,"{""kernel"": ""rbf"", ""gamma"": 0.1, ""C"": 100.0}",20,39.01,accuracy,0.87
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,decision_tree,model,"{""min_samples_leaf"": 10, ""max_depth"": 8, ""ccp_alpha"": 0.0}",20,6.31,accuracy,0.825
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""max_depth"": null}",20,170.38,accuracy,0.87375
+20261111_142718,games,pingpong_strategy,classification,2,0,3200,800,gradient_boosting,model,"{""subsample"": 1.0, ""n_estimators"": 100, ""max_depth"": 7, ""learning_rate"": 0.3, ""colsample_bytree"": 1.0}",20,72.33,accuracy,0.89375
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,majority,baseline,,0,0.0,accuracy,0.45625
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,random,baseline,,0,0.0,accuracy,0.345
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,logistic_regression,model,"{""C"": 0.000630957344480193}",20,6.75,accuracy,0.75
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,knn,model,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 9}",20,7.86,accuracy,0.85375
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,svm,model,"{""kernel"": ""rbf"", ""gamma"": ""scale"", ""C"": 10.0}",20,48.32,accuracy,0.875
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,decision_tree,model,"{""min_samples_leaf"": 5, ""max_depth"": 12, ""ccp_alpha"": 0.001}",20,6.97,accuracy,0.8225
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,random_forest,model,"{""n_estimators"": 100, ""min_samples_leaf"": 1, ""max_features"": 0.5, ""max_depth"": null}",20,203.71,accuracy,0.87625
+20261111_142718,games,pingpong_strategy,classification,3,0,3200,800,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 300, ""max_depth"": 5, ""learning_rate"": 0.1, ""colsample_bytree"": 0.7}",20,68.58,accuracy,0.865
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,majority,baseline,,0,0.0,accuracy,0.45625
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,same_as_yesterday,baseline,,0,0.0,accuracy,
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,random,baseline,,0,0.0,accuracy,0.30875
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,logistic_regression,model,"{""C"": 0.003981071705534973}",20,5.31,accuracy,0.775
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,knn,model,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 21}",20,3.39,accuracy,0.845
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,svm,model,"{""kernel"": ""rbf"", ""gamma"": 1.0, ""C"": 1.0}",20,7.77,accuracy,0.8675
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,decision_tree,model,"{""min_samples_leaf"": 1, ""max_depth"": 8, ""ccp_alpha"": 0.0}",20,0.55,accuracy,0.81375
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,random_forest,model,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": 0.5, ""max_depth"": null}",20,26.51,accuracy,0.8675
+20261111_142718,games,pingpong_strategy,classification,4,0,3200,800,gradient_boosting,model,"{""subsample"": 0.7, ""n_estimators"": 300, ""max_depth"": 5, ""learning_rate"": 0.05, ""colsample_bytree"": 1.0}",20,11.53,accuracy,0.86875

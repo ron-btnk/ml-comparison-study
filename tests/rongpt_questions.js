@@ -43,6 +43,13 @@ const CASES = [
   ["why was the tuning metric changed", ["change"]],
   ["why 4000 rows for house prices", ["decision-5"]],
   ["what are the rules", ["rules", "concept-pre-registration"]],
+  // how to use the project
+  ["how do I run the whole study", ["howto-run"]],
+  ["how can I change the stocks", ["howto-tickers"]],
+  // details of the runs
+  ["what settings were chosen for random forest on spam", ["params-spam-random_forest"]],
+  ["how long did the svm take on house prices", ["time-house_prices"]],
+  ["how many rows does tic tac toe have", ["size-tic_tac_toe"]],
   // about itself
   ["who are you", ["rongpt-who"]],
   ["what can't you do", ["rongpt-limits"]],

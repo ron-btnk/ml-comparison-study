@@ -142,6 +142,7 @@ def train_variant(cfg: dict, variant: str, log=print) -> Path:
     models_dir.mkdir(exist_ok=True)
     ckpt_path = models_dir / f"llm_{variant}{tag}.pt"
 
+    lengths = (x_train != tok.pad_id).sum(dim=1)   # number of real tokens in each example
     history, best_val, start = [], float("inf"), time.time()
     deadline = start + t["max_minutes"] * 60
     model.train()
@@ -149,7 +150,10 @@ def train_variant(cfg: dict, variant: str, log=print) -> Path:
         for group in optimiser.param_groups:
             group["lr"] = learning_rate(step, t)
         rows = torch.randint(0, len(x_train), (t["batch_size"],))     # a random batch of examples
-        _, loss = model(x_train[rows], y_train[rows])
+        # Cut the batch to its longest example. Everything after that is
+        # padding, and computing on padding would only waste time.
+        width = int(lengths[rows].max())
+        _, loss = model(x_train[rows, :width], y_train[rows, :width])
         optimiser.zero_grad(set_to_none=True)
         loss.backward()                                               # work out how to change each weight
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)       # cap the update size, for stability

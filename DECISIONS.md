@@ -25,6 +25,9 @@ README rule.
 | 14 | The language model's input has a three-valued verdict (significant, not significant, baseline ahead) instead of a yes/no flag. | The study really does contain datasets where no model beats the baseline. With only yes/no, a report would have to say "the model beat the baseline, not significantly" even when it lost. |
 | 15 | The language model's training scores are drawn from realistic ranges per domain and always agree with the verdict. | Random numbers produced examples such as a model "beating" a baseline with a worse score. The model does not interpret numbers, but its training text should not contradict itself. |
 | 16 | A language-model report is shown only if it passes a fact-check of numbers, model and baseline names, and verdict wording; otherwise the template report is shown. | The plan required the number check. Names and verdict were added because a fluent report with the right numbers and the wrong verdict would be worse than no report. |
+| 17 | Added a score out of 100 per method (`python run.py score`), next to the Friedman ranking, not instead of it. Per dataset: the share of the gap between the best baseline and a perfect score that the model closes (for errors: the share of the baseline's error it removes). Averaged per domain, then across domains with weights in config.yaml (all 1). | Ranks treat a 0.1% win and a 17% win the same. The score shows how big the wins are; the Friedman test still decides whether a difference is real. Added after some results existed, so it is recorded here. |
+| 18 | Ping pong arena (`python run.py arena`) and a playable window (`python run.py play`). Each model plays with the settings it chose in the study, deciding every 40 ms from noisy readings. Ranked by Elo. | A visual second test of the same models. It is not part of the pre-registered results. Commentary comes from templates, because RonGPT was only trained to write result reports. |
+| 19 | Practicals page (`python run.py practicals`, docs/practicals.html): the models are exported as numbers and re-run in the browser by docs/practicals/engine.js. Each is trained on a train part with its study settings (75/25 in time order for markets, 80/20 shuffled otherwise; ping pong on the arena's simulated moments). | A static page cannot run Python. `node tests/test_practicals.js` checks the browser's answers against Python's on 120 to 300 rows per model (classes exactly, numbers to 1e-6, or 1e-5 for XGBoost, which adds in 32-bit floats). The page's scoreboard is one split for illustration; it is not part of the pre-registered results. |
 
 ## Changes made after seeing a result
 
@@ -44,3 +47,14 @@ README rule.
 - **Caveat.** This change was made after looking at test results, which is exactly
   what a pre-written plan is meant to limit. It is recorded here so a reader can
   judge it, and the original results file is kept for comparison.
+
+### 2026-11-23: ping pong bots ask the model once per decision (no effect on results)
+
+- A bot used to call `predict_proba` (for the confidence bars) and then `predict`
+  (for the move), so every model did its work twice. The 300-tree random forest
+  needed ~94 ms per decision, far too slow for the live window (25 decisions a second).
+- Now the move is the most likely class from the one `predict_proba` call. For
+  every classifier here that is exactly what `predict` returns, so moves, arena
+  matches and results are unchanged. Models without `predict_proba` (SVM) still use `predict`.
+- The window also follows the real clock now (it ran at about one fifth of the
+  intended speed). This changes only what is shown, not the game rules.

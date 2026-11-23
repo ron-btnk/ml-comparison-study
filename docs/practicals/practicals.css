@@ -1,0 +1,57 @@
+/* Practicals page. Builds on style.css (colours are its variables). */
+:root { --court: #10331f; }
+@media (prefers-color-scheme: dark) { :root { --court: #0b2416; } }
+
+main.wide { max-width: 1440px; }
+.lead { max-width: 90ch; }
+h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 12px 0 4px; }
+.ok { color: var(--good); }
+.bad { color: #d6455d; }
+button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--hairline);
+  background: var(--surface); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--model); }
+button.primary { background: var(--model); color: #fff; border-color: var(--model); }
+select { font: inherit; font-size: 13px; background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-radius: 5px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+canvas { display: block; width: 100%; }
+
+/* ---- ping pong ---- */
+.pp-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 10px 0 14px; font-size: 14px; }
+.pp-grid { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(320px, 1.6fr) minmax(250px, 1fr); gap: 14px; align-items: start; }
+.pp-court canvas { border-radius: 10px; aspect-ratio: 640 / 420; height: auto; outline: none; }
+.pp-court canvas:focus-visible { box-shadow: 0 0 0 2px var(--model); }
+.head h3 { margin-bottom: 4px; }
+.head .gauge { margin: 4px 0; }
+.nums { font: 12px ui-monospace, Consolas, monospace; border-collapse: collapse; width: 100%; }
+.nums td { padding: 1px 4px; border-bottom: 1px solid var(--hairline); }
+.nums td:last-child { text-align: right; }
+.bar { display: grid; grid-template-columns: 44px 1fr 92px; gap: 6px; align-items: center; font-size: 13px; margin: 3px 0; }
+.bar i { display: block; height: 12px; border-radius: 3px; min-width: 1px; transition: width .08s; }
+.bar em { font-style: normal; color: var(--ink-2); font-size: 12px; }
+.axes { margin: 4px 0; }
+@media (max-width: 1100px) {
+  .pp-grid { grid-template-columns: 1fr 1fr; }
+  .pp-court { grid-column: 1 / -1; order: -1; }
+}
+@media (max-width: 640px) { .pp-grid { grid-template-columns: 1fr; } }
+
+/* ---- the what-if lab ---- */
+.lab { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(260px, 1fr) minmax(300px, 1.4fr); gap: 14px; align-items: start; }
+.lab.rg { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1000px) { .lab, .lab.rg { grid-template-columns: 1fr; } }
+.slider { display: grid; grid-template-columns: 1fr 70px; gap: 0 8px; font-size: 13px; margin: 6px 0; align-items: center; }
+.slider span { grid-column: 1 / -1; color: var(--ink-2); }
+.slider input { width: 100%; accent-color: var(--model); }
+.slider output { text-align: right; font: 12px ui-monospace, Consolas, monospace; }
+.truth { background: var(--neutral-bg); padding: 6px 10px; border-radius: 6px; }
+.answer { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; text-align: left; margin: 0 0 6px; }
+.answer.on { border-color: var(--model); box-shadow: inset 3px 0 0 var(--model); }
+.answer .nm { font-weight: 600; font-size: 13.5px; }
+.answer .ans { font-size: 13.5px; text-align: right; }
+.answer .meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--neutral-bg); }
+.answer .meter i { display: block; height: 100%; }
+.board { border-collapse: collapse; width: 100%; max-width: 760px; font-size: 14px; margin: 10px 0; }
+.board th, .board td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--hairline); }
+.board tr.base td { color: var(--ink-2); font-style: italic; }
+.hbar { display: inline-block; width: 140px; height: 9px; background: var(--neutral-bg); border-radius: 4px; margin-right: 8px; vertical-align: middle; overflow: hidden; }
+.hbar i { display: block; height: 100%; }

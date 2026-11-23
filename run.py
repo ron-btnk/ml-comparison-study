@@ -14,6 +14,9 @@
     python run.py llm-train        train it (both number variants); loss curves go to results/
     python run.py llm-eval         measure number accuracy and variety (written into docs/LLM.md)
     python run.py llm-sample       let it write the reports for the real results
+    python run.py score            a score out of 100 per method, where the size of each win counts
+    python run.py arena            the models play a ping pong tournament, with live commentary
+    python run.py play             play ping pong against the models yourself (opens a window)
     python run.py list             show what is configured
 """
 
@@ -26,7 +29,7 @@ import time
 import pandas as pd
 
 from mlstudy import loaders  # noqa: F401  (importing registers the loaders)
-from mlstudy.config import dataset_settings, load_config, path_of
+from mlstudy.config import ROOT, dataset_settings, load_config, path_of
 from mlstudy.errors import StudyError
 from mlstudy.evaluate import evaluate_dataset
 from mlstudy.loaders import load_dataset
@@ -127,9 +130,15 @@ def step_knowledge(cfg: dict) -> None:
 def step_finish(cfg: dict) -> None:
     """Everything that comes after the experiments, in the right order."""
     import importlib.util
-    steps = [step_stats, step_charts, step_methods, step_leakage]
+    steps = [step_stats, step_score, step_charts, step_methods, step_leakage]
     if importlib.util.find_spec("mlstudy.knowledge"):
         steps.append(step_knowledge)
+    # If RonGPT has been trained, let it write the reports for these fresh
+    # statistics. Without a trained model the dashboard shows template reports.
+    tag = "_quick" if cfg["quick"] else ""
+    trained = ROOT / cfg["llm"]["models_dir"] / f"llm_{cfg['llm']['use_variant']}{tag}.pt"
+    if trained.exists():
+        steps.append(step_llm_sample)
     for step in steps + [step_dashboard]:
         step(cfg)
 
@@ -168,11 +177,38 @@ def step_llm_sample(cfg: dict) -> None:
     _llm()[1].write_real_reports(cfg)
 
 
+def step_score(cfg: dict) -> None:
+    from mlstudy.scoring import score_text
+    print("\n=== Scores out of 100 ===")
+    print(score_text(cfg, quick=cfg["quick"]))
+
+
+def step_arena(cfg: dict) -> None:
+    from mlstudy.arena import tournament
+    tournament(cfg, n_narrated=1 if cfg["quick"] else 3, rounds=1 if cfg["quick"] else 2,
+               speed=4.0 if cfg["quick"] else 1.0)
+
+
+def step_play(cfg: dict) -> None:
+    from mlstudy.play import play
+    print("Opening the ping pong window (training the players takes a few seconds)...")
+    play(cfg)
+
+
+def step_practicals(cfg: dict) -> None:
+    from mlstudy.practicals import export_all
+    print("\n=== Practicals: exporting the trained models to the web page ===")
+    written = export_all(cfg)
+    print(f"\n  {len(written)} practical(s) written. Open docs/practicals.html in your browser.")
+
+
 # Steps that are not domains. Each takes the loaded config.
 STEPS = {"leakage": step_leakage, "stats": step_stats, "charts": step_charts, "methods": step_methods,
          "dashboard": step_dashboard, "finish": step_finish, "knowledge": step_knowledge,
          "llm-data": step_llm_data, "llm-train": step_llm_train, "llm-eval": step_llm_eval,
-         "llm-sample": step_llm_sample}
+         "llm-sample": step_llm_sample,
+         "score": step_score, "arena": step_arena, "play": step_play,
+         "practicals": step_practicals}
 
 
 def show_list(cfg: dict) -> None:
@@ -192,7 +228,7 @@ def main(argv=None) -> int:
     parser.add_argument("--config", default=None, help="path to another config file")
     args = parser.parse_args(argv)
     # Show each progress line immediately, even when output goes to a file.
-    sys.stdout.reconfigure(line_buffering=True)
+    sys.stdout.reconfigure(line_buffering=True, encoding="utf-8", errors="replace")
     try:
         cfg = load_config(args.config, quick=args.quick) if args.config else load_config(quick=args.quick)
         if args.step == "list":
