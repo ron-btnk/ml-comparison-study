@@ -48,7 +48,8 @@
   let C = {};
   const listeners = [];
   function readColours() {
-    const s = getComputedStyle(document.documentElement);
+    // Read from <body>: the console and arcade looks set their colours there (style.css).
+    const s = getComputedStyle(document.body || document.documentElement);
     C = Object.fromEntries(NAMES.map((n) => [n, s.getPropertyValue("--" + n).trim() || "#888"]));
   }
   const col = (n) => C[n] || (readColours(), C[n]);
@@ -56,6 +57,10 @@
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColours(); listeners.forEach((f) => f()); });
   }
   const onTheme = (f) => listeners.push(f);
+  // Switching between the game tabs (arcade) and the others changes colours: redraw with the new ones.
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    new MutationObserver(() => { readColours(); listeners.forEach((f) => f()); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
   function alpha(hex, a) {
     const h = hex.replace("#", "");
     if (h.length !== 6) return hex;

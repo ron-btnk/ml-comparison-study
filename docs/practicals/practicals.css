@@ -166,3 +166,9 @@ table.grid-table { border-collapse: collapse; width: 100%; font-size: 13px; marg
 .program-note { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--hairline); border-left: 3px solid var(--warn); border-radius: 6px; background: var(--surface); max-width: 110ch; font-size: 13.5px; }
 .program-note summary { cursor: pointer; }
 .program-note p { margin: 8px 0 2px; color: var(--ink-2); }
+
+/* Arcade: the two game tabs. Same console, brighter scoreboard. */
+body.arcade { --accent: #ffd23f; --c-pos: #36c5f0; }
+body.arcade .ptabs button[aria-selected=true] { color: #ffd23f; }
+body.arcade .practical h2, body.arcade .practical h3 { letter-spacing: -0.01em; }
+body.arcade button.primary { background: #ffd23f; border-color: #ffd23f; color: #07080d; }

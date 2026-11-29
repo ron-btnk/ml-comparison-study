@@ -4,11 +4,11 @@
 (function () {
   "use strict";
   const TABS = [
-    { key: "pingpong", title: "Games · Ping pong", mount: (h, P) => PingPong.mount(h, P) },
-    { key: "tictactoe", title: "Games · Tic tac toe", mount: (h, P) => TicTacToe.mount(h, P) },
-    { key: "medical", title: "Medical · Heart disease", mount: (h, P) => Medical.mount(h, P) },
-    { key: "housing", title: "Day-to-day · Housing", mount: (h, P) => Housing.mount(h, P) },
-    { key: "markets", title: "Markets · Ticker & date", mount: (h, P) => Markets.mount(h, P) },
+    { key: "pingpong", title: "Ping pong", mount: (h, P) => PingPong.mount(h, P) },
+    { key: "tictactoe", title: "Tic tac toe", mount: (h, P) => TicTacToe.mount(h, P) },
+    { key: "medical", title: "Heart disease", mount: (h, P) => Medical.mount(h, P) },
+    { key: "housing", title: "Housing", mount: (h, P) => Housing.mount(h, P) },
+    { key: "markets", title: "Markets", mount: (h, P) => Markets.mount(h, P) },
   ];
   const view = document.getElementById("view"), nav = document.getElementById("tabs");
   const loaded = {};
@@ -21,6 +21,7 @@
   function show(key) {
     const tab = TABS.find((t) => t.key === key) || TABS[0];
     [...nav.children].forEach((b) => b.setAttribute("aria-selected", b.dataset.key === tab.key));
+    document.body.classList.toggle("arcade", tab.key === "pingpong" || tab.key === "tictactoe");
     try { localStorage.setItem("practical-tab", tab.key); } catch (e) { /* private window */ }
     const host = U.el("div", { class: "practical" }, U.el("p", { class: "muted" }, "Loading the trained models…"));
     view.replaceChildren(host);

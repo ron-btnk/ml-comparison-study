@@ -32,9 +32,9 @@ from ..config import ROOT, load_config  # noqa: E402
 
 # Colours: two classes that stay distinguishable for colour-blind readers,
 # each with a pale tint for "the model would predict this class here".
-BLUE, ORANGE = "#4c9bf0", "#f0884f"
-BLUE_TINT, ORANGE_TINT = "#16304d", "#4a2a1c"     # dark theme, like the website
-SURFACE, INK, MUTED, GRID = "#12161c", "#d5dbe3", "#7b8594", "#232a33"
+BLUE, ORANGE = "#1f4e8c", "#c4532d"
+BLUE_TINT, ORANGE_TINT = "#dbe5f2", "#f4ddd3"     # notebook paper, like the results pages
+SURFACE, INK, MUTED, GRID = "#ffffff", "#1d1f22", "#6f747c", "#dcdcd6"
 # Dark theme for everything matplotlib draws by default (legends, tick labels, text).
 import matplotlib as _mpl  # noqa: E402
 _mpl.rcParams.update({"text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED,
@@ -67,7 +67,7 @@ def _style(ax, title: str, note: str):
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
-        ax.spines[side].set_color("#2e3742")
+        ax.spines[side].set_color("#b9bab3")
 
 
 def classifier_panels(name: str, heading: str, panels: list[tuple[str, object]], scale: bool) -> Path:
@@ -111,7 +111,7 @@ def regressor_panels(name: str, heading: str, panels: list[tuple[str, object]], 
         model = make_pipeline(StandardScaler(), estimator) if scale else estimator
         model.fit(X_tr, y_tr)
         rmse = float(np.sqrt(np.mean((model.predict(X_te) - y_te) ** 2)))
-        ax.scatter(X_te[:, 0], y_te, s=18, color="#8a93a1", edgecolor=SURFACE, linewidth=0.8, label="unseen test points")
+        ax.scatter(X_te[:, 0], y_te, s=18, color="#6f747c", edgecolor=SURFACE, linewidth=0.8, label="unseen test points")
         ax.plot(grid[:, 0], model.predict(grid), color=BLUE, linewidth=2, label="model's prediction")
         _style(ax, label, f"test error (RMSE) {rmse:.2f}")
         ax.grid(axis="y", color=GRID, linewidth=0.6)

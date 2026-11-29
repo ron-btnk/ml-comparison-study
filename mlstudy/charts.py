@@ -31,8 +31,8 @@ from .config import path_of  # noqa: E402
 from .metrics import get_metric  # noqa: E402
 from .results import fmt  # noqa: E402
 
-BLUE, GREY = "#4c9bf0", "#6b7584"
-SURFACE, INK, MUTED, GRID, AXIS = "#12161c", "#d5dbe3", "#7b8594", "#232a33", "#2e3742"     # dark theme, like the website
+BLUE, GREY = "#1f4e8c", "#a2a39c"
+SURFACE, INK, MUTED, GRID, AXIS = "#ffffff", "#1d1f22", "#6f747c", "#dcdcd6", "#b9bab3"     # notebook paper, like the results pages
 # Dark theme for everything matplotlib draws by default (legends, tick labels, text).
 import matplotlib as _mpl  # noqa: E402
 _mpl.rcParams.update({"text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED,

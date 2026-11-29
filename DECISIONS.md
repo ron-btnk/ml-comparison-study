@@ -185,3 +185,10 @@ README rule.
   are redrawn dark. Presentation only.
 - The Streamlit app was removed: it could not show the live, animated model views the website already
   has. The shareable version is the website in docs/ on GitHub Pages.
+
+## 2026-11-29 (evening): Three looks, one per kind of page
+
+- Reading pages (results, how it works, Ask RonGPT): a light "lab notebook", serif text, rules instead of
+  boxes; charts and method pictures redrawn to match. Pages where something runs (control panel,
+  practicals, live run): the dark console. The two game practicals: the console with a brighter scoreboard.
+  Presentation only.

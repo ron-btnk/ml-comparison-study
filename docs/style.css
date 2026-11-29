@@ -1,8 +1,30 @@
-/* Dashboard styles. Colours are defined once as variables, with a light and a
-   dark set, so every element follows the viewer's system theme. */
+/* Site styles. Three looks, chosen per page:
+     notebook (default)  pages you read: results, how it works, Ask RonGPT. Paper, serif text, rules instead of boxes.
+     body.console        pages where something runs: control panel, practicals. Dark, dense, monospace numbers.
+     body.console.arcade the two game practicals. The console with a brighter scoreboard.
+   Every colour is a variable, so practicals.css and the charts follow whichever look is on. */
 
 :root {
-  /* One dark theme for every page, the same instrument-console look as the live run. */
+  color-scheme: light;
+  --page: #f6f6f3;
+  --surface: #ffffff;
+  --ink: #1d1f22;
+  --ink-2: #4a4e55;
+  --muted: #6f747c;
+  --hairline: #dcdcd6;
+  --axis: #b9bab3;
+  --model: #1f4e8c;      /* learned models: fountain-pen blue */
+  --baseline: #a2a39c;   /* baselines: pencil grey */
+  --test: #c4532d;       /* the held-out test part in diagrams */
+  --good: #1d6b3a;
+  --good-bg: #e4efe7;
+  --neutral-bg: #ecece7;
+  --tint: #dbe5f2;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+body.console {
   color-scheme: dark;
   --page: #0c0f13;
   --surface: #12161c;
@@ -11,13 +33,19 @@
   --muted: #7b8594;
   --hairline: #232a33;
   --axis: #2e3742;
-  --model: #4c9bf0;      /* bars of learned models */
-  --baseline: #6b7584;   /* bars of baselines */
+  --model: #4c9bf0;
+  --baseline: #6b7584;
+  --test: #f0884f;
   --good: #3ecf8e;
   --good-bg: #10291f;
   --neutral-bg: #171c23;
   --tint: #173a63;
-  --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+body.console.arcade {
+  --page: #07080d;
+  --surface: #0f1119;
+  --hairline: #262a3a;
+  --model: #36c5f0;
 }
 
 * { box-sizing: border-box; }
@@ -25,7 +53,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 15px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 16px/1.6 var(--serif);
 }
 main, header.top, footer { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 header.top { padding-top: 28px; }
@@ -42,7 +70,7 @@ code { font: 13px ui-monospace, Consolas, monospace; background: var(--neutral-b
   margin: 14px 0 0; padding: 10px 14px; border-radius: 8px;
   background: var(--neutral-bg); color: var(--ink-2); font-size: 13.5px;
 }
-.banner.warn { border-left: 4px solid #fab219; }
+.banner.warn { border-left: 3px solid var(--test); }
 
 /* ---- tabs ---- */
 nav.tabs {
@@ -122,7 +150,7 @@ footer { color: var(--muted); font-size: 13px; padding-top: 26px; padding-bottom
 .diagram .soft { fill: var(--ink-2); font-size: 12px; }
 .diagram .box { fill: var(--surface); stroke: var(--axis); }
 .diagram .train { fill: var(--model); }
-.diagram .test { fill: #eb6834; }
+.diagram .test { fill: var(--test); }
 .diagram .gap { fill: var(--hairline); }
 .diagram .unused { fill: var(--neutral-bg); }
 .diagram .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
@@ -142,7 +170,7 @@ footer { color: var(--muted); font-size: 13px; padding-top: 26px; padding-bottom
 .tokens span.sel { outline: 2px solid var(--model); }
 .probs { display: grid; grid-template-columns: minmax(90px, 160px) 1fr 52px; gap: 4px 10px; align-items: center; font-size: 13px; }
 .probs .p { height: 12px; border-radius: 0 4px 4px 0; background: var(--model); }
-.probs .p.chosen { background: #eb6834; }
+.probs .p.chosen { background: var(--test); }
 
 /* ---- Ask RonGPT page ---- */
 .chat-card { padding-bottom: 16px; }
@@ -161,7 +189,7 @@ footer { color: var(--muted); font-size: 13px; padding-top: 26px; padding-bottom
 .ask input:focus-visible, .ask button:focus-visible, .chip:focus-visible { outline: 2px solid var(--model); outline-offset: 1px; }
 .ask button {
   font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 0; cursor: pointer;
-  background: var(--model); color: #fff;
+  background: var(--model); color: var(--page);
 }
 .chip {
   font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
@@ -182,6 +210,23 @@ footer { color: var(--muted); font-size: 13px; padding-top: 26px; padding-bottom
 nav.site-nav a[aria-current] { color: var(--ink); border-bottom-color: var(--model); font-weight: 600; }
 nav.tabs a.live-link { color: var(--model); font-weight: 600; }
 
-/* numbers line up in columns */
-.badge, .meta, .metric-title, table, .when { font-variant-numeric: tabular-nums; }
-h1 { letter-spacing: -0.02em; }
+
+/* ---- notebook details ---- */
+nav, table, .badge, .meta, .metric-title, .bars, .ranks, .legend, button, input, select, .small, .banner, footer, .diagram text, .chip, .when
+  { font-family: var(--sans); }
+.badge, .meta, .metric-title, table, .bars .val, .ranks, .when { font-variant-numeric: tabular-nums; }
+h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 21px; }
+body:not(.console) .card {
+  background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: 14px 0 6px; margin: 26px 0 8px;
+}
+body:not(.console) .banner { border-radius: 0; background: none; border-left: 3px solid var(--axis); padding: 4px 12px; }
+body:not(.console) .msg.bot { background: var(--surface); border: 1px solid var(--hairline); }
+body:not(.console) .chat-card { border-top: 0; }
+body:not(.console) .track .bar { border-radius: 0; }
+nav.tabs { font-size: 14.5px; }
+
+/* ---- console details ---- */
+body.console { font: 14px/1.5 var(--sans); }
+body.console .card, body.console .banner { border-radius: 6px; }
+body.console code, body.console pre { font-family: var(--mono); }
