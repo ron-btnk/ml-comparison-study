@@ -1,0 +1,10 @@
+# Netlify settings: the website is the docs/ folder as it is. Nothing to build.
+[build]
+  publish = "docs"
+  command = ""
+
+# Open the results page at the site's address.
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
