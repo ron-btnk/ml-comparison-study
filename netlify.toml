@@ -8,3 +8,13 @@
   from = "/"
   to = "/index.html"
   status = 200
+
+# Security headers. The site only loads its own files: no outside scripts, fonts or APIs.
+# worker-src blob: is for "Run it live", which starts its CPU threads from a script built in the page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
