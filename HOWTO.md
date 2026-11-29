@@ -227,3 +227,19 @@ Opening `docs\practicals.html` by double-click also works. The data files are 0.
   its name, plus a copy of the settings used.
 - `--quick` results are marked as such, are ignored by `python run.py finish`, and are not committed.
 - Nothing in this project trades, places orders or touches real money.
+
+## 9. The Streamlit web app (a shareable link)
+
+`webapp/streamlit_app.py` is a web app with the results, "diagnose a patient", "re-run an experiment", the
+seven methods and how they are tested. Try it on this computer:
+
+```powershell
+pip install streamlit
+python -m streamlit run webapp/streamlit_app.py
+```
+
+Put it online (free, like the Backtester): go to https://share.streamlit.io, sign in with GitHub, click
+**Create app**, choose repository `ron-btnk/ml-comparison-study`, branch `main`, main file path
+`webapp/streamlit_app.py`, pick an app URL, and **Deploy**. It installs `webapp/requirements.txt` (no PyTorch).
+New results appear after `python run.py finish` + commit + push. The free server sleeps after 12 hours
+without visitors, so the first load can take a minute.
