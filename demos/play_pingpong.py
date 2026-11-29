@@ -1,7 +1,7 @@
 """Ping pong with the trained models, on its own.
 
     python demos/play_pingpong.py                          window: menu, then you play against a model
-    python demos/play_pingpong.py --watch expert random_forest
+    python demos/play_pingpong.py --watch random random_forest
                                                            window: the match starts at once, two players, no menu
     python demos/play_pingpong.py --me random_forest       window: you (keys Up/Down or W/S) against a model, no menu
     python demos/play_pingpong.py --terminal knn svm       no window: one match drawn in the terminal with commentary
@@ -12,9 +12,13 @@
 
 Players: the six classification models (logistic_regression, knn, svm,
 decision_tree, random_forest, gradient_boosting) plus two reference players:
-"expert" follows the exact rule the training data came from, "random" moves
-at random. Every model learned ping pong from the same simulated moments, so
+"expert" is The Program, hand-written code that computes exactly where the ball
+lands (no machine learning, never wrong), and "random" moves at random. Every model learned ping pong from the same simulated moments, so
 how well it plays shows how well it learned. Training takes about 10 seconds.
+
+Learning players ("learn:random_forest", ...) exist after   python run.py learn.
+They learn from every match they play here:
+    python demos/play_pingpong.py --me learn:random_forest
 """
 
 from __future__ import annotations
@@ -24,14 +28,20 @@ import sys
 
 from _common import config, friendly_errors
 
-PLAYERS = ["logistic_regression", "knn", "svm", "decision_tree", "random_forest", "gradient_boosting",
-           "expert", "random"]
+MODELS = ["logistic_regression", "knn", "svm", "decision_tree", "random_forest", "gradient_boosting"]
+# "learn:knn" = the version of KNN that learns from its own games (after: python run.py learn)
+PLAYERS = MODELS + ["expert", "random"] + ["learn:" + m for m in MODELS]
 
 
 def window(cfg: dict, left: str | None, right: str | None, seconds: float | None) -> int:
     """Open the game window. With players given, skip the menu and start the match."""
     from mlstudy.play import PingPongApp
     app = PingPongApp(cfg)
+    missing = [p for p in (left, right) if p and p != "you" and p not in app.bots]
+    if missing:
+        app.root.destroy()
+        print(f"  Not available yet: {', '.join(missing)}. Learning players appear after:  python run.py learn")
+        return 1
     if right:
         app.left.set(left)
         app.right.set(right)
@@ -40,7 +50,7 @@ def window(cfg: dict, left: str | None, right: str | None, seconds: float | None
         def finish():
             g = app.game
             if g is not None:
-                names = [p if p == "you" else app.bots[p].title for p in app.players]
+                names = [app.title(p) for p in app.players]
                 print(f"  After {seconds:g} s: {names[0]} {g.score[0]} - {g.score[1]} {names[1]}"
                       f"  ({app.ticks} game steps played{', match over' if g.over else ''})")
             app.root.destroy()

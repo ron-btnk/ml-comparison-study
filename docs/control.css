@@ -1,0 +1,30 @@
+/* Control panel: the buttons that run the study (served by app.py). */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.tile { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.tile h3 { margin: 0; }
+.tile p { margin: 0; }
+.tile .buttons { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0 0; }
+.when { font-size: 12.5px; color: var(--muted); }
+.when.done { color: var(--good); }
+
+button[data-action], button[data-play], #stop {
+  font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--model); background: var(--model); color: #fff;
+}
+button.quiet { background: transparent; color: var(--model); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible { outline: 2px solid var(--model); outline-offset: 2px; }
+a.go { font-weight: 600; text-decoration: none; }
+
+.console { margin-top: 34px; position: sticky; bottom: 8px; }
+.console-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.console-head #stop { margin-left: auto; }
+#log {
+  margin: 0; max-height: 260px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  font: 12.5px/1.45 ui-monospace, Consolas, monospace; color: var(--ink-2);
+  background: var(--neutral-bg); border-radius: 6px; padding: 10px 12px;
+}
+.badge.run { background: var(--tint); color: var(--ink); }
+.badge.bad { background: #fbe1dc; color: #8a1c0a; }
+@media (prefers-color-scheme: dark) { .badge.bad { background: #3d1610; color: #ffb4a6; } }

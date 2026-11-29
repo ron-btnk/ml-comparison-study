@@ -10,8 +10,13 @@
   <header class="top">
     <h1>Ask RonGPT</h1>
     <p class="sub">Questions about the experiment, answered from its own records.</p>
-    <nav class="tabs">
-      <a href="index.html">← Results</a>
+    <nav class="tabs site-nav">
+      <a href="control.html">Control panel</a>
+      <a href="index.html">Results</a>
+      <a href="index.html#methods">Methods</a>
+      <a href="run.html">Run it live</a>
+      <a href="practicals.html">Practicals</a>
+      <a href="rongpt.html" aria-current="page">Ask RonGPT</a>
       <a href="how-it-works.html">How it works</a>
     </nav>
   </header>
@@ -38,8 +43,13 @@
       <li><b>Your question is matched to cards.</b> Nicknames are expanded (KNN, SVM, AUC), the datasets and
         methods you name are spotted, and each card is scored by the words it shares with your question. Rare
         words count more than common ones.</li>
-      <li><b>The best card answers.</b> If no card fits well enough, RonGPT says it does not know. It never
-        makes up a result.</li>
+      <li><b>The language model writes the answer.</b> A small transformer (the architecture behind GPT), trained
+        from scratch on this laptop by <code>python run.py chat</code>, reads your question and the card, then writes
+        an answer one word piece at a time. Each piece is drawn at random from its most likely candidates, so the
+        same question gets a different answer each time. From your words it learned how to respond: a "why" gets a
+        reason, a "hi" gets a greeting, a question about something else gets an honest "I don't know".</li>
+      <li><b>The answer is fact-checked.</b> Every number and every model or dataset name in it must be on the card,
+        and it must really use the card. If three attempts fail, the card itself is shown. It never makes up a result.</li>
     </ol>
     <p class="small">Why not let a neural network answer freely? A model small enough to train on a laptop cannot
       store hundreds of exact scores in its weights. Asked for one, it would write a plausible-looking number.
@@ -50,6 +60,9 @@
   <footer><p>This is a learning and research project. Nothing here is medical or financial advice, and no real money is involved.</p></footer>
 
   <script src="data/knowledge.js"></script>
+  <script src="data/rongpt_chat.js"></script>
+  <script src="practicals/engine.js"></script>
+  <script src="practicals/gpt.js"></script>
   <script src="rongpt.js"></script>
 </body>
 </html>

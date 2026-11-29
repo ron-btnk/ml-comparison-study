@@ -61,14 +61,8 @@ def test_ask_rongpt_chat_and_unknown():
     assert "I don't have that in my records" in out.stdout
 
 
-@pytest.mark.skipif(not (ROOT / "models" / "llm_placeholder.pt").exists(), reason="transformer not trained yet")
-def test_rongpt_writes_reports():
-    text = run(DEMOS / "rongpt_write.py", "--seed", "3", "--n", "2")
-    assert text.count("Report ") == 2 and "passed the fact-check" in text
-
-
 def test_pingpong_terminal_match_finishes():
-    text = run(DEMOS / "play_pingpong.py", "--terminal", "expert", "random", "--speed", "50")
+    text = run(DEMOS / "play_pingpong.py", "--terminal", "knn", "random", "--speed", "50")
     assert "Longest rally" in text and "5-" in text      # someone reached 5 points (the commentary wording varies)
 
 
@@ -76,7 +70,7 @@ def test_pingpong_terminal_match_finishes():
 def test_pingpong_window_really_plays():
     """Two players in the window for 6 s: the game must advance at (close to)
     real time, 100 steps per second. The old loop managed about 20."""
-    text = run(DEMOS / "play_pingpong.py", "--watch", "expert", "knn", "--seconds", "6")
+    text = run(DEMOS / "play_pingpong.py", "--watch", "random", "knn", "--seconds", "6")
     steps = int(text.split("(")[-1].split()[0])
     assert steps > 300, text
 

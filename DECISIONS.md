@@ -27,8 +27,7 @@ README rule.
 | 16 | A language-model report is shown only if it passes a fact-check of numbers, model and baseline names, and verdict wording; otherwise the template report is shown. | The plan required the number check. Names and verdict were added because a fluent report with the right numbers and the wrong verdict would be worse than no report. |
 | 17 | Added a score out of 100 per method (`python run.py score`), next to the Friedman ranking, not instead of it. Per dataset: the share of the gap between the best baseline and a perfect score that the model closes (for errors: the share of the baseline's error it removes). Averaged per domain, then across domains with weights in config.yaml (all 1). | Ranks treat a 0.1% win and a 17% win the same. The score shows how big the wins are; the Friedman test still decides whether a difference is real. Added after some results existed, so it is recorded here. |
 | 18 | Ping pong arena (`python run.py arena`) and a playable window (`python run.py play`). Each model plays with the settings it chose in the study, deciding every 40 ms from noisy readings. Ranked by Elo. | A visual second test of the same models. It is not part of the pre-registered results. Commentary comes from templates, because RonGPT was only trained to write result reports. |
-| 19 | Practicals page (`python run.py practicals`, docs/practicals.html): the models are exported as numbers and re-run in the browser by docs/practicals/engine.js. Each is trained on a train part with its study settings (75/25 in time order for markets, 80/20 shuffled otherwise; ping pong on the arena's simulated moments). | A static page cannot run Python. `node tests/test_practicals.js` checks the browser's answers against Python's on 120 to 300 rows per model (classes exactly, numbers to 1e-6, or 1e-5 for XGBoost, which adds in 32-bit floats). The page's scoreboard is one split for illustration; it is not part of the pre-registered results. |
-
+| 19 | Practicals page (`python run.py practicals`): the trained models also run in the browser. Each keeps its study settings and is trained once on a fixed train part. For markets, windows ending before a cut-off date (2019-06-06) are used for training and only later dates count as a test; the extra tickers there are not part of the study. | A static web page cannot run Python. `node tests/test_practicals.js` checks that the browser gives Python's answers. The page's scoreboards illustrate one split and are not part of the pre-registered results. |
 ## Changes made after seeing a result
 
 ### 2026-11-11: medical tuning metric changed from ROC-AUC to F1
@@ -58,3 +57,124 @@ README rule.
   matches and results are unchanged. Models without `predict_proba` (SVM) still use `predict`.
 - The window also follows the real clock now (it ran at about one fifth of the
   intended speed). This changes only what is shown, not the game rules.
+
+### 2026-11-24: fact-check check 5, "who is ahead" (changes the fact-check pass rates)
+
+- **What was seen.** A report written by the trained transformer said "the random
+  baseline held off the decision tree model, 0.494 to 0.524" when the decision
+  tree was ahead. It passed checks 1-4: right names, right numbers, right verdict
+  phrase, but the wrong story.
+- **Change.** `src/llm/check.py` check 5 rejects any sentence built from the wrong
+  direction's comparison templates, a comparison with the two scores swapped,
+  and a "best model" or "baseline" sentence carrying the other one's score.
+  It accepts all 3,000 correct generator reports in the test (no false alarms).
+- **Effect.** Fact-check pass rates from earlier `llm-eval` runs were measured with
+  the weaker check and are too high. Re-run `python run.py llm-eval` for current figures.
+
+## Additions outside the plan (exploratory)
+
+### 2026-11-24: ping pong models that learn from their own games
+
+- **Why.** The user asked for the interactive part to become part of the experiment,
+  with the models training on their own games and improving over time.
+- **Not pre-registered.** README.md does not mention this, and it is reported
+  separately from the main comparison. Its results are exploratory.
+- **Design (fixed before the first full run).** Labels come from hindsight: every
+  decision moment is labelled with where the ball actually reached that player's
+  edge (up/down/stay, with the expert's dead zone of 0.05). No expert labels are used.
+  Generation 0 = 300 moments from random play. Each generation = 24 games (12 vs the
+  Expert, 12 against itself), then retraining on its own experience,
+  with the settings each model chose in the study. Test = 16 fixed games against
+  the Expert, 20 s each, identical serves and sensor noise every time; the metric
+  is the return rate (balls returned / balls that reached the model's edge).
+  Matches the user plays in the window against a learning model are added to that
+  model's experience (logged with source "you", not tested).
+- **References**, measured with the same test: Random Rick, the Expert, and each
+  model as trained in the study on 4,000 expert-labelled simulated moments.
+- **Files.** Progress is in `models/learning/` (not in git). Each session writes
+  `results/learning_<date>.csv` and a chart, never overwritten.
+- **Change during the first full run (2026-11-24).** The first run kept the newest
+  12,000 moments, but one generation records about 19,000, so every generation
+  replaced the whole memory and a model only knew its latest games. Stopped after
+  generation 1 and restarted from scratch with: a random 4,000 of each generation's
+  moments are kept, memory 20,000 (about 5 generations). This fixes the memory, not
+  a result; the stopped run's numbers were deleted with its folder, but are quoted here:
+  generation 0 (300 random-play moments) returned more balls than the study's
+  expert-taught models for logistic regression (42% vs 29%), KNN (75% vs 65%) and the
+  decision tree (54% vs 36%). The study's simulated moments evidently differ from real
+  game situations (distribution shift); this is worth a closer look.
+
+### 2026-11-24: tic tac toe practical, and RonGPT chat as a real language model
+
+- **Why.** The user asked for tic tac toe on the Practicals page, and for RonGPT to be "actually a
+  small scale LLM" that understands words and gives a different answer every time. Until now the
+  Ask RonGPT page returned the matching knowledge card word for word.
+- **Not pre-registered.** Neither is in README.md; both are exploratory additions and change no result.
+- **Tic tac toe.** Uses the study's own task and data: the models are trained (with the settings
+  they chose in the study) on the train part of the UCI endgame boards, "has x won?". In the
+  browser they also rate half-finished boards to choose a move, which they were never trained for;
+  the page says so. Only finished boards are used to grade them.
+- **RonGPT chat (src/llm/chat.py).** A second decoder-only transformer (same code as the report
+  writer), trained from scratch on (question, card, answer) examples generated from the knowledge
+  cards: many question phrasings (lower case, occasional typos), answers that open according to the
+  kind of question, retell the card's sentences (sometimes a subset, sometimes with contractions)
+  and copy every number digit by digit. Small talk and off-topic questions are included.
+- **Facts stay outside the model.** The search (unchanged) chooses the card; the model reads it and
+  writes. Rule kept from the project: every answer is fact-checked (no number or model/dataset name
+  that is not on the card, and the answer must use the card), up to 3 attempts, otherwise the card
+  itself is shown. The check is identical in Python and JavaScript (tests/test_chat.js, test_chat.py).
+- **Known limit.** The model only saw the cards that existed when it was trained. After
+  `python run.py knowledge` it should be retrained (`python run.py chat`); until then a new word on
+  a card becomes <unk>, which fails the check and falls back to the card.
+
+### 2026-11-25: live study page, Expert removed as a player, RonGPT chat retrained
+
+- **Live study (docs/run.html, not pre-registered, exploratory).** The classification datasets are
+  re-run in the browser with the study's grids, seeds, budget, folds and test share (read from
+  config.yaml by `python run.py live`). The six methods are reimplemented from scratch in
+  JavaScript (Newton's method for logistic regression, brute-force KNN, CART with cost-complexity
+  pruning, bootstrap forests, second-order boosting on 64 value bins, SMO as in libsvm). Splits are
+  stratified like Python's but drawn by another random generator, so results are comparable within
+  the spread, not identical. Regression and market datasets are not included. Its numbers never
+  replace the Python results.
+- **Expert removed as a player** in the ping pong game (browser, window and demo) at the user's
+  request. Its rule still defines "the right move" for decision accuracy, and the learning
+  experiment still tests against it, because that test was fixed before its first full run.
+- **RonGPT chat retrained.** The first model's vocabulary lacked the space-marked form of the first
+  word of every answer, so every answer began with <unk> and failed the fact-check (18 of 60
+  passed). Fixed in src/llm/chat.py; the model was made smaller (128 wide) so more training steps
+  fit in the time limit on this laptop.
+
+### 2026-11-25 (later): The Program, and a stricter RonGPT fact-check
+
+- **The Program.** At the user's request the Expert is back as a player, shown everywhere as
+  "The Program" (internal key still `expert`, so the learning experiment is unchanged). The
+  Practicals pages explain that it is hand-written rules, not machine learning: the older way of
+  making game AI, often better for games with exact rules, but perfect and so not much fun to play.
+  In tic tac toe the perfect minimax player is renamed The Program as well.
+- **RonGPT chat, code.** (1) No-repeat 3-gram blocking while sampling (Python and browser).
+  (2) A fifth fact-check rule: at least 80% of an answer's three-piece phrases must come from the
+  card or from RonGPT's fixed phrases (two "join" phrases per sentence allowed). The old rules let
+  fluent-looking nonsense stitched from real fragments pass. All generated training answers pass it.
+  (3) Training saves a resumable state (`python run.py chat --resume`).
+- **RonGPT chat, model.** The retraining run was stopped by the system at low memory. The exported
+  model is its best checkpoint (step 500 of 4,000, validation loss 0.57): small talk and short
+  cards work, long cards often fall back to the card text. It needs a full run to improve.
+
+
+## 2026-11-25 (evening): RonGPT learns basic English
+
+- **What:** new `src/llm/english.py`: about 900 A2-level words (all get their own token), families of words that mean the same ("best" = "strongest" = "number one"), everyday wrappers ("sorry, quick question: ..."), everyday-life questions it must refuse, and more small talk (confused, "what can you do", "are you a robot", rude).
+- **Why:** questions were built from ~40 templates, so everyday wordings reached the model as `<unk>`. A model only understands words it has seen used in context; this gives it that context.
+- **Search page:** wrapper words are ignored and the plain-English families are read in `docs/rongpt.js`, so "how come you used seeds?" finds the same card as "why seeds?".
+- **Cost:** about 15,000 training examples instead of ~9,000; the model must be retrained (`python run.py chat`) for the change to show on the page.
+
+## 2026-11-29: Report-writing model removed; Start.bat and a Control panel
+
+- **Removed (user's request):** the transformer that wrote the dashboard reports (`llm-data`, `llm-train`,
+  `llm-eval`, `llm-sample`, `src/llm/generator|tokenizer|evaluate|check.py`, `docs/LLM.md`,
+  `demos/rongpt_write.py`, the RonGPT tab in Practicals, the token-by-token section of How it works).
+  Dashboard reports are the number-verified templates, which were already the fallback, so no reported
+  number changes. RonGPT chat (Ask RonGPT) stays.
+- **Added:** `Start.bat`, `app.py` and `docs/control.html`. The app serves the website on this computer
+  only, and the Control panel runs a fixed list of `run.py` steps with buttons. Methodology unchanged.

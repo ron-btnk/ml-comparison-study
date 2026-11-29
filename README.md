@@ -115,7 +115,7 @@ Then open `docs/index.html` in a browser.
 | `mlstudy/evaluate.py` | The shared evaluation loop used by every model on every dataset |
 | `mlstudy/splits.py`, `baselines.py`, `metrics.py` | Train/test splitting, baselines, metrics |
 | `mlstudy/leakage.py`, `stats.py`, `charts.py`, `report.py`, `dashboard.py` | Leakage checks, statistics, charts, verified report, website data |
-| `src/llm/` | The small language model trained from scratch (see `docs/LLM.md`) |
+| `src/llm/` | RonGPT, the chat model trained from scratch |
 | `data/` | Downloaded datasets (not in git; re-created by the code) |
 | `results/` | Timestamped result files. Old files are never overwritten |
 | `docs/` | The static dashboard (GitHub Pages serves this folder) |

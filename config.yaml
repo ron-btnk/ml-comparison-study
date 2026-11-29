@@ -62,6 +62,12 @@ models:
   - random_forest
   - gradient_boosting
 
+# The Practicals page (python run.py practicals). Extra tickers the markets
+# practical can be asked about. They are NOT part of the study: the models only
+# learned from the study's tickers above, so these are a test on new assets.
+practicals:
+  extra_tickers: [KO, NVDA, AMZN, SPY, XOM, "EURGBP=X"]
+
 # Baselines run on every task. "same_as_yesterday" needs time-ordered rows,
 # so it reports n/a on datasets that have no "yesterday" (see mlstudy/baselines.py).
 baselines:
@@ -89,48 +95,30 @@ markets:
   suspicious_accuracy: {short: 0.56, long: 0.75}
 
 # ---------------------------------------------------------------------------
-# THE SMALL LANGUAGE MODEL (src/llm). Trained on this computer, no outside
-# service. See docs/LLM.md.
+# RONGPT, THE SMALL LANGUAGE MODEL (src/llm). Trained on this computer, no outside
+# service.
 # ---------------------------------------------------------------------------
 llm:
   seed: 0
   models_dir: models          # trained models are saved here (not in git)
-  use_variant: placeholder    # which variant writes the dashboard reports
-  data:
-    n_train: 60000
-    n_val: 2000
-    n_test: 2000
-    holdout_fraction: 0.15    # share of stat combinations kept out of training, for the test set
-  model:                      # about 2.8 million parameters with these values
-    d_model: 192              # width of the vector that represents one token
-    n_layers: 6               # transformer blocks stacked on top of each other
-    n_heads: 6                # attention heads per block
-    block_size: 160           # longest sequence (in tokens) the model can read
-    dropout: 0.1
-  train:
-    steps: 1500               # number of weight updates (about 20 minutes on a laptop CPU)
-    batch_size: 64            # examples per update
-    lr: 0.0006                # learning rate: size of each update
-    warmup_steps: 60
-    weight_decay: 0.01
-    eval_every: 100           # measure validation loss this often
-    max_minutes: 25           # hard stop per variant, so both finish within the hour
-    threads: 0                # CPU threads (0 = let PyTorch decide)
-  sample:
-    temperature: 0.8          # 0.7-0.9: varied wording, few mistakes
-    top_k: 40                 # only the 40 most likely tokens can be chosen
-    top_p: 0.95               # ... and only the most likely ones adding up to 95%
-    max_new_tokens: 120
-    attempts: 3               # tries to get a report that passes the fact-check
-  eval:
-    n_test_prompts: 400       # held-out inputs used to measure number accuracy
-    n_samples_same_input: 20  # reports written for ONE input, to measure variety
-  # --quick uses these instead, to check the code runs in a minute or two.
-  quick:
-    data: {n_train: 3000, n_val: 200, n_test: 200}
-    model: {d_model: 64, n_layers: 2, n_heads: 2}
-    train: {steps: 150, eval_every: 50, max_minutes: 4}
-    eval: {n_test_prompts: 40}
+  # RonGPT CHAT (src/llm/chat.py): a second transformer, trained from scratch,
+  # that answers questions on the "Ask RonGPT" page in its own words.
+  # It reads your question plus the knowledge card that matches it, and writes
+  # an answer one word-piece at a time, sampling: a different answer each time.
+  chat:
+    examples_per_card: 40     # (question, answer) pairs made from each knowledge card
+    max_card_tokens: 110      # long cards are cut to this many tokens (at a sentence end)
+    model: {d_model: 128, n_layers: 4, n_heads: 4, block_size: 288, dropout: 0.1}
+    train: {steps: 4000, batch_size: 32, lr: 0.0015, warmup_steps: 150, weight_decay: 0.01,
+            eval_every: 250, max_minutes: 100, threads: 0}
+    sample: {temperature: 0.8, top_k: 20, top_p: 0.92, max_new_tokens: 220, attempts: 3,
+             no_repeat_ngram: 3}      # never repeat a 3-piece phrase within one answer
+    eval: {n_questions: 60, n_samples_same_question: 10}
+    quick:                    # --quick: just check that the code runs
+      examples_per_card: 4
+      model: {d_model: 64, n_layers: 2, n_heads: 2}
+      train: {steps: 60, eval_every: 20, max_minutes: 3}
+      eval: {n_questions: 6, n_samples_same_question: 3}
 
 # Each dataset entry names a loader function Each entry names a loader function
 # in mlstudy/loaders/ plus the metrics to report. `tune_on` is the metric the
@@ -138,7 +126,6 @@ llm:
 domains:
   medical:
     title: Medical diagnosis
-    llm_name: medical              # how the language model refers to this domain
     # Recall = share of sick patients the model finds. ROC-AUC = how well it
     # ranks sick above healthy. These two are what we REPORT.
     # Tuning uses F1 (balance of recall and precision), because:
@@ -160,7 +147,6 @@ domains:
 
   daytoday:
     title: Day-to-day predictions
-    llm_name: day-to-day
     datasets:
       house_prices:
         url: https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv
@@ -178,7 +164,6 @@ domains:
 
   games:
     title: Games
-    llm_name: games
     # Settings of the simulated ping pong game (see mlstudy/pingpong.py).
     simulation:
       seed: 0
@@ -203,7 +188,6 @@ domains:
   # Next-day direction, one dataset per ticker in the `markets` lists above.
   markets_short:
     title: Markets, next day
-    llm_name: next-day markets
     market: short            # tells the code to build the dataset list from `markets`
     # Ten years of daily rows (about 2,500 per ticker). The full history since
     # 2004 would more than double the run time of this, the slowest domain.
@@ -215,7 +199,6 @@ domains:
   # NON-overlapping windows (see mlstudy/loaders/markets.py for why).
   markets_long:
     title: Markets, 3 to 12 months
-    llm_name: long-term markets
     market: long
     metrics: [accuracy, net_return]
     tune_on: accuracy
@@ -223,3 +206,28 @@ domains:
       long_3m:  {horizon_days: 63}
       long_6m:  {horizon_days: 126}
       long_12m: {horizon_days: 252}
+
+# ---------------------------------------------------------------------------
+# LEARNING FROM THEIR OWN GAMES (exploratory, added 2026-11-24, not part of
+# the plan in README.md; see DECISIONS.md and mlstudy/learning.py).
+# Each ping pong model starts from almost nothing and improves by playing.
+# Its labels come from what really happened (where the ball arrived), never
+# from the expert. Progress is kept in models/learning/ between sessions.
+#   python run.py learn                 one or more generations (see --help)
+# ---------------------------------------------------------------------------
+learning:
+  seed: 0
+  start_moments: 300         # generation 0: moments from random play, nothing else
+  games_per_generation: 24   # half against the Expert, half against itself
+  ticks_per_game: 2000       # 20 seconds of game time per training game
+  moments_per_generation: 4000   # random sample of each generation's ~19,000 new moments
+  max_experience: 20000      # memory: the newest moments, i.e. about the last 5 generations
+  eval_games: 16             # fixed test games against the Expert after every generation
+  eval_ticks: 2000
+  quick:                     # python run.py learn --quick: just checks that it works
+    games_per_generation: 6
+    ticks_per_game: 600
+    eval_games: 4
+    eval_ticks: 600
+    moments_per_generation: 800
+    models: [logistic_regression, decision_tree]

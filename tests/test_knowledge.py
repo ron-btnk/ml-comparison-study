@@ -13,11 +13,24 @@ from pathlib import Path
 import pytest
 
 from mlstudy import knowledge
-from mlstudy.config import load_config
+from mlstudy.config import load_config, path_of
 from mlstudy.report import verify
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ["knn", "svm", "decision_tree", "random_forest", "gradient_boosting"]
+
+
+def _result_files(cfg: dict) -> dict:
+    """The newest results file per domain that exists in results/ (a full run if
+    there is one, else a quick one). The cards about settings, training time and
+    dataset size are read from these files, so without them those questions
+    could never be answered."""
+    out = {}
+    for domain in cfg["domains"]:
+        files = [f for f in path_of(cfg, "results_dir").glob(f"{domain}_*.csv") if not f.stem.endswith("_config")]
+        if files:
+            out[domain] = max(files, key=lambda f: ("quick" not in f.name, f.name)).name
+    return out
 
 
 def fake_stats(cfg: dict) -> dict:
@@ -57,7 +70,7 @@ def fake_stats(cfg: dict) -> dict:
     friedman = {"n_datasets": 18, "n_methods": 6, "statistic": 21.5, "p_value": 0.0006, "significant": True,
                 "average_ranks": ranks, "critical_difference": 1.78, "pairs": pairs, "low_power": False, "datasets": []}
     return {"generated": "2026-01-01 00:00", "quick": False, "alpha": 0.05, "domains": domains,
-            "overall": {"friedman": friedman}, "settings": {}, "result_files": {}}
+            "overall": {"friedman": friedman}, "settings": {}, "result_files": _result_files(cfg)}
 
 
 @pytest.fixture(scope="module")

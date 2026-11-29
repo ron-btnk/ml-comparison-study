@@ -29,7 +29,13 @@ function createEngine(K) {
   const STOP = new Set(("a an the of on in at to for from by with and or is are was were be been do does did it its this that " +
     "these those i you me my we our your what which who whom how when where there here can could would should will " +
     "about into than then so as if not no yes please tell show give get got have has had any some all each every " +
-    "much many more most very just also s t use used using there their them").split(" "));
+    "much many more most very just also s t use used using there their them " +
+    // Everyday words people wrap around a question ("sorry, quick question: ...",
+    // "i'm a student, i need it for school"). They say nothing about WHICH card.
+    // The same wrappers are in src/llm/english.py (FRAMES), so the model learned them too.
+    "sorry quick question questions hi hello hey ok okay um student new m teacher asked ask help want learn " +
+    "thanks thank understand don dont get simple simply easy words wondering need school one thing really exactly " +
+    "maybe like think something mean meant").split(" "));
 
   // Nicknames and other spellings people use, mapped to the words on the cards.
   const SYNONYMS = [
@@ -67,11 +73,17 @@ function createEngine(K) {
   // worst model.)
   const QUESTION_WORDS = [
     [/\bwinn(er|ing)\b|\bwon\b|\bwins?\b|\btop\b|\bstrongest\b/g, "best"],
-    [/\bworst\b|\bweakest\b|\bcame last\b|\bbottom\b/g, "ranking rank"],
+    [/\bnumber one\b|\bgreatest\b|\bmost accurate\b|\bbest performing\b|\bthe winner\b|\bfirst place\b/g, "best"],
+    [/\bworst\b|\bweakest\b|\bcame last\b|\bbottom\b|\blast place\b|\bloser\b|\bleast accurate\b/g, "ranking rank"],
+    // Plain-English ways of asking "did it work?" (the same families as MEANINGS in src/llm/english.py)
+    [/\bdid (it|they) (work|do well)\b|\bany good\b|\ba success\b|\bhow well\b|\bbetter than guessing\b/g, "beat baseline"],
+    [/\bhow come\b|\bfor what reason\b/g, "why reason"],
     [/\bbeats?\b|\boutperform\w*|\bbetter than\b|\bhelp(ed|s)?\b/g, "beat baseline"],
     [/\bcompar\w*|\bvs\.?\b|\bversus\b/g, "versus compare"],
     [/\bp[- ]?values?\b/g, "significant"],
     [/\byou\b|\byour\b|\byourself\b/g, "rongpt"],
+    // "can't" would otherwise vanish: it splits into "can" and "t", both ignored words
+    [/\bcan'?t\b|\bcannot\b|\bunable\b|\blimit\w*/g, "cannot limitations"],
   ];
 
   /** Question or card text -> list of plain words.
@@ -120,7 +132,7 @@ function createEngine(K) {
     if (!q.length) return { known: false, answer: "Ask me something about the experiment.", cards: [], related: [] };
     const datasets = mentions(qset, datasetNames), models = mentions(qset, modelNames);
     const domains = datasets.length ? [] : mentions(qset, domainNames);
-    const wantsWhy = /\bwhy\b|\breason\b/.test(question.toLowerCase());
+    const wantsWhy = /\bwhy\b|\breason\b|\bhow come\b/.test(question.toLowerCase());
     const wantsOutcome = qset.has("best") || qset.has("beat") || qset.has("significant");
     // What KIND of fact is wanted? Each kind of card answers one kind of question.
     const lower = question.toLowerCase();
@@ -145,6 +157,8 @@ function createEngine(K) {
       if (models.length === 1 && datasets.length === 1 && card.kind === "score") score *= 1.5;
       if (wantsWhy && (card.kind === "decision" || card.kind === "concept")) score *= 1.7;
       if (wantsOutcome && !wantsWhy && ["result", "domain", "overall", "pair"].includes(card.kind)) score *= 1.5;
+      // "Which was the strongest on heart disease?" asks for a result, not for a description of the data.
+      if (wantsOutcome && !wantsWhy && card.kind === "dataset") score *= 0.5;
       if (qset.has("rule") && card.kind === "rule") score *= 2;
       // Cards about the runs themselves (settings chosen, time taken, rows used)
       // answer only the matching kind of question.
@@ -185,7 +199,112 @@ function createEngine(K) {
   return { ask, words, size: cards.length };
 }
 
-if (typeof module !== "undefined") module.exports = { createEngine };   // for tests in Node
+// ====================================================================== writer
+/* The language model that turns the card into an answer (src/llm/chat.py).
+   It reads  <bos> your question <card> the card <sep>  and writes the answer
+   one word piece at a time, each one drawn at random from its most likely
+   next pieces: that is why every answer is different. Then the same
+   fact-check as in Python; after 3 failed attempts the card itself is shown. */
+function createWriter(C, GPT) {
+  const SPECIALS = ["<pad>", "<bos>", "<card>", "<none>", "<sep>", "<eos>", "<unk>"];
+  const [, BOS, CARD, NONE, SEP, EOS, UNK] = SPECIALS.map((_, i) => i);
+  const g = new GPT(C);
+  const PIECE = /(\s*)(\d|[A-Za-z_]+(?:['\-][A-Za-z_]+)*|[^\sA-Za-z0-9])/gu;
+  const NUMBER = /\d+(?:[.,]\d+)*/g;
+  const pieces = (text) => [...String(text).matchAll(PIECE)].map((m) => (m[1] ? "▁" : "") + m[2]);
+  const join = (toks) => toks.join("").split("▁").join(" ").trim();
+  const encode = (text) => pieces(text).map((t) => (t in g.id ? g.id[t] : UNK));
+  const sentences = (text) => String(text).split(/\s+/).join(" ").split(/(?<=[.!?])\s+(?=[A-Z("])/).filter(Boolean);
+
+  // The card as the model reads it: whole sentences, up to max_card_tokens.
+  function cardText(text) {
+    const out = []; let n = 0;
+    for (const s of sentences(text)) {
+      const k = pieces(" " + s).length;
+      if (out.length && n + k > C.max_card_tokens) break;
+      out.push(s); n += k;
+    }
+    let t = out.join(" ");
+    if (n > C.max_card_tokens) t = join(pieces(t).slice(0, C.max_card_tokens));
+    return t;
+  }
+  function prompt(question, card) {
+    const q = encode(question.toLowerCase().trim()).slice(0, C.max_question);
+    return [BOS, ...q, CARD, ...(card ? encode(card) : [NONE]), SEP];
+  }
+
+  // The same five rules as fact_check() in src/llm/chat.py.
+  // bare(): pieces without the space marker, harmless rewordings undone ("doesn't" -> "does not").
+  function bare(text) {
+    let t = " " + text + " ";
+    for (const [a, b] of C.reword || []) t = t.split(b).join(a);
+    return pieces(t).map((x) => x.replace(/^▁/, ""));
+  }
+  const grams = (toks, n = 3) => { const g = new Set(); for (let i = 0; i + n <= toks.length; i++) g.add(toks.slice(i, i + n).join("")); return g; };
+  const ownGrams = new Set((C.phrases || []).flatMap((p) => [...grams(bare(p))]));
+  function factCheck(answer, card, unk) {
+    const problems = answer.trim() ? [] : ["empty answer"], norm = (n) => n.replace(/,/g, "");
+    if (unk) problems.push("contains an unknown word");
+    const allowed = new Set((String(card || "").match(NUMBER) || []).map(norm));
+    const wrong = (answer.match(NUMBER) || []).filter((n) => !allowed.has(norm(n)));
+    if (wrong.length) problems.push("numbers not on the card: " + wrong.join(", "));
+    const la = answer.toLowerCase(), lc = String(card || "").toLowerCase();
+    const extra = C.names.filter((n) => la.includes(n) && !lc.includes(n));
+    if (extra.length) problems.push("names not on the card: " + extra.join(", "));
+    const a = bare(answer);
+    if (card) {
+      const c = bare(card), need = Math.min(8, c.length, ...sentences(card).map((x) => bare(x).length));
+      const g = new Set(); for (let i = 0; i + need <= c.length; i++) g.add(c.slice(i, i + need).join(""));
+      let used = false; for (let i = 0; i + need <= a.length && !used; i++) used = g.has(a.slice(i, i + need).join(""));
+      if (!used) problems.push("does not use the card");
+    }
+    if (C.phrases) {
+      const known = grams(bare(card || "")), mine = [...grams(a)];
+      if (mine.length) {
+        const unknown = mine.filter((x) => !known.has(x) && !ownGrams.has(x)).length, cover = 1 - unknown / mine.length;
+        const joins = 2 * Math.max(1, sentences(answer).length);   // joining two sentences makes up to 2 phrases of neither
+        if (unknown > Math.max(joins, (1 - C.min_coverage) * mine.length)) problems.push(`made-up text: only ${Math.round(cover * 100)}% of its phrases are from the card`);
+      }
+    }
+    return { ok: !problems.length, problems };
+  }
+
+  // The pieces that would repeat an n-piece phrase already written (src/llm/chat.py: banned).
+  function banned(written, n) {
+    if (n <= 0 || written.length < n - 1) return [];
+    const tail = written.slice(written.length - n + 1), out = [];
+    for (let i = 0; i + n - 1 < written.length; i++) if (tail.every((t, k) => written[i + k] === t)) out.push(written[i + n - 1]);
+    return out;
+  }
+
+  /* Write one answer. A generator: yields the text so far after every piece,
+     so the page can show it being written. */
+  function* write(question, card, { temperature = C.sample.temperature, rand = Math.random } = {}) {
+    const s = C.sample;
+    g.reset();
+    let out;
+    for (const id of prompt(question, card)) out = g.step(id);
+    const ids = [];
+    while (ids.length < s.max_new_tokens && g.pos < g.B) {
+      const scores = Float64Array.from(out.logits);
+      for (const b of banned(ids, s.no_repeat_ngram || 3)) scores[b] = -Infinity;   // no-repeat 3-grams, as in chat.py
+      const p = g.distribution(scores, temperature, s.top_k, s.top_p);
+      let r = rand(), k = 0;
+      while (k < p.length - 1 && (r -= p[k]) >= 0) k++;
+      while (p[k] === 0 && k > 0) k--;
+      if (k === EOS) break;
+      ids.push(k);
+      yield { text: join(ids.filter((i) => i >= SPECIALS.length || i === UNK).map((i) => g.tok[i])), done: false };
+      out = g.step(k);
+    }
+    const text = join(ids.filter((i) => i >= SPECIALS.length).map((i) => g.tok[i]));
+    yield { text, done: true, check: factCheck(text, card, ids.includes(UNK)) };
+  }
+
+  return { write, cardText, prompt, factCheck, pieces, banned, model: g };
+}
+
+if (typeof module !== "undefined") module.exports = { createEngine, createWriter };   // for tests in Node
 
 // ======================================================================== page
 if (typeof document !== "undefined") (function page() {
@@ -202,40 +321,112 @@ if (typeof document !== "undefined") (function page() {
   const SOURCE = {
     result: "computed result", score: "computed score", overall: "computed statistics", pair: "computed statistics",
     domain: "computed result", setup: "from config.yaml", leakage: "from the leakage report", method: "from the method's file",
-    dataset: "from the dataset loader", llm: "from docs/LLM.md", run: "from the raw result files", howto: "from the README", decision: "from DECISIONS.md", rule: "from the README", concept: "explanation", rongpt: "about RonGPT",
+    dataset: "from the dataset loader", run: "from the raw result files", howto: "from the README", decision: "from DECISIONS.md", rule: "from the README", concept: "explanation", rongpt: "about RonGPT",
   };
 
   function addQuestion(text) { log.append(el("div", "msg you", text)); }
+  // Some cards come from Markdown lists ("It can: - write ... - handle ... It
+  // cannot: - use ..."), which arrive as one line. Turn them back into lists.
+  function render(text) {
+    const parts = text.split(/ - (?=\S)/);
+    if (parts.length < 3) return [el("p", "", text)];
+    const out = [el("p", "", parts[0])];
+    let list = el("ul");
+    out.push(list);
+    for (const item of parts.slice(1)) {
+      const head = item.match(/^(.*?)\s+([A-Z][^.:]{0,40}:)$/);   // "... per report It cannot:" -> item, then a new heading
+      list.append(el("li", "", head ? head[1] : item));
+      if (head) { out.push(el("p", "", head[2])); list = el("ul"); out.push(list); }
+    }
+    return out;
+  }
+  // ---- the language model (data/rongpt_chat.js); without it, answers are the cards themselves
+  const C = window.RONGPT_CHAT;
+  const writer = C && window.RonGPT ? createWriter(C, window.RonGPT.GPT) : null;
+  let temperature = C ? C.sample.temperature : 0.8, busy = false;
+
+  function sourceLine(result) {
+    const verified = result.cards.every((c) => c.verified === true);
+    return [...new Set(result.cards.map((c) => SOURCE[c.kind] || c.kind))].join(", ") +
+      (verified ? " · every number checked against the statistics" : "");
+  }
+  function relatedRow(result) {
+    const row = el("div", "chips");
+    row.append(el("span", "small", result.known ? "Related:" : "Closest things I do know:"));
+    for (const c of result.related) {
+      const b = el("button", "chip", c.title);
+      b.type = "button";
+      b.addEventListener("click", () => submit(c.title));
+      row.append(b);
+    }
+    return row;
+  }
+  // The answer as the card says it (no language model available).
   function addAnswer(result) {
     const box = el("div", "msg bot");
-    box.append(el("p", "", result.answer));
-    if (result.known) {
-      const meta = el("p", "src");
-      const verified = result.cards.every((c) => c.verified === true);
-      meta.textContent = [...new Set(result.cards.map((c) => SOURCE[c.kind] || c.kind))].join(", ") +
-        (verified ? " · every number checked against the statistics" : "");
-      box.append(meta);
-    }
-    if (result.related.length) {
-      const row = el("div", "chips");
-      row.append(el("span", "small", result.known ? "Related:" : "Closest things I do know:"));
-      for (const c of result.related) {
-        const b = el("button", "chip", c.title);
-        b.type = "button";
-        b.addEventListener("click", () => { addQuestion(c.title); addAnswer({ known: true, answer: c.text, cards: [c], related: [] }); });
-        row.append(b);
-      }
-      box.append(row);
-    }
+    box.append(...render(result.answer));
+    if (result.known) box.append(el("p", "src", sourceLine(result)));
+    if (result.related.length) box.append(relatedRow(result));
     log.append(box);
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
+
+  // The language model writes the answer, live. Up to `attempts` tries to pass the fact-check.
+  async function writeAnswer(question, result, box) {
+    busy = true;
+    const card = result.known ? writer.cardText(result.cards.map((c) => c.text).join(" ")) : null;
+    const text = el("p", "writing"), meta = el("p", "src");
+    box.replaceChildren(text, meta);
+    let final = null, attempt = 0;
+    while (attempt < C.sample.attempts && !(final && final.check.ok)) {
+      attempt++;
+      meta.textContent = `RonGPT is writing${attempt > 1 ? ` (attempt ${attempt}: the last one failed the fact-check)` : ""}…`;
+      let n = 0;
+      for (const step of writer.write(question, card, { temperature })) {
+        text.textContent = step.text;
+        if (step.done) final = step;
+        if (++n % 3 === 0) await new Promise((r) => setTimeout(r, 0));   // let the page draw the new words
+      }
+    }
+    box.classList.remove("pending");
+    if (final.check.ok) {
+      box.replaceChildren(...render(final.text));
+      meta.textContent = `Written by RonGPT, word by word · fact-check passed${attempt > 1 ? ` on attempt ${attempt}` : ""}` +
+        (result.known ? " · " + sourceLine(result) : "");
+    } else {
+      box.replaceChildren(...render(result.answer));
+      meta.textContent = `RonGPT's ${attempt} attempts failed the fact-check (${final.check.problems[0]}), so the record itself is shown.`;
+    }
+    box.append(meta);
+    if (result.known) {
+      const det = el("details", "card-src");
+      det.append(el("summary", "", "What RonGPT read"), el("p", "small", card));
+      box.append(det);
+    }
+    const again = el("button", "chip", "↻ Answer again");
+    again.type = "button";
+    again.addEventListener("click", () => {
+      if (busy) return;
+      const b = el("div", "msg bot pending"); log.append(b); writeAnswer(question, result, b);
+    });
+    const tools = el("div", "chips"); tools.append(again);
+    box.append(tools);
+    if (result.related.length) box.append(relatedRow(result));
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    busy = false;
+  }
+
   function submit(text) {
     const question = text.trim();
-    if (!question) return;
+    if (!question || busy) return;
     addQuestion(question);
-    addAnswer(engine.ask(question));
     input.value = "";
+    const result = engine.ask(question);
+    if (!writer) { addAnswer(result); return; }
+    const box = el("div", "msg bot pending");
+    log.append(box);
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    writeAnswer(question, result, box);
   }
 
   form.addEventListener("submit", (e) => { e.preventDefault(); submit(input.value); });
@@ -248,5 +439,20 @@ if (typeof document !== "undefined") (function page() {
     b.addEventListener("click", () => submit(s));
     chips.append(b);
   }
-  addAnswer(engine.ask("who are you"));
+  if (writer) {
+    document.getElementById("kb-note").textContent +=
+      ` Answers are written by RonGPT's own language model: ${C.n_parameters.toLocaleString("en-US")} weights, trained from scratch` +
+      ` on this laptop${C.quick ? " (a --quick test model: run  python run.py chat  for the real one)" : ""}.`;
+    const dial = el("label", "small temp"), val = el("b", "", temperature.toFixed(2));
+    const r = document.createElement("input");
+    Object.assign(r, { type: "range", min: 0.2, max: 1.4, step: 0.05, value: temperature });
+    r.addEventListener("input", () => { temperature = +r.value; val.textContent = temperature.toFixed(2); });
+    dial.append("Creativity (temperature) ", val, " ", r,
+      el("span", "", " low = safe and repetitive, high = more varied and more mistakes (the fact-check catches them)"));
+    form.after(dial);
+    submit("hi");
+  } else {
+    log.append(el("div", "banner warn", "RonGPT's language model is not trained yet, so answers are the records themselves. To train it:  python run.py chat"));
+    addAnswer(engine.ask("who are you"));
+  }
 })();

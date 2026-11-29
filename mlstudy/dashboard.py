@@ -56,22 +56,9 @@ def build_dashboard(cfg: dict, log=print) -> Path:
     if missing:
         raise StudyError("The method pictures have not been drawn yet.", "Run:  python run.py methods")
 
-    # An optional extra: reports written by the small language model (Phase 9).
-    # Each one was number-checked when it was created; the page shows the
-    # template text for any dataset where that check failed.
-    pattern = "llm_reports_quick_2*.json" if cfg["quick"] else "llm_reports_2*.json"
-    llm_files = sorted(path_of(cfg, "results_dir").glob(pattern))
-    llm = json.loads(llm_files[-1].read_text(encoding="utf-8")) if llm_files else None
-    if llm and llm.get("stats_file") != stats_path.name:
-        # Those reports describe older statistics, so their numbers may no longer match.
-        log(f"  Language-model reports were written for {llm.get('stats_file')}, not {stats_path.name}: "
-            "not shown. Refresh them with:  python run.py llm-sample")
-        llm = None
-
     data = {
         "stats": stats,
         "report": report,
-        "llm": llm,
         "domainTitles": {d: (v or {}).get("title", d) for d, v in cfg["domains"].items()},
         "methods": method_cards(),
         "source": {"stats": stats_path.name, "report": report_path.name},

@@ -1,0 +1,1116 @@
+{
+ "generated": "2026-11-29 16:59",
+ "quick": false,
+ "alpha": 0.05,
+ "settings": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "n_candidates": 20,
+  "models": [
+   "linear_regression",
+   "logistic_regression",
+   "knn",
+   "svm",
+   "decision_tree",
+   "random_forest",
+   "gradient_boosting"
+  ],
+  "baselines": [
+   "majority",
+   "same_as_yesterday",
+   "random"
+  ]
+ },
+ "result_files": {
+  "medical": "medical_20261111_111507.csv",
+  "games": "games_20261111_142718.csv"
+ },
+ "domains": {
+  "medical": {
+   "datasets": {
+    "heart_disease": {
+     "task": "classification",
+     "split": "shuffle",
+     "n_seeds": 5,
+     "n_folds": 1,
+     "metrics": [
+      "recall",
+      "roc_auc"
+     ],
+     "primary_metric": "roc_auc",
+     "higher_is_better": true,
+     "table": {
+      "recall": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.0,
+        "std": 0.0
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.46428571428571425,
+        "std": 0.10412414097938033
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.7714285714285715,
+        "std": 0.04791574237499546
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.7785714285714286,
+        "std": 0.029880715233359827
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.8571428571428571,
+        "std": 0.025253813613805288
+       },
+       {
+        "model": "logistic_regression",
+        "kind": "model",
+        "mean": 0.8142857142857143,
+        "std": 0.02988071523335983
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.8142857142857143,
+        "std": 0.02988071523335983
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.7928571428571429,
+        "std": 0.0391230398217976
+       }
+      ],
+      "roc_auc": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.5,
+        "std": 0.0
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.5218614718614718,
+        "std": 0.08226318548453407
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.8740259740259739,
+        "std": 0.02558900237961718
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.8963203463203463,
+        "std": 0.03824345184035438
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.8892857142857142,
+        "std": 0.045328106974701805
+       },
+       {
+        "model": "logistic_regression",
+        "kind": "model",
+        "mean": 0.9123376623376623,
+        "std": 0.034479507190636347
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.9164502164502164,
+        "std": 0.023128290552456784
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.9021645021645022,
+        "std": 0.02855789722869882
+       }
+      ]
+     },
+     "comparison": {
+      "best_model": "random_forest",
+      "best_model_mean": 0.9164502164502164,
+      "best_model_std": 0.023128290552456784,
+      "best_baseline": "random",
+      "best_baseline_mean": 0.5218614718614718,
+      "best_baseline_std": 0.08226318548453407,
+      "difference": 0.3945887445887446,
+      "model_is_better": true,
+      "test": "corrected resampled t-test (Nadeau-Bengio)",
+      "n_units": 5,
+      "t": 5.682568890802709,
+      "p_value": 0.004734107582325019,
+      "p_holm": 0.004734107582325019,
+      "significant": true
+     }
+    },
+    "breast_cancer": {
+     "task": "classification",
+     "split": "shuffle",
+     "n_seeds": 5,
+     "n_folds": 1,
+     "metrics": [
+      "recall",
+      "roc_auc"
+     ],
+     "primary_metric": "roc_auc",
+     "higher_is_better": true,
+     "table": {
+      "recall": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.0,
+        "std": 0.0
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.48571428571428565,
+        "std": 0.0597614304667197
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.9142857142857143,
+        "std": 0.04325214791567846
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.9380952380952381,
+        "std": 0.04325214791567845
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.9095238095238095,
+        "std": 0.042591770999996004
+       },
+       {
+        "model": "logistic_regression",
+        "kind": "model",
+        "mean": 0.9380952380952381,
+        "std": 0.05976143046671962
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.9285714285714285,
+        "std": 0.037646162621052144
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.9285714285714285,
+        "std": 0.04123930494211611
+       }
+      ],
+      "roc_auc": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.5,
+        "std": 0.0
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.5296957671957673,
+        "std": 0.06261991240296712
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.9403769841269842,
+        "std": 0.023883068641677222
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.9916666666666666,
+        "std": 0.005772373713120301
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.9742724867724867,
+        "std": 0.015055650763831294
+       },
+       {
+        "model": "logistic_regression",
+        "kind": "model",
+        "mean": 0.9941137566137567,
+        "std": 0.0046437803390323084
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.9856812169312169,
+        "std": 0.010866001580241758
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.994378306878307,
+        "std": 0.005223402446736544
+       }
+      ]
+     },
+     "comparison": {
+      "best_model": "svm",
+      "best_model_mean": 0.994378306878307,
+      "best_model_std": 0.005223402446736544,
+      "best_baseline": "random",
+      "best_baseline_mean": 0.5296957671957673,
+      "best_baseline_std": 0.06261991240296712,
+      "difference": 0.4646825396825397,
+      "model_is_better": true,
+      "test": "corrected resampled t-test (Nadeau-Bengio)",
+      "n_units": 5,
+      "t": 11.779079251846447,
+      "p_value": 0.0002972496296282515,
+      "p_holm": 0.0008917488888847546,
+      "significant": true
+     }
+    },
+    "diabetes": {
+     "task": "classification",
+     "split": "shuffle",
+     "n_seeds": 5,
+     "n_folds": 1,
+     "metrics": [
+      "recall",
+      "roc_auc"
+     ],
+     "primary_metric": "roc_auc",
+     "higher_is_better": true,
+     "table": {
+      "recall": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.0,
+        "std": 0.0
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.5037037037037038,
+        "std": 0.08919699687994294
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.6481481481481481,
+        "std": 0.16407449209879027
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.5962962962962963,
+        "std": 0.04421235698634566
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.5555555555555556,
+        "std": 0.09532990871284261
+       },
+       {
+        "model": "logistic_regression",
+        "kind": "model",
+        "mean": 0.5222222222222223,
+        "std": 0.04611073925181011
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.6185185185185185,
+        "std": 0.04263283123415313
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.5185185185185185,
+        "std": 0.045360921162651474
+       }
+      ],
+      "roc_auc": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.5,
+        "std": 0.0
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.5068518518518518,
+        "std": 0.05504503082369324
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.7746481481481482,
+        "std": 0.03097865044292186
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.8187037037037037,
+        "std": 0.026263346597217872
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.7973518518518519,
+        "std": 0.029279074982390067
+       },
+       {
+        "model": "logistic_regression",
+        "kind": "model",
+        "mean": 0.8251481481481481,
+        "std": 0.0334097375388414
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.8186296296296296,
+        "std": 0.027211701166668868
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.8192222222222222,
+        "std": 0.0443912490294856
+       }
+      ]
+     },
+     "comparison": {
+      "best_model": "logistic_regression",
+      "best_model_mean": 0.8251481481481481,
+      "best_model_std": 0.0334097375388414,
+      "best_baseline": "random",
+      "best_baseline_mean": 0.5068518518518518,
+      "best_baseline_std": 0.05504503082369324,
+      "difference": 0.3182962962962963,
+      "model_is_better": true,
+      "test": "corrected resampled t-test (Nadeau-Bengio)",
+      "n_units": 5,
+      "t": 8.325057153058415,
+      "p_value": 0.00113747172682716,
+      "p_holm": 0.00227494345365432,
+      "significant": true
+     }
+    }
+   },
+   "friedman": {
+    "n_datasets": 3,
+    "n_methods": 6,
+    "datasets": [
+     "heart_disease",
+     "breast_cancer",
+     "diabetes"
+    ],
+    "statistic": 12.333333333333329,
+    "p_value": 0.030495068288153064,
+    "significant": true,
+    "average_ranks": {
+     "linear_model": 1.6666666666666667,
+     "svm": 2.0,
+     "random_forest": 3.0,
+     "gradient_boosting": 3.3333333333333335,
+     "knn": 5.0,
+     "decision_tree": 6.0
+    },
+    "critical_difference": 4.352996931229576,
+    "pairs": [
+     {
+      "better": "linear_model",
+      "worse": "svm",
+      "rank_gap": 0.33333333333333326,
+      "p_value": 0.9999325188569447,
+      "significant": false
+     },
+     {
+      "better": "linear_model",
+      "worse": "random_forest",
+      "rank_gap": 1.3333333333333333,
+      "p_value": 0.9530125529062348,
+      "significant": false
+     },
+     {
+      "better": "linear_model",
+      "worse": "gradient_boosting",
+      "rank_gap": 1.6666666666666667,
+      "p_value": 0.8851533438234868,
+      "significant": false
+     },
+     {
+      "better": "linear_model",
+      "worse": "knn",
+      "rank_gap": 3.333333333333333,
+      "p_value": 0.24600439920116968,
+      "significant": false
+     },
+     {
+      "better": "linear_model",
+      "worse": "decision_tree",
+      "rank_gap": 4.333333333333333,
+      "p_value": 0.051842489880726816,
+      "significant": false
+     },
+     {
+      "better": "svm",
+      "worse": "random_forest",
+      "rank_gap": 1.0,
+      "p_value": 0.9866833983677933,
+      "significant": false
+     },
+     {
+      "better": "svm",
+      "worse": "gradient_boosting",
+      "rank_gap": 1.3333333333333335,
+      "p_value": 0.9530125529062347,
+      "significant": false
+     },
+     {
+      "better": "svm",
+      "worse": "knn",
+      "rank_gap": 3.0,
+      "p_value": 0.36324308156284,
+      "significant": false
+     },
+     {
+      "better": "svm",
+      "worse": "decision_tree",
+      "rank_gap": 4.0,
+      "p_value": 0.09273663630680762,
+      "significant": false
+     },
+     {
+      "better": "random_forest",
+      "worse": "gradient_boosting",
+      "rank_gap": 0.3333333333333335,
+      "p_value": 0.9999325188569447,
+      "significant": false
+     },
+     {
+      "better": "random_forest",
+      "worse": "knn",
+      "rank_gap": 2.0,
+      "p_value": 0.7800505435053727,
+      "significant": false
+     },
+     {
+      "better": "random_forest",
+      "worse": "decision_tree",
+      "rank_gap": 3.0,
+      "p_value": 0.36324308156284,
+      "significant": false
+     },
+     {
+      "better": "gradient_boosting",
+      "worse": "knn",
+      "rank_gap": 1.6666666666666665,
+      "p_value": 0.8851533438234868,
+      "significant": false
+     },
+     {
+      "better": "gradient_boosting",
+      "worse": "decision_tree",
+      "rank_gap": 2.6666666666666665,
+      "p_value": 0.5013091955571759,
+      "significant": false
+     },
+     {
+      "better": "knn",
+      "worse": "decision_tree",
+      "rank_gap": 1.0,
+      "p_value": 0.9866833983677933,
+      "significant": false
+     }
+    ],
+    "low_power": true
+   }
+  },
+  "games": {
+   "datasets": {
+    "tic_tac_toe": {
+     "task": "classification",
+     "split": "shuffle",
+     "n_seeds": 5,
+     "n_folds": 1,
+     "metrics": [
+      "accuracy"
+     ],
+     "primary_metric": "accuracy",
+     "higher_is_better": true,
+     "table": {
+      "accuracy": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.6510416666666666,
+        "std": 0.0
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.48125,
+        "std": 0.024037459915029816
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.9552083333333334,
+        "std": 0.006987712429686859
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.9916666666666666,
+        "std": 0.004658474953124575
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.9104166666666667,
+        "std": 0.03690206163316321
+       },
+       {
+        "model": "logistic_regression",
+        "kind": "model",
+        "mean": 0.9864583333333334,
+        "std": 0.006987712429686854
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.9885416666666667,
+        "std": 0.005705443307345457
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.9927083333333334,
+        "std": 0.008715208609729966
+       }
+      ]
+     },
+     "comparison": {
+      "best_model": "svm",
+      "best_model_mean": 0.9927083333333334,
+      "best_model_std": 0.008715208609729966,
+      "best_baseline": "majority",
+      "best_baseline_mean": 0.6510416666666666,
+      "best_baseline_std": 0.0,
+      "difference": 0.3416666666666668,
+      "model_is_better": true,
+      "test": "corrected resampled t-test (Nadeau-Bengio)",
+      "n_units": 5,
+      "t": 58.398785455620576,
+      "p_value": 5.148580537683508e-07,
+      "p_holm": 3.0891483226101046e-06,
+      "significant": true
+     }
+    },
+    "pingpong_mechanics": {
+     "task": "regression",
+     "split": "shuffle",
+     "n_seeds": 5,
+     "n_folds": 1,
+     "metrics": [
+      "rmse"
+     ],
+     "primary_metric": "rmse",
+     "higher_is_better": false,
+     "table": {
+      "rmse": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.2919060371332467,
+        "std": 0.002982749412605878
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.41278109643497335,
+        "std": 0.003238516537026104
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.1723541657505836,
+        "std": 0.010941473580917035
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.12019572114066317,
+        "std": 0.005141886948036789
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.10884729774451891,
+        "std": 0.004565721248378642
+       },
+       {
+        "model": "linear_regression",
+        "kind": "model",
+        "mean": 0.26594333036252993,
+        "std": 0.0055855792924603895
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.11991084690721136,
+        "std": 0.0028661422980249323
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.0860261189583991,
+        "std": 0.006542854164844382
+       }
+      ]
+     },
+     "comparison": {
+      "best_model": "svm",
+      "best_model_mean": 0.0860261189583991,
+      "best_model_std": 0.006542854164844382,
+      "best_baseline": "majority",
+      "best_baseline_mean": 0.2919060371332467,
+      "best_baseline_std": 0.002982749412605878,
+      "difference": -0.2058799181748476,
+      "model_is_better": true,
+      "test": "corrected resampled t-test (Nadeau-Bengio)",
+      "n_units": 5,
+      "t": -47.82258257265235,
+      "p_value": 1.143810889496527e-06,
+      "p_holm": 4.575243557986108e-06,
+      "significant": true
+     }
+    },
+    "pingpong_strategy": {
+     "task": "classification",
+     "split": "shuffle",
+     "n_seeds": 5,
+     "n_folds": 1,
+     "metrics": [
+      "accuracy"
+     ],
+     "primary_metric": "accuracy",
+     "higher_is_better": true,
+     "table": {
+      "accuracy": [
+       {
+        "model": "majority",
+        "kind": "baseline",
+        "mean": 0.45649999999999996,
+        "std": 0.0005590169943749508
+       },
+       {
+        "model": "random",
+        "kind": "baseline",
+        "mean": 0.3335,
+        "std": 0.017664406301939498
+       },
+       {
+        "model": "same_as_yesterday",
+        "kind": "baseline",
+        "mean": null,
+        "std": null
+       },
+       {
+        "model": "decision_tree",
+        "kind": "model",
+        "mean": 0.8247500000000001,
+        "std": 0.007725768570181251
+       },
+       {
+        "model": "gradient_boosting",
+        "kind": "model",
+        "mean": 0.8779999999999999,
+        "std": 0.011976539567003477
+       },
+       {
+        "model": "knn",
+        "kind": "model",
+        "mean": 0.8494999999999999,
+        "std": 0.004201934078492891
+       },
+       {
+        "model": "logistic_regression",
+        "kind": "model",
+        "mean": 0.7575000000000001,
+        "std": 0.013199195051214285
+       },
+       {
+        "model": "random_forest",
+        "kind": "model",
+        "mean": 0.8734999999999999,
+        "std": 0.005618051263561037
+       },
+       {
+        "model": "svm",
+        "kind": "model",
+        "mean": 0.8714999999999999,
+        "std": 0.006812213296719325
+       }
+      ]
+     },
+     "comparison": {
+      "best_model": "gradient_boosting",
+      "best_model_mean": 0.8779999999999999,
+      "best_model_std": 0.011976539567003477,
+      "best_baseline": "majority",
+      "best_baseline_mean": 0.45649999999999996,
+      "best_baseline_std": 0.0005590169943749508,
+      "difference": 0.42149999999999993,
+      "model_is_better": true,
+      "test": "corrected resampled t-test (Nadeau-Bengio)",
+      "n_units": 5,
+      "t": 52.20852720425182,
+      "p_value": 8.05608461645697e-07,
+      "p_holm": 4.0280423082284846e-06,
+      "significant": true
+     }
+    }
+   },
+   "friedman": {
+    "n_datasets": 3,
+    "n_methods": 6,
+    "datasets": [
+     "tic_tac_toe",
+     "pingpong_mechanics",
+     "pingpong_strategy"
+    ],
+    "statistic": 9.666666666666657,
+    "p_value": 0.08525020077588899,
+    "significant": false,
+    "average_ranks": {
+     "svm": 1.6666666666666667,
+     "gradient_boosting": 2.3333333333333335,
+     "random_forest": 2.6666666666666665,
+     "knn": 4.0,
+     "decision_tree": 5.0,
+     "linear_model": 5.333333333333333
+    },
+    "critical_difference": 4.352996931229576,
+    "pairs": [
+     {
+      "better": "svm",
+      "worse": "gradient_boosting",
+      "rank_gap": 0.6666666666666667,
+      "p_value": 0.9980040508249078,
+      "significant": false
+     },
+     {
+      "better": "svm",
+      "worse": "random_forest",
+      "rank_gap": 0.9999999999999998,
+      "p_value": 0.9866833983677933,
+      "significant": false
+     },
+     {
+      "better": "svm",
+      "worse": "knn",
+      "rank_gap": 2.333333333333333,
+      "p_value": 0.6464122518656206,
+      "significant": false
+     },
+     {
+      "better": "svm",
+      "worse": "decision_tree",
+      "rank_gap": 3.333333333333333,
+      "p_value": 0.24600439920116968,
+      "significant": false
+     },
+     {
+      "better": "svm",
+      "worse": "linear_model",
+      "rank_gap": 3.666666666666666,
+      "p_value": 0.15595379877237014,
+      "significant": false
+     },
+     {
+      "better": "gradient_boosting",
+      "worse": "random_forest",
+      "rank_gap": 0.33333333333333304,
+      "p_value": 0.9999325188569447,
+      "significant": false
+     },
+     {
+      "better": "gradient_boosting",
+      "worse": "knn",
+      "rank_gap": 1.6666666666666665,
+      "p_value": 0.8851533438234866,
+      "significant": false
+     },
+     {
+      "better": "gradient_boosting",
+      "worse": "decision_tree",
+      "rank_gap": 2.6666666666666665,
+      "p_value": 0.5013091955571757,
+      "significant": false
+     },
+     {
+      "better": "gradient_boosting",
+      "worse": "linear_model",
+      "rank_gap": 2.9999999999999996,
+      "p_value": 0.36324308156284,
+      "significant": false
+     },
+     {
+      "better": "random_forest",
+      "worse": "knn",
+      "rank_gap": 1.3333333333333335,
+      "p_value": 0.9530125529062348,
+      "significant": false
+     },
+     {
+      "better": "random_forest",
+      "worse": "decision_tree",
+      "rank_gap": 2.3333333333333335,
+      "p_value": 0.6464122518656206,
+      "significant": false
+     },
+     {
+      "better": "random_forest",
+      "worse": "linear_model",
+      "rank_gap": 2.6666666666666665,
+      "p_value": 0.5013091955571763,
+      "significant": false
+     },
+     {
+      "better": "knn",
+      "worse": "decision_tree",
+      "rank_gap": 1.0,
+      "p_value": 0.9866833983677933,
+      "significant": false
+     },
+     {
+      "better": "knn",
+      "worse": "linear_model",
+      "rank_gap": 1.333333333333333,
+      "p_value": 0.9530125529062347,
+      "significant": false
+     },
+     {
+      "better": "decision_tree",
+      "worse": "linear_model",
+      "rank_gap": 0.33333333333333304,
+      "p_value": 0.9999325188569447,
+      "significant": false
+     }
+    ],
+    "low_power": true
+   }
+  }
+ },
+ "overall": {
+  "friedman": {
+   "n_datasets": 6,
+   "n_methods": 6,
+   "datasets": [
+    "heart_disease",
+    "breast_cancer",
+    "diabetes",
+    "tic_tac_toe",
+    "pingpong_mechanics",
+    "pingpong_strategy"
+   ],
+   "statistic": 14.857142857142861,
+   "p_value": 0.010990506927658942,
+   "significant": true,
+   "average_ranks": {
+    "svm": 1.8333333333333333,
+    "gradient_boosting": 2.8333333333333335,
+    "random_forest": 2.8333333333333335,
+    "linear_model": 3.5,
+    "knn": 4.5,
+    "decision_tree": 5.5
+   },
+   "critical_difference": 3.0780336485566653,
+   "pairs": [
+    {
+     "better": "svm",
+     "worse": "gradient_boosting",
+     "rank_gap": 1.0000000000000002,
+     "p_value": 0.9399969018641682,
+     "significant": false
+    },
+    {
+     "better": "svm",
+     "worse": "random_forest",
+     "rank_gap": 1.0000000000000002,
+     "p_value": 0.9399969018641682,
+     "significant": false
+    },
+    {
+     "better": "svm",
+     "worse": "linear_model",
+     "rank_gap": 1.6666666666666667,
+     "p_value": 0.6362512620669913,
+     "significant": false
+    },
+    {
+     "better": "svm",
+     "worse": "knn",
+     "rank_gap": 2.666666666666667,
+     "p_value": 0.133390476084984,
+     "significant": false
+    },
+    {
+     "better": "svm",
+     "worse": "decision_tree",
+     "rank_gap": 3.666666666666667,
+     "p_value": 0.00898711194308388,
+     "significant": true
+    },
+    {
+     "better": "gradient_boosting",
+     "worse": "random_forest",
+     "rank_gap": 0.0,
+     "p_value": 1.0,
+     "significant": false
+    },
+    {
+     "better": "gradient_boosting",
+     "worse": "linear_model",
+     "rank_gap": 0.6666666666666665,
+     "p_value": 0.9898216190968689,
+     "significant": false
+    },
+    {
+     "better": "gradient_boosting",
+     "worse": "knn",
+     "rank_gap": 1.6666666666666665,
+     "p_value": 0.6362512620669913,
+     "significant": false
+    },
+    {
+     "better": "gradient_boosting",
+     "worse": "decision_tree",
+     "rank_gap": 2.6666666666666665,
+     "p_value": 0.133390476084984,
+     "significant": false
+    },
+    {
+     "better": "random_forest",
+     "worse": "linear_model",
+     "rank_gap": 0.6666666666666665,
+     "p_value": 0.9898216190968689,
+     "significant": false
+    },
+    {
+     "better": "random_forest",
+     "worse": "knn",
+     "rank_gap": 1.6666666666666665,
+     "p_value": 0.6362512620669913,
+     "significant": false
+    },
+    {
+     "better": "random_forest",
+     "worse": "decision_tree",
+     "rank_gap": 2.6666666666666665,
+     "p_value": 0.133390476084984,
+     "significant": false
+    },
+    {
+     "better": "linear_model",
+     "worse": "knn",
+     "rank_gap": 1.0,
+     "p_value": 0.9399969018641682,
+     "significant": false
+    },
+    {
+     "better": "linear_model",
+     "worse": "decision_tree",
+     "rank_gap": 2.0,
+     "p_value": 0.43241548301244437,
+     "significant": false
+    },
+    {
+     "better": "knn",
+     "worse": "decision_tree",
+     "rank_gap": 1.0,
+     "p_value": 0.9399969018641682,
+     "significant": false
+    }
+   ],
+   "low_power": false
+  }
+ }
+}

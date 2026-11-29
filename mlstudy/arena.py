@@ -46,7 +46,7 @@ POINTS_TO_WIN = 5
 
 NICE = {"logistic_regression": "Logistic Regression", "knn": "KNN", "svm": "SVM",
         "decision_tree": "Decision Tree", "random_forest": "Random Forest",
-        "gradient_boosting": "Gradient Boosting", "expert": "The Expert", "random": "Random Rick"}
+        "gradient_boosting": "Gradient Boosting", "expert": "The Program", "random": "Random Rick"}
 
 
 # ----------------------------------------------------------------- players
@@ -93,6 +93,33 @@ class Bot:
         self.last_proba = proba.tolist()
         return int(self.model.classes_[int(np.argmax(proba))])
 
+    def decide_many(self, balls: np.ndarray, paddles: np.ndarray) -> np.ndarray:
+        """The same decision for many games at once: `balls` has one row
+        (x, y, vx, vy) per game. A model is asked once for all rows, which
+        costs about as much as asking for one row. That is what makes
+        training games fast (mlstudy/learning.py plays dozens side by side)."""
+        n = len(balls)
+        x, y, vx, vy = balls.T
+        if self.name == "random":
+            return self.rng.integers(3, size=n)
+        if self.name == "expert":
+            safe_vx = np.where(vx > 0, vx, 1.0)              # avoid dividing by a negative/zero speed
+            target = np.where(vx > 0, landing_y(x, y, safe_vx, vy, 1.0, 1.0), 0.5)
+            return np.where(target > paddles + 0.05, 2, np.where(target < paddles - 0.05, 0, 1))
+        rows = pd.DataFrame(noisy_view(balls, paddles, self.noise, self.rng), columns=FEATURES)
+        if not hasattr(self.model, "predict_proba"):
+            return self.model.predict(rows).astype(int)
+        proba = self.model.predict_proba(rows)
+        return self.model.classes_[np.argmax(proba, axis=1)].astype(int)
+
+
+def noisy_view(balls: np.ndarray, paddles: np.ndarray, noise: float, rng: np.random.Generator) -> np.ndarray:
+    """What players see: the ball measured with sensor noise (exactly as in
+    training and in Bot.decide), their own paddle exactly. One row per game."""
+    n = len(balls)
+    spread = np.array([noise, noise, noise * 1.5, noise * 1.5])
+    return np.column_stack([balls + rng.normal(0, 1, (n, 4)) * spread, paddles])
+
 
 def _study_params(cfg: dict) -> dict:
     """Settings each model chose for pingpong_strategy in the newest full games run."""
@@ -134,6 +161,7 @@ class Game:
         self.paddles = [0.5, 0.5]
         self.rally = 0
         self.longest_rally = 0
+        self.arrival = None
         self.serve(direction=1 if self.rng.random() < 0.5 else -1)
 
     def serve(self, direction: int) -> None:
@@ -158,11 +186,16 @@ class Game:
         x, y, vx, vy = self.ball
         x, y = x + vx * DT, y + vy * DT
         event = None
+        # (side, height) when the ball reaches a player's edge this tick, hit or
+        # miss. This is what a player can learn from afterwards: "the ball
+        # really arrived HERE" (see mlstudy/learning.py).
+        self.arrival = None
         if y < 0 or y > 1:                      # bounce off top/bottom
             y, vy, event = (-y, -vy, "wall") if y < 0 else (2 - y, -vy, "wall")
         for side, edge in ((0, 0.0), (1, 1.0)):
             crossing = x <= edge if side == 0 else x >= edge
             if crossing and (vx < 0 if side == 0 else vx > 0):
+                self.arrival = (side, float(y))
                 off = y - self.paddles[side]
                 if abs(off) <= PADDLE_HALF + 0.01:
                     # Hit: bounce back, faster, angled by where it touched the paddle.

@@ -4,7 +4,6 @@
      1. the cross-validation and walk-forward diagrams (drawn from numbers, so
         they are easy to change)
      2. a working k-nearest-neighbours demo on a <canvas>
-     3. the language-model section, shown only if data/llm-trace.js exists
 */
 "use strict";
 
@@ -119,65 +118,3 @@ function rect(parent, cls, x, y, w, hgt) {
   refresh();
 })();
 
-// ------------------------------------------------- 3. language-model section
-// data/llm-trace.js is written by `python run.py llm-sample` (Phase 9). It
-// records, for one generated report, the candidates the model considered at
-// every step and which one it picked.
-(function llmSection() {
-  const T = window.LLM_TRACE, host = document.getElementById("llm-section");
-  if (!T || !host) return;
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-
-  host.append(el("h2", "", "6. RonGPT, the small language model, one token at a time"));
-  const intro = el("p");
-  intro.textContent = `The study trains its own tiny language model, RonGPT (${T.parameters.toLocaleString("en-US")} parameters), to turn a block of ` +
-    "statistics into a short report. It writes one token at a time. At every step it gives each possible next token a " +
-    "probability, one token is drawn from the most likely ones, and that token is appended to the input for the next step.";
-  host.append(intro);
-
-  const card = el("section", "card");
-  card.append(el("h3", "", "Input (the stats block)"));
-  const inp = el("div", "tokens");
-  for (const t of T.prompt) inp.append(el("span", "", t));
-  card.append(inp, el("h3", "", "Output (click a token to see what else the model considered)"));
-  const outp = el("div", "tokens"), probs = el("div", "probs"), note = el("p", "small");
-  card.append(outp, note, probs);
-  host.append(card);
-
-  function select(i) {
-    [...outp.children].forEach((c, j) => c.classList.toggle("sel", j === i));
-    const step = T.steps[i];
-    // Shade each input token by how much attention the model paid to it while
-    // choosing this output token (darker = more attention).
-    if (step.attention) {
-      const peak = Math.max(...step.attention) || 1;
-      [...inp.children].forEach((c, j) => {
-        const share = (step.attention[j] || 0) / peak;
-        c.style.background = `color-mix(in srgb, var(--model) ${Math.round(share * 85)}%, var(--neutral-bg))`;
-        c.style.color = share > 0.55 ? "#fff" : "";
-        c.title = `attention ${(100 * (step.attention[j] || 0)).toFixed(1)}%`;
-      });
-    }
-    note.textContent = `Step ${i + 1} of ${T.steps.length}. Above: the darker an input token, the more the model looked at it for this step. ` +
-      `Below: its top choices for the next token; orange = the one that was drawn.`;
-    probs.replaceChildren();
-    for (const c of step.candidates) {
-      const bar = el("div", "p" + (c.token === step.chosen ? " chosen" : ""));
-      bar.style.width = Math.max(1, c.p * 100) + "%";
-      const track = el("div"); track.append(bar);
-      probs.append(el("span", "", c.token), track, el("span", "", (c.p * 100).toFixed(1) + "%"));
-    }
-  }
-  T.steps.forEach((s, i) => {
-    const chip = el("span", "", s.chosen);
-    chip.tabIndex = 0;
-    chip.addEventListener("click", () => select(i));
-    chip.addEventListener("keydown", (e) => { if (e.key === "Enter") select(i); });
-    outp.append(chip);
-  });
-  select(0);
-
-  const fin = el("p", "small");
-  fin.textContent = `After the last token, placeholders are replaced by the real numbers and the text is checked: ${T.final}`;
-  host.append(fin);
-})();

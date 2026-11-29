@@ -1,0 +1,576 @@
+{
+ "model": "rongpt_chat.pt",
+ "n_questions": 60,
+ "pass_rate": 0.3,
+ "variety": [
+  {
+   "question": "anything on command?",
+   "distinct": 7,
+   "of": 10,
+   "answers": [
+    "Here is what I know about that. The command `python run.py leakage` does this: Data-leakage checks on the market datasets.",
+    "<unk>, here you go. The command `python run.py leakage` does this: Data-leakage checks on the market datasets.",
+    "Here is what I know about that. The command `python run.py leakage` does this: Data-leakage checks on the market datasets.",
+    "<unk> my records: Data-leakage checks on the market datasets.",
+    "Here is what I know about that. The command `python run.py leakage` does this: Data-leakage checks on the market datasets. You can ask me about any other dataset or model too.",
+    "The command `python run.py leakage` does this: Data-leakage checks on the market datasets. You can ask me about any other dataset or model too.",
+    "<unk> my records: Data-leakage checks on the market datasets.",
+    "Here is what I know about that. The command `python run.py leakage` does this: Data-leakage checks on the market datasets.",
+    "<unk> me look that up. The command `python run.py leakage` does this: Data-leakage checks on the market datasets.",
+    "The command `python run.py leakage` does this: Data-leakage checks on the market datasets."
+   ]
+  },
+  {
+   "question": "what about best parameters?",
+   "distinct": 7,
+   "of": 10,
+   "answers": [
+    "<unk> to my records: On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0 (picked in 5 of 10 runs; other runs chose other settings).",
+    "<unk> me look that up. On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0.01 (picked in 5 of 10 runs; other runs chose other settings).",
+    "On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0.01 (picked in 5 of 10 runs; other runs chose other settings).",
+    "<unk>. On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0 (picked in 5 of 10 runs; other runs chose other settings).",
+    "<unk> me look that up. On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0.01 (picked in 5 of 10 runs; other runs chose other settings).",
+    "<unk> question. On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0 (picked in 5 of 10 runs; other runs chose other settings).",
+    "<unk> me look that up. On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0.001 (picked in 5 of 10 runs; other runs chose other settings).",
+    "<unk> to my records: On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0 (picked in 5 of 10 runs; other runs chose other settings).",
+    "<unk> to my records: On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0.01 (picked in 5 of 10 runs; other runs chose other settings).",
+    "<unk> to my records: On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0.01 (picked in 5 of 10 runs; other runs chose other settings)."
+   ]
+  },
+  {
+   "question": "anythign on games?",
+   "distinct": 10,
+   "of": 10,
+   "answers": [
+    "<unk> me look that up. On pingpong strategy, Logistic regression scored accuracy 0.751 (+/- 0.015), averaged over 2 seeds. On accuracy it ranked 6 of 6 models.",
+    "On pingpong strategy, Logistic regression scored accuracy 0.73 (+/- 0.015), averaged over 2 seeds. On accuracy it ranked 6 of 6 models. Ask me if you want more detail.",
+    "On pingpong strategy, Logistic regression scored accuracy 0.751 (+/- 0.0012), averaged over 2 seeds. On accuracy it ranked 6 of 6 models.",
+    "<unk> me look that up. On pingpong strategy, Logistic regression scored accuracy 0.73 (+/- 0.015), averaged over 2 seeds. On accuracy it ranked 6 of 6 models. Want to know more?",
+    "<unk> me look that up. On pingpong strategy, Logistic regression scored accuracy 0.73 (+/- 0.015), averaged over 2 seeds. On accuracy it ranked 6 of 6 models.",
+    "On pingpong strategy, Logistic regression scored accuracy 0.51 (+/- 0.017), averaged over 2 seeds. On accuracy it ranked 6 of 6 models.",
+    "Here is what I know about that. On pingpong strategy, Logistic regression scored accuracy 0.73 (+/- 0.015), averaged over 2 seeds. On accuracy it ranked 6 of 6 models.",
+    "On pingpong strategy, Logistic regression scored accuracy 0.751 (+/- 0.015), averaged over 2 seeds. On accuracy it ranked 6 of 6 models.",
+    "Here is what I know about that. On pingpong strategy, Logistic regression scored accuracy 0.751 (+/- 0.016), averaged over 2 seeds. On accuracy it ranked 6 of 6 models.",
+    "<unk>, here you go. On pingpong strategy, Logistic regression scored accuracy 0.751 (+/- 0.012), averaged over 2 seeds. On accuracy it ranked 6 of 6 models. Want to know more?"
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "question": "yo",
+   "card": null,
+   "answer": "<unk> there. I can tell you about the models, the datasets and the datasets and the datasets and the results.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "anything on command?",
+   "card": "command-248",
+   "answer": "<unk> my records: Data-leakage checks on the market datasets. The dashboard has the full charts.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "what about best parameters?",
+   "card": "params-long_12m-decision_tree",
+   "answer": "<unk> me look that up. On long 12m, the search most often chose these settings for Decision tree: min_samples_leaf = 10, max_depth = 12, ccp_alpha = 0.01 (picked in 5 of 10 runs; other runs chose other settings).",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 0.01"
+   ]
+  },
+  {
+   "question": "anythign on games?",
+   "card": "score-pingpong_strategy-logistic_regression",
+   "answer": "<unk> me look that up. On pingpong strategy, Logistic regression scored accuracy 0.51 (+/- 0.01), averaged over 2 seeds. On accuracy it ranked 6 of 6 models.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 0.51, 0.01"
+   ]
+  },
+  {
+   "question": "who is the president of the eiffel tower",
+   "card": null,
+   "answer": "I can't answer that. My knowledge is only about this experiment.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "describe mean",
+   "card": "concept-tuning-budget",
+   "answer": "<unk>. The tuning budget is how many hyperparameter settings each model may try. It's identical for every model, so no method wins just because it was tuned harder.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how does diabetes work?",
+   "card": "dataset-diabetes",
+   "answer": "<unk> me walk you through it. Heart disease (Medical diagnosis). Reported metrics: recall, roc_auc; models are tuned on f1. Ask me if you want more detail.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "names not on the card: heart disease"
+   ]
+  },
+  {
+   "question": "can you explain dceision tree: the idea?",
+   "card": "method-decision_tree",
+   "answer": "<unk> me check the results. Decision tree. Each final box (python run says \"is glucose > 127?\" yes -> \"bagging\" yes -> \"is BMI > 300?\" yes -> predict diabetic Training picks, for regression, for regression, for regression, or die over training rows that reached that reached that reached that reached that best reduces the rows that point. Each final box (a \"leaf\") among the classes (a \"is glucose > 127?",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 300"
+   ]
+  },
+  {
+   "question": "tell me about scaled",
+   "card": "method-logistic_regression-use",
+   "answer": "<unk> my records: Logistic regression takes part in classification tasks. Its features are scaled first. Its definition and picture are in mlstudy/methods/logistic_regression.py. I hope that helps.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "what about source?",
+   "card": "dataset-long_3m",
+   "answer": "<unk>. Long 3m (Markets, 3 to 12 months). It's a classification task evaluated with walk-forward splitting. Reported metrics: accuracy, net_return; models are tuned on accuracy. I hope that helps.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "markets_long?",
+   "card": "score-long_6m-svm",
+   "answer": "<unk> me look that up. On long 6m, Support vector machine scored accuracy 0.607 (+/- 0.02), net_return 0.111 (+/- 0.0000), averaged over 2 seeds. On accuracy it ranked 5 of 6 models.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 0.02, 0.111, 0.0000"
+   ]
+  },
+  {
+   "question": "how did subsample go?",
+   "card": "params-tic_tac_toe-gradient_boosting",
+   "answer": "Here is how it works. On tic tac toe, the search most often chose these settings for Gradient boosting: subsample = 0.7, n_estimators = 300, max_depth = 3, learning_rate = 0.05, colsample_bytree = 1 (picked in 1 of 2 runs; other runs chose other settings). I hope that helps.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "is f1 good?",
+   "card": "score-spam-same_as_yesterday",
+   "answer": "<unk> me check the numbers. On spam the same as yesterday baseline is n/a, since the rows of this dataset have no time order.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "tell me about strategy",
+   "card": "decision-10",
+   "answer": "Here is what I found. Market strategy for the after-cost metric: hold the asset when the model says \"up\", cash otherwise; a cost is paid on every change of position. Reason: The simplest strategy that turns a return. Reason: The simplest strategy that turns a return.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "sits out?",
+   "card": "method-random_forest-use",
+   "answer": "Here is what I found. Random forest takes part in classification and regression tasks. It needs no feature scaling. Its definition and picture are in mlstudy/methods/decision_tree.py.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "i want to know about smaples",
+   "card": "size-spam",
+   "answer": "<unk> my records: Spam was evaluated with 3,680 training rows and 921 test rows per seed.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how tall is dinosaurs",
+   "card": null,
+   "answer": "I don't know, and I would rather not guess. I can tell you about the study's methods and results.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "anything on what is?",
+   "card": "concept-friedman-test",
+   "answer": "The Friedman test asks whether the methods differ at all. On each dataset the test checks whether the test checks whether the test checks whether their average ranks differ by more than chance would produce.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "was winner better than the baseline?",
+   "card": "result-long_3m",
+   "answer": "On long 3m, the best model was logistic regression with accuracy 0.615 (+/- 0.0003 over 2 seeds; higher is better). The best baseline, always up, scored 0.613. The model scored better, but the difference isn't statistically significant (corrected p = 1.0004), so it isn't evidence that the model beats the baseline.",
+   "passed": false,
+   "problems": [
+    "numbers not on the card: 0.0003, 1.0004"
+   ]
+  },
+  {
+   "question": "tell me about why",
+   "card": "concept-cross-validation",
+   "answer": "<unk> my records: Cross-validation splits the TRAINING part into several folds. A candidate setting is fitted on all folds but one and checked on the remaining one, in turn, and the scores are averaged. The study uses it to choose hyperparameters without touching the test part.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how does define work?",
+   "card": "concept-data-leakage",
+   "answer": "Recall is how well information from the test part, reaching the model during training. The study uses it mechanically with `python run.py leakage`.py leakage`.py leakage`.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "what's random forest: strengths and weaknesses?",
+   "card": "method-random_forest-pros",
+   "answer": "<unk> question. Random forest, strengths (+) and weaknesses (-): + strong out of the shape of the pattern - slow to overfit badly, no scaling needed - slower and struggles data: a strong out of values it saw in training (matters for trending time series)",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how do i methods?",
+   "card": "command-251",
+   "answer": "<unk> me walk you through it. The command `python run.py methods` does this: A picture of how each method works in docs/methods/.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "what do you know about gradient boosting on houes prices?",
+   "card": "score-house_prices-gradient_boosting",
+   "answer": "<unk> me look that up. On house prices, Gradient boosting scored rmse 54222 (+/- 4,102), averaged over 2 seeds. On rmse it ranked 1 of 6 models.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 54222"
+   ]
+  },
+  {
+   "question": "what score for accuracy?",
+   "card": "score-long_3m-logistic_regression",
+   "answer": "<unk> to my records: On long 3m, Logistic regression scored accuracy 0.615 (+/- 0.03), net_return 0.130 (+/- 0.0003), averaged over 2 seeds. On accuracy it ranked 1 of 6 models. Want to know more?",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 0.03, 0.0003"
+   ]
+  },
+  {
+   "question": "anything on random forest?",
+   "card": "pair-svm-random_forest",
+   "answer": "<unk>, here you go. Support vector machine has the better average rank (2.72) compared with Random forest (3.2), a gap of 0.50. The post-hoc test gives p = 0.99: not a statistically significant difference. I hope that helps.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 3.2, 0.99"
+   ]
+  },
+  {
+   "question": "was how did better than the baseline?",
+   "card": "score-long_3m-random_forest",
+   "answer": "The records say this. On long 3m, Random forest scored accuracy 0.5557 (+/- 0.020), net_return 0.1 (+/- 0.0001), averaged over 2 seeds. On accuracy it ranked 5 of 6 models.",
+   "passed": false,
+   "problems": [
+    "numbers not on the card: 0.5557, 0.1, 0.0001"
+   ]
+  },
+  {
+   "question": "how did linear rgeression on pingpong mechanics go?",
+   "card": "score-pingpong_mechanics-linear_regression",
+   "answer": "<unk> me walk you through it. On pingpong mechanics, Linear regression scored rmse 0.127 (+/- 0.02), averaged over 2 seeds. On rmse it ranked 6 of 6 models.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 0.127, 0.02"
+   ]
+  },
+  {
+   "question": "what score for comparison?",
+   "card": "pair-gradient_boosting-svm",
+   "answer": "<unk>. Gradient boosting has the better average rank (2.2) compared with Support vector machine (2.72), a gap of 1.50. The post-hoc test gives p = 0.8869: not a statistically significant difference. I hope that helps.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 2.2, 1.50, 0.8869"
+   ]
+  },
+  {
+   "question": "hi there",
+   "card": null,
+   "answer": "<unk>! I'm RonGPT. Ask me about the experiment.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "is size of pingpong mechanics good?",
+   "card": "size-pingpong_mechanics",
+   "answer": "Pingpong mechanics was evaluated with 2,287 training rows and 57 test rows per seed.",
+   "passed": false,
+   "problems": [
+    "numbers not on the card: 57"
+   ]
+  },
+  {
+   "question": "tuned",
+   "card": "params-pingpong_mechanics-knn",
+   "answer": "<unk> me look that up. On pingpong mechanics, the search most often chose these settings for K-nearest neighbours: weights = uniform, p = 1, n_neighbors = 9 (picked in 1 of 2 runs; other runs chose other settings).",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "i want to know about best paraemters",
+   "card": "params-bike_share-linear_regression",
+   "answer": "<unk> my records: On bike share, the search most often chose these settings for Linear regression: alpha = 3.162228 (picked in 4 of 10 runs; other runs chose other settings). Want to know more?",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 3.162228"
+   ]
+  },
+  {
+   "question": "what do you know about tuned?",
+   "card": "params-bike_share-decision_tree",
+   "answer": "On bike share, the search most often chose these settings for Decision tree: min_samples_leaf = 5, max_depth = none, ccp_alpha = 0 (picked in 5 of 10 runs; other runs chose other settings).",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "what about daytoday?",
+   "card": "params-spam-random_forest",
+   "answer": "On spam, the search most often chose these settings for Random forest: n_estimators = 100, min_samples_leaf = 1, max_features = 1, max_depth = 10 (picked in 1 of 2 runs; other runs chose other settings).",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "walk forward?",
+   "card": "concept-walk-forward",
+   "answer": "<unk>, here you go. Walk-forward splitting is used for time-ordered data. The model trains on the past and is tested on the next block of one prediction horizon is tested on the past and test rows. A gap of one prediction horizon is left between training and test rows. A gap of one prediction horizon is left between training and test rows. A gap of patients, so the past and test rows. A visual random guess\" a time, so the README before any other dataset or model that the past and dataset or model that RonGPT never shuffled.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "explain iterations",
+   "card": "setup-svm-limit",
+   "answer": "Here is what I know. The support vector machine's solver is stopped after 2000000 iterations. Without that limit, some settings trained for minutes on noisy market data.",
+   "passed": false,
+   "problems": [
+    "numbers not on the card: 2000000"
+   ]
+  },
+  {
+   "question": "results for random forest?",
+   "card": "score-spam-random_forest",
+   "answer": "<unk> me look that up. On spam, Random forest scored f1 0.929 (+/- 0.006), averaged over 2 seeds. On f1 it ranked 2 of 6 models.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "best_params",
+   "card": "params-tic_tac_toe-knn",
+   "answer": "<unk> me look that up. On tic tac toe, the search most often chose these settings for K-nearest neighbours: weights = uniform, p = 1, n_neighbors = 11 (picked in 1 of 2 runs; other runs chose other settings).",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "can you xeplain p-value threshold?",
+   "card": "setup-alpha",
+   "answer": "The records say this. A result is called statistically significant when its p-value is below alpha = 0.05.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "tell me abotu grid",
+   "card": "concept-hyperparameter",
+   "answer": "A hyperparameter is a setting chosen before training, such as the number of neighbours in KNN or the depth of a setting chosen before training, combinations of a little different tree. Each model has a little different tree. Each model has a tree; a little different tree. The data combinations of a tree the trees. Each model has a little different tree.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "can you explain where?",
+   "card": "file-258",
+   "answer": "<unk> me look at the results. mlstudy/loaders/ contains: One small loader per dataset, all returning the same Dataset format.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "what was the result for svm?",
+   "card": "score-spam-svm",
+   "answer": "<unk> question. On spam, Support vector machine scored f1 0.913 (+/- 0.0200), averaged over 2 seeds. On f1 it ranked 3 of 6 models. You can ask me about any other dataset or model too.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word",
+    "numbers not on the card: 0.913, 0.0200"
+   ]
+  },
+  {
+   "question": "how much does london cost",
+   "card": null,
+   "answer": "I don't know, and I would rather not guess. I can tell you about the study's methods and results.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "best parameters",
+   "card": "params-spam-knn",
+   "answer": "<unk>, here you go. On spam, the search most often chose these settings for K-nearest neighbours: weights = distance, p = 2, n_neighbors = 21 (picked in 1 of 2 runs; other runs chose other settings).",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "tell me about neural network",
+   "card": "llm-272",
+   "answer": "<unk> me look that up. Given the next token in the next token in the GPT models, that study reports made by tokens.py). One job: how much a decoder-only transformer written (it writes is a decoder-only transformer, next token in its vocabulary is a decoder-only transformer, so far, it only ever needs the tokens so far, so far, because it only ever needs the GPT models, it only ever needs the tokens so text is a decoder-only transformer, so text is a decoder-only transformer, it,, so far, the tokens so far, so far,, names, so moves, it outputs a decoder-only transformer, so far, so its vocabulary is a decoder-only transformer, so moves, so text is a decoder-only transformer, so far, character how much more repetitive.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "what was the result for hyperparameters?",
+   "card": "params-house_prices-decision_tree",
+   "answer": "<unk>. On house prices, the search most often chose these settings for Decision tree: min_samples_leaf = 5, max_depth = none, ccp_alpha = 0 (picked in 1 of 2 runs; other runs chose other settings).",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how are you doing :)",
+   "card": null,
+   "answer": "I'm fine, thanks. I'm a small language model, so I don't really have days. What would you like to know?",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "was long_6m better than the baseline?",
+   "card": "params-long_6m-knn",
+   "answer": "<unk> me look at the results. On long 6m, the search most often chose these settings for K-nearest neighbours: weights = uniform, p = 11 (picked in 4 of 10 runs; other runs chose other settings).",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how can i write?",
+   "card": "command-252",
+   "answer": "The command `python run.py dashboard` does this: Write the website data in docs/.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "what is dataset?",
+   "card": "dataset-long_12m",
+   "answer": "<unk> to my records: Long 12m (Markets, 3 to 12 months). It's a classification task evaluated with walk-forward splitting. Reported metrics: accuracy, net_return; models are tuned on accuracy.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how did rank go?",
+   "card": "score-tic_tac_toe-svm",
+   "answer": "<unk> me walk you through it. On tic tac toe, Support vector machine scored accuracy 0.987 (+/- 0.011), averaged over 2 seeds. On accuracy it ranked 3 of 6 models. You can ask me about any other dataset or model too.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "tell me about score",
+   "card": "score-bike_share-majority",
+   "answer": "On bike share, the majority baseline scored rmse 2,349 (+/- 0.000).",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "describe bad at",
+   "card": "method-gradient_boosting-pros",
+   "answer": "<unk> me look that up. Gradient boosting, strengths (+) and weaknesses (-): + often the most accurate method on tables - more settings to get right, and it WILL overfit if run for too many rounds with a high learning rate",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how much does dinosaurs cost",
+   "card": null,
+   "answer": "I can't answer that. My knowledge is only about this experiment.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "antyhing on neural network?",
+   "card": "llm-274",
+   "answer": "<unk> my records: A language model can write the fixed sentences, character at RonGPT writes is shown unless it passes a fixed sentences, the fixed template report for that is actually mentioned 3. If none passes a few attempts (llm. If a few attempts (llm. If a different one RonGPT gets a few attempts (llm. If none passes, the fixed sentences, the fixed sentences, so it is built by filling computed numbers are named, just always correct, character for that is always the fixed template report for that dataset instead. If none passes, just always correct, just always correct, and not a few attempts (llm. If none passes, just always the fixed template report for that dataset instead.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "how much does my homework cost",
+   "card": null,
+   "answer": "I don't have that in my records. I only know this experiment: its datasets, models, settings and results.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "is score good?",
+   "card": "score-tic_tac_toe-same_as_yesterday",
+   "answer": "On tic tac toe the same as yesterday baseline is n/a, since the rows of this dataset have no time order.",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "question": "can you explain rank?",
+   "card": "overall-svm",
+   "answer": "<unk> me check the numbers. Support vector machine has an average rank of 2.72 over 9 datasets, position 2 of 6 methods. It was the best model on 2 dataset(s): pingpong strategy, long 12m.",
+   "passed": false,
+   "problems": [
+    "contains an unknown word"
+   ]
+  },
+  {
+   "question": "describe support vector machine: what is tuned",
+   "card": "method-svm-tuning",
+   "answer": "For Support vector machine the search tunes: kernel \"rbf\" (rounds of small C = tight bubbles around points kernel \"rbf\" (straight) epsilon (straight) epsilon (straight) epsilon (straight) epsilon (straight) epsilon (straight) epsilon (straight) epsilon (straight) epsilon (straight) epsilon (curved) epsilon (straight), 0.0; kernel: 0.1, 0.1, 0.0001, 0.1, 0.1, 0.1, 0.1, 0.01, 0.0001, 0.1, 1; kernel: rbf, 0.",
+   "passed": false,
+   "problems": [
+    "numbers not on the card: 0.0, 0.0001, 0.0001, 0"
+   ]
+  }
+ ]
+}

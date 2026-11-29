@@ -1,13 +1,10 @@
-"""A small language model, trained from scratch, that turns study statistics into short reports.
+"""RonGPT: a small language model, trained from scratch, that answers questions
+about the experiment on the Ask RonGPT page.
 
-Files, in the order they are used:
-  generator.py   makes the synthetic training examples
-  tokenizer.py   text <-> integers (two ways of handling numbers)
-  model.py       the transformer
-  train.py       builds the dataset and trains
-  sample.py      writes a report with a trained model
-  check.py       fact-checks a written report against its input
-  evaluate.py    measures number accuracy and variety
-
-docs/LLM.md explains all of it in plain language.
+Files:
+  english.py   everyday words and phrasings it is taught
+  model.py     the transformer
+  train.py     learning-rate schedule and loss chart
+  sample.py    turning scores into the next word-piece
+  chat.py      builds the examples, trains, measures and exports the chat model
 """

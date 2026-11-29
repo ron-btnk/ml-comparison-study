@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control panel · ML Comparison Study</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="control.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Control panel</h1>
+    <p class="sub">Run the study and update every page with buttons. No typing needed.</p>
+    <nav class="tabs site-nav">
+      <a href="control.html" aria-current="page">Control panel</a>
+      <a href="index.html">Results</a>
+      <a href="index.html#methods">Methods</a>
+      <a href="run.html">Run it live</a>
+      <a href="practicals.html">Practicals</a>
+      <a href="rongpt.html">Ask RonGPT</a>
+      <a href="how-it-works.html">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="offline" class="banner warn" hidden>
+      The buttons only work when the app is running. Double-click <b>Start.bat</b> in the project folder.
+      It opens this page for you. The other pages work without it, apart from <i>Run it live</i>.
+    </div>
+
+    <section class="steps">
+      <h2>1. Run the experiments</h2>
+      <p class="small">Each run trains and tests all 7 methods on one group of problems, then saves a results file.
+        Start with a <b>quick test</b> to check that it works (a few minutes). Only <b>full runs</b> count on the results page.
+        Keep the laptop plugged in and stop it from sleeping during long runs.</p>
+      <div id="domains" class="grid"></div>
+      <div class="row"><button data-action="run:all">Run all five, one after another (several hours)</button></div>
+
+      <h2>2. Update the website</h2>
+      <p class="small">Turns the saved results into statistics, charts and the pages. Do this after new runs.</p>
+      <div class="grid">
+        <div class="card tile"><h3>Results pages</h3><p class="small">Statistics, scores, charts, leakage check, report.</p>
+          <p class="when" data-page="results"></p><button data-action="finish">Update (about 1 minute)</button></div>
+        <div class="card tile"><h3>Practicals</h3><p class="small">Copies the trained models into the hands-on pages.</p>
+          <p class="when" data-page="practicals"></p><button data-action="practicals">Refresh (about 1 minute)</button></div>
+        <div class="card tile"><h3>Run it live</h3><p class="small">Gets the data ready for re-running the study in the browser.</p>
+          <p class="when" data-page="live"></p><button data-action="live">Prepare (seconds)</button></div>
+      </div>
+      <div class="row"><button data-action="everything">Update all three</button></div>
+
+      <h2>3. RonGPT, the chat model</h2>
+      <p class="small">Collects every fact about the experiment, then trains RonGPT to answer questions about them.
+        Train it again after updating the results, so it knows the new numbers.</p>
+      <p class="when" data-page="rongpt" data-label="RonGPT last trained"></p>
+      <div id="torch-note" class="banner warn" hidden>RonGPT needs PyTorch, which is not installed yet.
+        <button data-action="install:torch">Install PyTorch (a few minutes)</button></div>
+      <div class="row">
+        <button data-action="chat">Train RonGPT (about 45 minutes)</button>
+        <button data-action="chat:resume" class="quiet">Continue an interrupted training</button>
+        <button data-action="chat:quick" class="quiet">Quick check (1 minute, not for real use)</button>
+        <a class="go" href="rongpt.html">Open Ask RonGPT →</a>
+      </div>
+
+      <h2>4. Ping pong</h2>
+      <p class="small">Play against the models in a game window (Up/Down or W/S), or let them get better by learning from their own games.</p>
+      <div class="row">
+        <button data-play>Open the ping pong window</button>
+        <button data-action="learn:1" class="quiet">Let them learn: 1 generation</button>
+        <button data-action="learn:5" class="quiet">5 generations (an hour or more)</button>
+        <button data-action="learn:status" class="quiet">Show learning progress</button>
+      </div>
+
+      <h2>5. Checks</h2>
+      <div class="row">
+        <button data-action="tests" class="quiet">Check that everything works (a few minutes)</button>
+        <button data-action="score" class="quiet">Show the scores out of 100</button>
+      </div>
+    </section>
+
+    <section class="card console">
+      <div class="console-head">
+        <b id="job-title">Nothing running</b>
+        <span id="job-state" class="badge"></span>
+        <button id="stop" class="quiet" hidden>Stop</button>
+      </div>
+      <pre id="log" aria-live="polite">Output from a run appears here.</pre>
+    </section>
+  </main>
+
+  <footer><p class="small">This is a learning and research project. Nothing here is medical or financial advice, and no real money is involved.</p></footer>
+  <script src="control.js"></script>
+</body>
+</html>

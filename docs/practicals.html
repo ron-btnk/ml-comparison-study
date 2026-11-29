@@ -7,26 +7,33 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="practicals/practicals.css">
 </head>
-<body>
-  <header class="top">
-    <h1>Practicals: watch the models think</h1>
-    <p class="sub">The real trained models, running in your browser. Change the inputs, play against them, and see
-      inside each one while it decides. <a href="index.html">← Results</a> · <a href="how-it-works.html">How it works</a> ·
-      <a href="rongpt.html">Ask RonGPT</a></p>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Practicals"></nav>
+<body class="practicals-page">
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="brand"><b>ML Comparison Study</b> <span>/ Practicals</span></div>
+      <nav class="links"><a href="control.html">Control panel</a><a href="index.html">Results</a><a href="run.html">Run it live</a><a href="how-it-works.html">How it works</a><a href="rongpt.html">Ask RonGPT</a></nav>
+    </div>
+    <nav class="ptabs" id="tabs" role="tablist" aria-label="Practicals"></nav>
   </header>
 
-  <main id="view" class="wide"></main>
+  <main id="view"></main>
 
-  <footer>
-    <p>Models exported by <code>python run.py practicals</code>; <code>node tests/test_practicals.js</code> checks that every
-      answer here matches Python's. A learning project: nothing here is medical or financial advice.</p>
+  <footer class="pfoot">
+    The real trained models, running in your browser: exported by <code>python run.py practicals</code>, and
+    <code>node tests/test_practicals.js</code> checks that every answer here equals Python's.
+    A learning project: nothing here is medical or financial advice.
   </footer>
 
+  <script src="practicals/ui.js"></script>
   <script src="practicals/engine.js"></script>
   <script src="practicals/viz.js"></script>
+  <script src="practicals/marketcalc.js"></script>
+  <script src="practicals/gpt.js"></script>
   <script src="practicals/pingpong.js"></script>
-  <script src="practicals/lab.js"></script>
+  <script src="practicals/tictactoe.js"></script>
+  <script src="practicals/medical.js"></script>
+  <script src="practicals/housing.js"></script>
+  <script src="practicals/markets.js"></script>
   <script src="practicals/practicals.js"></script>
 </body>
 </html>

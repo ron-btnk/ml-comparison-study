@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live run · ML Comparison Study</title>
+  <link rel="stylesheet" href="run/run.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span><b>ml-comparison-study</b><span class="path">/ live-run</span></div>
+    <nav>
+      <a href="control.html">control panel</a>
+      <a href="index.html">results</a>
+      <a href="index.html#methods">methods</a>
+      <a href="run.html" class="on">live run</a>
+      <a href="practicals.html">practicals</a>
+      <a href="rongpt.html">ask rongpt</a>
+      <a href="how-it-works.html">how it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Live run</h1>
+        <p>The classification half of the study, re-executed in this browser. Six methods run in six Web Workers,
+          in parallel, under the study's protocol: stratified hold-out split per (dataset, seed), randomized
+          hyperparameter search scored by stratified k-fold cross-validation on the training part only, refit of the
+          best configuration, then a single evaluation on the held-out rows.</p>
+        <p class="dim">Implementations are from scratch (<code>docs/run/ml.js</code>, no dependencies) and follow
+          the scikit-learn / XGBoost / libsvm definitions. Data, grids, seeds and budget come from the Python
+          pipeline (<code>python run.py live</code>). Splits use a different PRNG than NumPy, so expect agreement
+          within the seed-to-seed spread, not bit-for-bit.</p>
+      </div>
+      <dl class="spec" id="spec"></dl>
+    </section>
+
+    <section class="console" id="console">
+      <div class="ctl">
+        <div class="group"><span class="lbl">protocol</span><div id="protocols" class="seg"></div></div>
+        <div class="group"><span class="lbl">datasets</span><div id="datasets" class="chips"></div></div>
+        <div class="group run">
+          <button id="start" class="go" type="button">▶ run</button>
+          <button id="stop" type="button" disabled>■ stop</button>
+        </div>
+      </div>
+      <div class="telemetry">
+        <div class="kv"><span>elapsed</span><b id="t-elapsed">0:00</b></div>
+        <div class="kv"><span>fits</span><b id="t-fits">0 / 0</b></div>
+        <div class="kv"><span>throughput</span><b id="t-rate">–</b></div>
+        <div class="kv"><span>eta</span><b id="t-eta">–</b></div>
+        <div class="kv"><span>workers</span><b id="t-workers">0 / 6</b></div>
+        <div class="kv"><span>threads available</span><b id="t-threads">–</b></div>
+        <div class="lanes" id="lanes"></div>
+      </div>
+    </section>
+
+    <div id="monitors" class="monitors"></div>
+
+    <section class="block" id="board-block">
+      <header><h2>Leaderboard</h2><span class="dim" id="board-note">primary metric on held-out rows · mean ± sd over finished seeds · Δ = margin over the better baseline</span></header>
+      <div class="scroll"><table id="board" class="grid"></table></div>
+      <div id="verdicts" class="verdicts"></div>
+    </section>
+
+    <section class="block">
+      <header><h2>Event log</h2><span class="dim">newest first</span></header>
+      <div id="log" class="log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>Learning and research project · not medical or financial advice · all numbers on this page are computed in your browser at run time</footer>
+
+  <script src="data/live_study.js"></script>
+  <script src="run/ml.js"></script>
+  <script src="run/worker.js"></script>
+  <script src="run/run.js"></script>
+</body>
+</html>

@@ -100,24 +100,18 @@ const sigBadge = (c) => !c ? h("span", { class: "badge" }, "no comparison")
   : h("span", { class: "badge" }, c.model_is_better ? "not significant" : "baseline not beaten");
 
 // -------------------------------------------------------------------- views
-function reportBlock(entry, llmText) {
-  // If the small language model wrote a text that passed the number check, show
-  // it; the fixed template text is always available as the fallback.
-  const text = llmText || entry.text;
-  const src = llmText ? "Written by RonGPT, the study's own small language model. Numbers, names and verdict verified against the statistics."
-                      : "Template text. Numbers verified against the statistics.";
-  return h("p", { class: "report" }, text, h("span", { class: "src" }, src));
+function reportBlock(entry) {
+  return h("p", { class: "report" }, entry.text, h("span", { class: "src" }, "Template text. Numbers verified against the statistics."));
 }
 
 function datasetCard(domain, name, d) {
   const c = d.comparison;
   const rep = S.report.domains[domain]?.datasets[name];
-  const llm = S.llm?.reports?.[`${domain}/${name}`];
   const card = h("section", { class: "card" },
     h("h3", {}, pretty(name), " ", sigBadge(c)),
     h("div", { class: "meta" },
       `${d.task} · ${d.split === "walk_forward" ? `walk-forward, ${d.n_folds} test blocks` : "random train/test split"} · ${d.n_seeds} seeds`),
-    rep ? reportBlock(rep, llm && llm.verified ? llm.text : null) : null);
+    rep ? reportBlock(rep) : null);
   for (const metric of d.metrics) {
     const dir = LOWER_IS_BETTER.has(metric) ? "lower is better" : "higher is better";
     const primary = metric === d.primary_metric ? ", used for ranking" : "";
@@ -196,7 +190,8 @@ function methodsView() {
         h("span", { class: "badge" }, "tuned: " + m.tuned.join(", "))),
       h("p", {}, m.idea),
       h("img", { src: m.image, alt: `How ${m.title} behaves as one setting changes`, loading: "lazy" }),
-      h("p", { class: "small" }, "Source: ", h("code", {}, m.file))));
+      h("p", { class: "small" }, "Source: ", h("code", {}, m.file),
+        m.name === "linear_regression" ? "" : [" · ", h("a", { href: `run.html#mon-${m.name}` }, "Watch it train live →")])));
   }
   return out;
 }
@@ -222,9 +217,11 @@ function start() {
     b.addEventListener("click", () => show(id));
     tabs.append(b);
   }
+  tabs.append(h("a", { href: "run.html", class: "live-link" }, "Run it live →"));
   tabs.append(h("a", { href: "practicals.html" }, "Practicals →"));
   tabs.append(h("a", { href: "rongpt.html" }, "Ask RonGPT →"));
   tabs.append(h("a", { href: "how-it-works.html" }, "How it works →"));
+  tabs.append(h("a", { href: "control.html" }, "Control panel →"));
 
   const st = S.stats.settings;
   const banner = document.getElementById("banner");
@@ -233,7 +230,7 @@ function start() {
     `and every experiment was repeated with ${st.seeds.length} random seeds. Statistics computed ${S.stats.generated}.`));
   const missing = Object.keys(S.domainTitles).filter((d) => !(d in S.stats.domains));
   if (S.quick) banner.append(h("div", { class: "banner warn" }, "⚠ These numbers come from a quick smoke test with a tiny budget. They are for checking that things work, not for conclusions."));
-  if (missing.length) banner.append(h("div", { class: "banner warn" }, "⚠ No results yet for: " + missing.map((d) => S.domainTitles[d]).join(", ") + "."));
+  if (missing.length) banner.append(h("div", { class: "banner warn" }, "⚠ No results yet for: " + missing.map((d) => S.domainTitles[d]).join(", ") + ". ", h("a", { href: "control.html" }, "Run them from the Control panel.")));
   document.getElementById("source").textContent = `Data: ${S.source.stats}. Report: ${S.source.report}.`;
   show(location.hash.slice(1) || "overview");
 }

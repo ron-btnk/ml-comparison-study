@@ -1,0 +1,90 @@
+dataset,check,passed,detail
+AAPL,causal features,True,"25 days probed, largest difference 0.0e+00"
+AAPL,label alignment,True,label[t] == (close[t+1] > close[t]) on 2512 days; last 1 day(s) unlabelled
+AAPL,answer in inputs,True,strongest |correlation| with the future return: 0.056 (ret_lag0)
+AAPL,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+AAPL,shuffled labels,True,accuracy 0.522 with scrambled labels (must stay below 0.579)
+AAPL,planted leak,True,accuracy 0.995 with a planted leak (must exceed 0.900)
+MSFT,causal features,True,"25 days probed, largest difference 0.0e+00"
+MSFT,label alignment,True,label[t] == (close[t+1] > close[t]) on 2512 days; last 1 day(s) unlabelled
+MSFT,answer in inputs,True,strongest |correlation| with the future return: 0.157 (ret_lag0)
+MSFT,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+MSFT,shuffled labels,True,accuracy 0.528 with scrambled labels (must stay below 0.584)
+MSFT,planted leak,True,accuracy 0.989 with a planted leak (must exceed 0.900)
+JPM,causal features,True,"25 days probed, largest difference 0.0e+00"
+JPM,label alignment,True,label[t] == (close[t+1] > close[t]) on 2512 days; last 1 day(s) unlabelled
+JPM,answer in inputs,True,strongest |correlation| with the future return: 0.094 (ret_lag0)
+JPM,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+JPM,shuffled labels,True,accuracy 0.499 with scrambled labels (must stay below 0.568)
+JPM,planted leak,True,accuracy 0.990 with a planted leak (must exceed 0.900)
+EURUSD=X,causal features,True,"25 days probed, largest difference 0.0e+00"
+EURUSD=X,label alignment,True,label[t] == (close[t+1] > close[t]) on 2600 days; last 1 day(s) unlabelled
+EURUSD=X,answer in inputs,True,strongest |correlation| with the future return: 0.049 (vol_5)
+EURUSD=X,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+EURUSD=X,shuffled labels,True,accuracy 0.486 with scrambled labels (must stay below 0.550)
+EURUSD=X,planted leak,True,accuracy 0.989 with a planted leak (must exceed 0.900)
+GBPUSD=X,causal features,True,"25 days probed, largest difference 0.0e+00"
+GBPUSD=X,label alignment,True,label[t] == (close[t+1] > close[t]) on 2600 days; last 1 day(s) unlabelled
+GBPUSD=X,answer in inputs,True,strongest |correlation| with the future return: 0.045 (weekday)
+GBPUSD=X,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+GBPUSD=X,shuffled labels,True,accuracy 0.487 with scrambled labels (must stay below 0.544)
+GBPUSD=X,planted leak,True,accuracy 0.991 with a planted leak (must exceed 0.900)
+USDJPY=X,causal features,True,"25 days probed, largest difference 0.0e+00"
+USDJPY=X,label alignment,True,label[t] == (close[t+1] > close[t]) on 2600 days; last 1 day(s) unlabelled
+USDJPY=X,answer in inputs,True,strongest |correlation| with the future return: 0.034 (vol_5)
+USDJPY=X,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+USDJPY=X,shuffled labels,True,accuracy 0.512 with scrambled labels (must stay below 0.566)
+USDJPY=X,planted leak,True,accuracy 0.991 with a planted leak (must exceed 0.900)
+markets_short,result screen,True,no saved results yet: run this again after `python run.py markets_short`
+long_3m,causal features [AAPL],True,"25 days probed, largest difference 0.0e+00"
+long_3m,label alignment [AAPL],True,label[t] == (close[t+63] > close[t]) on 5471 days; last 63 day(s) unlabelled
+long_3m,causal features [MSFT],True,"25 days probed, largest difference 0.0e+00"
+long_3m,label alignment [MSFT],True,label[t] == (close[t+63] > close[t]) on 5471 days; last 63 day(s) unlabelled
+long_3m,causal features [JPM],True,"25 days probed, largest difference 0.0e+00"
+long_3m,label alignment [JPM],True,label[t] == (close[t+63] > close[t]) on 5471 days; last 63 day(s) unlabelled
+long_3m,causal features [EURUSD=X],True,"25 days probed, largest difference 0.0e+00"
+long_3m,label alignment [EURUSD=X],True,label[t] == (close[t+63] > close[t]) on 5643 days; last 63 day(s) unlabelled
+long_3m,causal features [GBPUSD=X],True,"25 days probed, largest difference 0.0e+00"
+long_3m,label alignment [GBPUSD=X],True,label[t] == (close[t+63] > close[t]) on 5655 days; last 63 day(s) unlabelled
+long_3m,causal features [USDJPY=X],True,"25 days probed, largest difference 0.0e+00"
+long_3m,label alignment [USDJPY=X],True,label[t] == (close[t+63] > close[t]) on 5643 days; last 63 day(s) unlabelled
+long_3m,answer in inputs,True,strongest |correlation| with the future return: 0.270 (drawdown_252)
+long_3m,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+long_3m,window overlap,True,closest two samples are 63 trading days apart (horizon 63)
+long_3m,shuffled labels,True,accuracy 0.602 with scrambled labels (must stay below 0.699)
+long_3m,planted leak,True,accuracy 0.972 with a planted leak (must exceed 0.900)
+long_6m,causal features [AAPL],True,"25 days probed, largest difference 0.0e+00"
+long_6m,label alignment [AAPL],True,label[t] == (close[t+126] > close[t]) on 5408 days; last 126 day(s) unlabelled
+long_6m,causal features [MSFT],True,"25 days probed, largest difference 0.0e+00"
+long_6m,label alignment [MSFT],True,label[t] == (close[t+126] > close[t]) on 5408 days; last 126 day(s) unlabelled
+long_6m,causal features [JPM],True,"25 days probed, largest difference 0.0e+00"
+long_6m,label alignment [JPM],True,label[t] == (close[t+126] > close[t]) on 5408 days; last 126 day(s) unlabelled
+long_6m,causal features [EURUSD=X],True,"25 days probed, largest difference 0.0e+00"
+long_6m,label alignment [EURUSD=X],True,label[t] == (close[t+126] > close[t]) on 5580 days; last 126 day(s) unlabelled
+long_6m,causal features [GBPUSD=X],True,"25 days probed, largest difference 0.0e+00"
+long_6m,label alignment [GBPUSD=X],True,label[t] == (close[t+126] > close[t]) on 5592 days; last 126 day(s) unlabelled
+long_6m,causal features [USDJPY=X],True,"25 days probed, largest difference 0.0e+00"
+long_6m,label alignment [USDJPY=X],True,label[t] == (close[t+126] > close[t]) on 5580 days; last 126 day(s) unlabelled
+long_6m,answer in inputs,True,strongest |correlation| with the future return: 0.368 (is_forex)
+long_6m,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+long_6m,window overlap,True,closest two samples are 126 trading days apart (horizon 126)
+long_6m,shuffled labels,True,accuracy 0.577 with scrambled labels (must stay below 0.753)
+long_6m,planted leak,True,accuracy 0.976 with a planted leak (must exceed 0.900)
+long_12m,causal features [AAPL],True,"25 days probed, largest difference 0.0e+00"
+long_12m,label alignment [AAPL],True,label[t] == (close[t+252] > close[t]) on 5282 days; last 252 day(s) unlabelled
+long_12m,causal features [MSFT],True,"25 days probed, largest difference 0.0e+00"
+long_12m,label alignment [MSFT],True,label[t] == (close[t+252] > close[t]) on 5282 days; last 252 day(s) unlabelled
+long_12m,causal features [JPM],True,"25 days probed, largest difference 0.0e+00"
+long_12m,label alignment [JPM],True,label[t] == (close[t+252] > close[t]) on 5282 days; last 252 day(s) unlabelled
+long_12m,causal features [EURUSD=X],True,"25 days probed, largest difference 0.0e+00"
+long_12m,label alignment [EURUSD=X],True,label[t] == (close[t+252] > close[t]) on 5454 days; last 252 day(s) unlabelled
+long_12m,causal features [GBPUSD=X],True,"25 days probed, largest difference 0.0e+00"
+long_12m,label alignment [GBPUSD=X],True,label[t] == (close[t+252] > close[t]) on 5466 days; last 252 day(s) unlabelled
+long_12m,causal features [USDJPY=X],True,"25 days probed, largest difference 0.0e+00"
+long_12m,label alignment [USDJPY=X],True,label[t] == (close[t+252] > close[t]) on 5454 days; last 252 day(s) unlabelled
+long_12m,answer in inputs,True,strongest |correlation| with the future return: 0.461 (is_forex)
+long_12m,split order,True,"5 folds checked, 0 with a training label reaching into the test period"
+long_12m,window overlap,True,closest two samples are 252 trading days apart (horizon 252)
+long_12m,shuffled labels,True,accuracy 0.583 with scrambled labels (must stay below 0.810)
+long_12m,planted leak,True,accuracy 0.983 with a planted leak (must exceed 0.900)
+markets_long,result screen,True,no saved results yet: run this again after `python run.py markets_long`

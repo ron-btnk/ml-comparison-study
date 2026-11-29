@@ -30,7 +30,6 @@ WHERE THE FACTS COME FROM (nothing is typed in twice)
     results/<domain>_*.csv which settings each model chose, how long it took,
                            how many rows it was trained and tested on
     README.md tables       which command does what, which file holds what
-    docs/LLM.md            how RonGPT's own language model works
 
 The output is docs/data/knowledge.js, read by the "Ask RonGPT" page.
 """
@@ -414,26 +413,6 @@ def howto_cards(cards: Cards) -> None:
               ["change tickers", "other stocks", "different stocks", "add a stock", "currencies", "config", "edit"])
 
 
-def llm_doc_cards(cards: Cards, cfg: dict) -> None:
-    """docs/LLM.md, one card per section: how RonGPT's language model is built,
-    trained and evaluated, in its author's own words."""
-    doc = path_of(cfg, "docs_dir") / "LLM.md"
-    if not doc.exists():
-        return
-    text = doc.read_text(encoding="utf-8")
-    for heading, body in re.findall(r"^## (.+?)\n(.+?)(?=^## |\Z)", text, flags=re.M | re.S):
-        body = re.sub(r"```.*?```", " ", body, flags=re.S)             # code blocks do not read well as an answer
-        body = re.sub(r"^\|.*\|\s*$", " ", body, flags=re.M)           # nor do tables
-        body = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
-        body = _one_line(body.replace("**", "").replace("`", "").replace("#", ""))
-        if len(body) < 80:
-            continue
-        if len(body) > 900:                                            # keep an answer readable
-            body = body[:900].rsplit(". ", 1)[0] + ". (More in docs/LLM.md.)"
-        cards.add(f"llm-{len(cards.items)}", "llm", f"RonGPT's language model: {heading.strip()}", body,
-                  ["language model", "llm", "transformer", "neural network", "your model"]
-                  + re.findall(r"[a-z]{4,}", heading.lower()))
-
 
 def glossary_cards(cards: Cards) -> None:
     for term, (aliases, text) in GLOSSARY.items():
@@ -445,8 +424,10 @@ def self_cards(cards: Cards, cfg: dict) -> None:
     """What RonGPT is, so it can answer questions about itself honestly."""
     cards.add("rongpt-who", "rongpt", "Who is RonGPT?",
               "I am RonGPT, the question-answering part of this study. I answer from a knowledge base that holds every "
-              "score, setting, decision and explanation of the experiment. A small language model trained from scratch "
-              "on this computer supplies wording, and every number I state is checked against the computed statistics. "
+              "score, setting, decision and explanation of the experiment. A search finds the record that fits your "
+              "question, and my own small language model, trained from scratch on this computer, reads it and writes "
+              "the answer word by word, so it is a little different each time. Every number I state is checked "
+              "against the record. "
               "No outside AI service or API key is involved.",
               ["rongpt", "who are you", "what are you", "your name", "yourself", "about you", "chatbot", "assistant"])
     cards.add("rongpt-limits", "rongpt", "What RonGPT cannot do",
@@ -454,101 +435,57 @@ def self_cards(cards: Cards, cfg: dict) -> None:
               "discuss results that were never computed. If a question does not match anything in my knowledge base I "
               "say so instead of guessing.",
               ["limits", "cannot", "can't", "limitations", "what can you do", "help", "advice", "trust you", "hallucinate"])
-    _llm_fact_cards(cards, cfg)
+
+
+def learning_cards(cards: Cards, cfg: dict) -> None:
+    """The ping pong models that learn from their own games (mlstudy/learning.py).
+    Read from models/learning/; no cards if learning has not been started."""
+    from .learning import history, learning_dir
+    refs_path = learning_dir(dict(cfg, quick=False)) / "references.json"
+    h = history(dict(cfg, quick=False))
+    tested = h[h["return_rate"].notna()] if len(h) else h
+    cards.add("learning-how", "concept", "Learning from their own games: how it works",
+              "Besides the main comparison, every ping pong model also learns by playing (an exploratory addition, "
+              "not part of the pre-registered plan). Each decision moment is labelled afterwards with where the ball "
+              "really arrived: up, down or stay. No expert labels are used. Generation 0 starts from random play; "
+              "each generation plays games against the Expert and against itself, adds them to its own experience and "
+              "retrains. Matches you play against a learning model in the game window are learned from too. Start it "
+              "with python run.py learn.",
+              ["learning", "learn", "self-play", "own games", "improve", "improving", "generation", "generations",
+               "hindsight", "experience", "keep improving", "train on games", "selfplay"])
+    if tested.empty or not refs_path.exists():
+        return
+    refs = json.loads(refs_path.read_text())
+    lines, facts = [], {}
+    for i, (name, d) in enumerate(tested.groupby("model", sort=False)):
+        first, last = d.iloc[0], d.iloc[-1]
+        title = {m.MODEL.name: m.MODEL.title for m in MODULES}[name]
+        study = refs["study"].get(name)
+        f = {"gen": int(last["generation"]), "now": _percent(last["return_rate"]), "start": _percent(first["return_rate"]),
+             "moments": f"{int(last['moments']):,}", "games": f"{int(last['games']):,}"}
+        text = (f"{title}, learning version: generation {f['gen']}, {f['moments']} moments from {f['games']} games. "
+                f"It returns {f['now']}% of the balls in the test against the Expert, up from {f['start']}% at the start.")
+        if study is not None:
+            f["study"] = _percent(study)
+            text += f" The same model taught by the expert in the study returns {f['study']}%."
+        cards.add(f"learning-{name}", "result", f"Learning: {title}", text,
+                  ["learning", "learn", "self-play", "generation", "improve", "own games", "return rate", name,
+                   *title.lower().split()], f)
+        lines.append(f"{title} {f['now']}%")
+        facts.update({f"{name}_now": f["now"]})
+    facts.update({"random": _percent(refs["random"]), "expert": _percent(refs["expert"])})
+    cards.add("learning-overall", "result", "Learning from their own games: where they stand",
+              "Return rates in the test against the Expert, latest generation: " + ", ".join(lines) +
+              f". For reference, Random Rick returns {facts['random']}% and the Expert {facts['expert']}%.",
+              ["learning", "learn", "self-play", "own games", "improve", "improving", "progress", "generation",
+               "how is the learning going", "keep improving", "best learner"], facts)
 
 
 def _percent(fraction) -> str:
     return f"{100 * float(fraction):.1f}"
 
 
-def _llm_fact_cards(cards: Cards, cfg: dict) -> None:
-    """Measured facts about RonGPT's language model, from its evaluation file
-    (results/llm_eval_*.json, written by `python run.py llm-eval`) and its
-    loss curves. Nothing is added if the model has not been evaluated yet."""
-    results_dir = path_of(cfg, "results_dir")
-    files = sorted(results_dir.glob("llm_eval_quick_2*.json" if cfg["quick"] else "llm_eval_2*.json"))
-    if not files:
-        return
-    try:
-        ev = json.loads(files[-1].read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return
-    names = {"placeholder": "placeholder variant (it writes <best_score> and code fills in the number)",
-             "digits": "digits variant (it copies each number digit by digit)"}
-    keys = ["rongpt", "language model", "llm", "transformer", "your model", "neural network"]
-    n_prompts = ev.get("n_test_prompts")
-    for variant, v in (ev.get("variants") or {}).items():
-        label = names.get(variant, f"{variant} variant")
-        facts, parts = {}, []
-        if "parameters" in v:
-            facts["parameters"] = f"{int(v['parameters']):,}"
-            parts.append(f"has {facts['parameters']} parameters")
-        if "trained_steps" in v:
-            facts["steps"] = f"{int(v['trained_steps']):,}"
-            parts.append(f"was trained for {facts['steps']} steps")
-        minutes = None
-        tag = "_quick" if cfg["quick"] else ""
-        curves = sorted(results_dir.glob(f"llm_loss_{variant}{tag}_2*.csv"))
-        if curves:
-            try:
-                minutes = float(pd.read_csv(curves[-1])["minutes"].iloc[-1])
-                facts["minutes"] = f"{minutes:.1f}"
-                parts.append(f"which took {facts['minutes']} minutes on this computer's CPU")
-            except (KeyError, IndexError, ValueError, OSError):
-                pass
-        if "val_loss" in v:
-            facts["loss"] = f"{float(v['val_loss']):.3f}"
-            parts.append(f"and reached a validation loss of {facts['loss']}")
-        if parts:
-            cards.add(f"rongpt-model-{variant}", "rongpt", f"RonGPT's language model: size and training ({variant})",
-                      f"RonGPT's language model, {label}, " + ", ".join(parts) + ". It is a decoder-only transformer "
-                      "written from scratch in PyTorch and trained on synthetic reports made by a generator.",
-                      keys + ["parameters", "how many parameters", "size", "big", "trained", "training", "how were you trained",
-                              "steps", "minutes", "how long", "loss", "pytorch", variant], facts)
-        acc = {k: v[k] for k in ("numbers_exact", "no_wrong_number", "full_fact_check") if k in v}
-        if acc:
-            facts = {k: _percent(x) for k, x in acc.items()}
-            if n_prompts is not None:
-                facts["n"] = str(n_prompts)
-            said = []
-            if "numbers_exact" in acc:
-                said.append(f"it stated the numbers exactly right in {facts['numbers_exact']}% of reports")
-            if "no_wrong_number" in acc:
-                said.append(f"{facts['no_wrong_number']}% contained no wrong number")
-            if "full_fact_check" in acc:
-                said.append(f"{facts['full_fact_check']}% passed the full check of numbers, names and verdict")
-            on = f"On {n_prompts} held-out inputs it had never seen in training, " if n_prompts is not None else "On held-out inputs, "
-            cards.add(f"rongpt-accuracy-{variant}", "rongpt", f"RonGPT's language model: accuracy ({variant})",
-                      f"{on}the {label} did this: " + "; ".join(said) + ". A report that fails the check is replaced by "
-                      "the template text, so a wrong number never reaches the dashboard.",
-                      keys + ["accuracy", "accurate", "correct", "mistakes", "wrong", "hallucinate", "reliable", "trust",
-                              "numbers", "fact check", "held-out", variant], facts)
-        var = v.get("variety") or {}
-        if var:
-            facts = {"n": str(var.get("n", "")), "distinct": str(var.get("distinct_outputs", ""))}
-            extra = ""
-            if "distinct_2" in var and "pairwise_similarity" in var:
-                facts["d2"], facts["sim"] = f"{float(var['distinct_2']):.2f}", f"{float(var['pairwise_similarity']):.2f}"
-                facts["identical"] = "1.00"   # the reference value quoted in the sentence below
-                extra = (f" The share of distinct word pairs was {facts['d2']} and the average similarity between two "
-                         f"reports was {facts['sim']} (1.00 would mean identical).")
-            cards.add(f"rongpt-variety-{variant}", "rongpt", f"RonGPT's language model: variety ({variant})",
-                      f"Asked {facts['n']} times to report on the same input, the {label} wrote {facts['distinct']} different "
-                      f"texts.{extra} A fixed template would write the same text every time.",
-                      keys + ["variety", "varied", "different", "wording", "repetitive", "same", "template", "creative",
-                              "distinct", variant], facts)
-    samp = ev.get("sampling") or {}
-    if samp:
-        facts = {k: str(samp[k]) for k in ("temperature", "top_k", "top_p") if k in samp}
-        cards.add("rongpt-sampling", "rongpt", "RonGPT's language model: how the next word is chosen",
-                  "The model gives every possible next token a probability and one is drawn at random from the most likely "
-                  "ones. " + ", ".join(f"{k.replace('_', '-')} = {v}" for k, v in facts.items()) + ". A lower temperature "
-                  "makes the wording safer and more repetitive; a higher one makes it more varied and more error-prone.",
-                  keys + ["temperature", "top-k", "top-p", "sampling", "random", "next word", "next token", "choose", "generate"],
-                  facts)
 
-
-# ----------------------------------------------------------------------- driver
 def build_knowledge(cfg: dict, log=print) -> Path:
     stats, stats_path = latest_stats(cfg, quick=cfg["quick"])
     cards = Cards()
@@ -558,10 +495,10 @@ def build_knowledge(cfg: dict, log=print) -> Path:
     result_cards(cards, cfg, stats)
     run_detail_cards(cards, cfg, stats)
     howto_cards(cards)
-    llm_doc_cards(cards, cfg)
     document_cards(cards, cfg)
     glossary_cards(cards)
     self_cards(cards, cfg)
+    learning_cards(cards, cfg)
     if cards.failures:
         raise StudyError(
             f"{len(cards.failures)} knowledge card(s) contain a number that is not in their facts: {cards.failures[:3]}",

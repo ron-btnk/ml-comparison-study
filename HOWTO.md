@@ -1,5 +1,15 @@
 # HOWTO: the things only you can do
 
+## 0. The easy way: no commands
+
+Double-click **Start.bat** in the project folder. The first time, it sets everything up (about 10
+minutes). After that it opens the **Control panel** in your browser, with a button for every step
+below: run each experiment (quick test or full run), update the pages, train RonGPT, open the ping
+pong window, let the models learn, run the checks. Output appears at the bottom of the page.
+Keep the black window open while you use it; close it to stop.
+
+The rest of this file is the same thing with commands, for when you want them.
+
 Everything else is automated. Commands are for Windows PowerShell, typed in the
 project folder. There is **no API key to set**: the project uses no accounts and
 no external AI services.
@@ -84,19 +94,6 @@ git commit -m "Update results and dashboard"
 git push
 ```
 
-## 5. Train the small language model (optional, about an hour on CPU)
-
-```powershell
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-python run.py llm-data         # make the synthetic training examples
-python run.py llm-train        # train both variants; loss curves go to results/
-python run.py llm-eval         # number accuracy and variety, written to docs/LLM.md
-python run.py llm-sample       # write reports for your real results
-python run.py dashboard        # the website now shows them (template text is the fallback)
-```
-
-`docs/LLM.md` explains how the model works and how to retrain it.
-
 ## 6. Try the pieces one at a time (demos)
 
 Each script in `demos/` runs on its own, from any folder, and does one thing.
@@ -118,29 +115,99 @@ python demos\patient.py --model random_forest               # only one model
 # Ask RonGPT about the experiment (needs Node.js, like the tests)
 python demos\ask_rongpt.py                                  # chat; empty line to stop
 python demos\ask_rongpt.py "which method was best overall?"
-
-# RonGPT's transformer writes reports about a made-up result, and each is fact-checked
-python demos\rongpt_write.py                                # needs: python run.py llm-train
-python demos\rongpt_write.py --domain medical --verdict significant --n 5
 ```
+
+### Let the ping pong models learn from their own games
+
+```powershell
+python run.py learn                      # 1 generation: every model plays 24 games, learns, is tested
+python run.py learn --generations 10     # longer; run it in the background, it can take an hour+
+python run.py learn --status             # where every model stands
+python run.py play                       # menu, right column: the learning versions. They learn from your match.
+python demos\play_pingpong.py --me learn:random_forest
+```
+
+Progress is kept in `models\learning\`, so every session continues where the last one stopped.
+In the window, "Learning progress" shows each model's curve; each session also saves a chart
+in `results\learning_<date>.png`. To start over from generation 0, delete `models\learning\`.
 
 `python demos\<name>.py --help` lists every option. `python -m pytest tests\test_demos.py -v`
 checks that all of them start and work (about 1.5 minutes).
 
-## 6a. Practicals: watch the models think, in the browser
+## 5a. Run the study live in the browser
 
-One hands-on page per topic: ping pong (two AIs, both heads visible), heart disease,
-house prices, markets and RonGPT. Every model shows a picture of its inside while it
-decides (KNN's neighbours, a tree's questions, the forest's votes, ...).
+`docs
+un.html` re-runs the classification part of the study (heart disease, breast cancer,
+diabetes, spam, tic tac toe) from scratch while you watch. One monitor per method, each in its own
+CPU thread, shows the cross-validated score of every setting as it lands, what happens inside the
+final training (loss curves, the tree, out-of-bag accuracy, support vectors), and right/wrong for
+every test row. The leaderboard compares all six with the baselines and with the Python study.
+Choose **Quick** (2 seeds, 3 settings, 3 folds: about a minute) or **The full study** (the protocol
+in config.yaml: much longer, especially with spam).
 
 ```powershell
-python run.py practicals            # export the trained models to docs\data (about 1 minute)
-node tests\test_practicals.js # check the browser gives exactly Python's answers
-cd docs; python -m http.server 8000 # then open http://localhost:8000/practicals.html
+python run.py live                   # export the datasets and protocol (seconds)
+node tests\test_live.js              # check: metrics, every method learns, same splits for all
+cd docs; python -m http.server 8000  # then open http://localhost:8000/run.html
 ```
 
-Opening `docs\practicals.html` by double-click also works. The ping pong and house price
-files are large (about 15 MB each, whole forests of trees), so give the first load a second.
+The methods there are written from scratch in `docs\run\ml.js` (no libraries), following
+scikit-learn's and XGBoost's definitions. Random splits differ from Python's, so numbers land
+within the study's spread rather than matching it exactly.
+
+## 5b. Ask RonGPT: the chat language model
+
+`docs
+ongpt.html` answers questions about the experiment. A search finds the knowledge card that fits
+your question; RonGPT's own small transformer (about 1.7 million weights, trained from scratch) reads
+your question and the card and writes the answer word by word, in the browser. It samples, so asking
+the same question twice gives two different answers. Every answer is fact-checked (numbers and names
+must be on the card); after 3 failed tries the card itself is shown.
+
+```powershell
+python run.py knowledge              # 1. the knowledge cards (rebuild after new results)
+python run.py chat                   # 2. train the chat model, measure it, export it (about 45 minutes)
+python run.py chat --quick           #    the same in 1 minute, only to check that the code runs
+node tests\test_chat.js              # check: the browser gives the same scores as PyTorch
+python -m pytest tests\test_chat.py  # check: tokens, training examples and the fact-check
+```
+
+Retrain the chat model after rebuilding the knowledge cards, so it has read the new ones.
+Each training run writes `results\chat_loss_<time>.csv/.png` and `results\chat_eval_<time>.json`
+(how often answers pass the fact-check, and how many different answers one question gets).
+
+## 6a. Practicals: watch the models think, and check them
+
+`docs\practicals.html` has one hands-on page per topic. The real trained models run in the browser,
+and every page lets you check the answers against the truth:
+
+- **Ping pong**: two AIs (or you) play; both heads are shown live (what each sees, how sure it is,
+  ball vs paddle, inside the model). A round-robin ranks all players by wins and decision accuracy.
+- **Tic tac toe**: play x or o against the study's tic-tac-toe models, a random player, or a perfect
+  player (minimax, unbeatable). The models only learned "has x won on this finished board?"; to play,
+  each one picks the square whose resulting board it rates best for its side, without looking ahead.
+  Every finished game grades all six as judges, and a table checks them on the unseen test boards.
+- **Medical**: step through real patients the models never saw (or guess first yourself), or build a
+  custom patient. A grid shows every model right/wrong on every unseen patient.
+- **Housing**: click the California map, describe the houses, compare six estimates with the true value;
+  error table and estimate-vs-truth scatter over all unseen blocks.
+- **Markets**: pick a ticker, a date and 3/6/12 months; see the calls and what happened. Only dates
+  after the cut-off count as a test; the backtest uses only those. Extra tickers that are not in the
+  study are listed under `practicals: extra_tickers` in config.yaml.
+- **RonGPT**: the real 2.8M-parameter transformer writes reports in the browser; each report is
+  fact-checked, and "Write 20" measures the pass rate.
+
+```powershell
+python run.py practicals             # export models + RonGPT to docs\data (about 1 minute; downloads extra tickers once)
+node tests\test_practicals.js        # check: every browser answer equals Python's / PyTorch's
+cd docs; python -m http.server 8000  # then open http://localhost:8000/practicals.html
+```
+
+`python run.py practicals --only tictactoe rongpt` re-exports just those tabs.
+
+Opening `docs\practicals.html` by double-click also works. The data files are 0.3 to 15 MB
+(whole forests of trees, RonGPT's weights); each tab loads only its own.
+
 
 ## 7. If something goes wrong
 
