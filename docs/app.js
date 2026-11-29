@@ -229,8 +229,8 @@ function start() {
     `Each model was tuned with ${st.n_candidates} hyperparameter settings chosen by cross-validation, ` +
     `and every experiment was repeated with ${st.seeds.length} random seeds. Statistics computed ${S.stats.generated}.`));
   const missing = Object.keys(S.domainTitles).filter((d) => !(d in S.stats.domains));
-  if (S.quick) banner.append(h("div", { class: "banner warn" }, "⚠ These numbers come from a quick smoke test with a tiny budget. They are for checking that things work, not for conclusions."));
-  if (missing.length) banner.append(h("div", { class: "banner warn" }, "⚠ No results yet for: " + missing.map((d) => S.domainTitles[d]).join(", ") + ". ", h("a", { href: "control.html" }, "Run them from the Control panel.")));
+  if (S.quick) banner.append(h("div", { class: "banner warn" }, "These numbers come from a quick smoke test with a tiny budget. They are for checking that things work, not for conclusions."));
+  if (missing.length) banner.append(h("div", { class: "banner warn" }, "No results yet for: " + missing.map((d) => S.domainTitles[d]).join(", ") + ". ", h("a", { href: "control.html" }, "Run them from the Control panel.")));
   document.getElementById("source").textContent = `Data: ${S.source.stats}. Report: ${S.source.report}.`;
   show(location.hash.slice(1) || "overview");
 }

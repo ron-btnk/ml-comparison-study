@@ -3,21 +3,9 @@
    monospaced font so columns line up, and every chart labelled. */
 
 :root {
-  --court: #133524;
-  --accent: #2a78d6;
-  --bad: #c8343f;
-  --warn: #b7791f;
-  --c-down: #d6455d;  --c-stay: #8a8a85;  --c-up: #1f9d55;   /* moves and directions */
-  --c-neg: #d6455d;   --c-pos: #2a78d6;                       /* pushes down / up, sick / healthy */
-  --panel-head: #f1f0ec;
-  --shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 1px 3px rgba(0, 0, 0, .06);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --court: #0f2a1d; --bad: #f2555f; --warn: #e0a43a; --panel-head: #222220;
-    --c-down: #f0607a; --c-stay: #9a9a94; --c-up: #34c172; --c-neg: #f0607a; --c-pos: #4c9bf0;
-    --shadow: 0 1px 0 rgba(0, 0, 0, .4);
-  }
+  --court: #0f2a1d; --accent: #4c9bf0; --bad: #ff5d6c; --warn: #f0b429; --panel-head: #171c23;
+  --c-down: #f0607a; --c-stay: #8a93a1; --c-up: #3ecf8e; --c-neg: #f0607a; --c-pos: #4c9bf0;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .4);
 }
 
 body.practicals-page { background: var(--page); font-size: 14px; }

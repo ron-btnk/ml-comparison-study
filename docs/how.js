@@ -49,7 +49,7 @@ function rect(parent, cls, x, y, w, hgt) {
   const canvas = document.getElementById("knn"), ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
   const slider = document.getElementById("k"), kLabel = document.getElementById("kval"), vote = document.getElementById("vote");
-  const BLUE = "#2a78d6", ORANGE = "#eb6834", BLUE_T = "rgba(42,120,214,0.20)", ORANGE_T = "rgba(235,104,52,0.20)";
+  const BLUE = "#4c9bf0", ORANGE = "#eb6834", BLUE_T = "rgba(42,120,214,0.20)", ORANGE_T = "rgba(235,104,52,0.20)";
 
   // A fixed "random" generator, so everyone sees the same points.
   let seed = 7;
@@ -107,7 +107,7 @@ function rect(parent, cls, x, y, w, hgt) {
     const { cls, votes } = predict(x, y, k);
     ctx.beginPath(); ctx.arc(mx, my, 8, 0, 2 * Math.PI);
     ctx.fillStyle = cls ? ORANGE : BLUE; ctx.fill();
-    ctx.lineWidth = 2.5; ctx.strokeStyle = "#fcfcfb"; ctx.stroke();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = "#12161c"; ctx.stroke();
     vote.textContent = `The ${k} nearest points vote: ${k - votes} blue, ${votes} orange → predicted ${cls ? "orange" : "blue"}.`;
   }
 

@@ -82,7 +82,7 @@
       status.className = "truth " + { train: "custom", test: out ? (out.up ? "well" : "sick") : "custom", overlap: "custom", future: "pending" }[period];
       const outcomeText = out ? [el("b", {}, `What happened: ${st.t} went ${out.up ? "UP" : "DOWN"} `), el("span", { class: "tag " + (out.up ? "ok" : "bad") }, signedPct(out.ret)),
         ` from ${s.close[p].toPrecision(5)} on ${iso(cal[s.days[p]])} to ${s.close[out.endIndex].toPrecision(5)} on ${iso(cal[endCal])}.`] : [el("b", {}, "Outcome not known yet: "), `the data ends on ${iso(cal[s.days[s.days.length - 1]])}.`];
-      const note = { train: "  ⚠ Training period: the models may have seen this very window, so this does not count as a test.", overlap: "  ⚠ This window straddles the cut-off: partly training period.", test: "  ✓ Unseen period: a fair test.", future: "" }[period];
+      const note = { train: "  Training period: the models may have seen this very window, so this does not count as a test.", overlap: "  ⚠ This window straddles the cut-off: partly training period.", test: "  ✓ Unseen period: a fair test.", future: "" }[period];
       status.replaceChildren(...outcomeText, el("span", { class: "muted" }, note + (s.in_study ? "" : "  (and an asset the models never saw)")));
       feats.replaceChildren(el("tbody", {}, ...H().features.map((n, j) => el("tr", {}, el("td", {}, P.feature_text[n] || n), el("td", { class: "mono right" }, n === "is_forex" ? (x[j] ? "yes" : "no") : signedPct(x[j], 1))))));
       const outs = H().models.map((m) => Engine.predict(m, x));

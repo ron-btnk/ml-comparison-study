@@ -2,37 +2,22 @@
    dark set, so every element follows the viewer's system theme. */
 
 :root {
-  color-scheme: light dark;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --muted: #898781;
-  --hairline: #e1e0d9;
-  --axis: #c3c2b7;
-  --model: #2a78d6;      /* bars of learned models */
-  --baseline: #898781;   /* bars of baselines */
-  --good: #006300;
-  --good-bg: #e3f2e3;
-  --neutral-bg: #efeeea;
-  --tint: #cde2fb;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #0d0d0d;
-    --surface: #1a1a19;
-    --ink: #f0efec;
-    --ink-2: #c3c2b7;
-    --muted: #898781;
-    --hairline: #2c2c2a;
-    --axis: #383835;
-    --model: #3987e5;
-    --baseline: #898781;
-    --good: #0ca30c;
-    --good-bg: #12301a;
-    --neutral-bg: #2a2a28;
-    --tint: #184f95;
-  }
+  /* One dark theme for every page, the same instrument-console look as the live run. */
+  color-scheme: dark;
+  --page: #0c0f13;
+  --surface: #12161c;
+  --ink: #d5dbe3;
+  --ink-2: #a3adba;
+  --muted: #7b8594;
+  --hairline: #232a33;
+  --axis: #2e3742;
+  --model: #4c9bf0;      /* bars of learned models */
+  --baseline: #6b7584;   /* bars of baselines */
+  --good: #3ecf8e;
+  --good-bg: #10291f;
+  --neutral-bg: #171c23;
+  --tint: #173a63;
+  --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -40,7 +25,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 15px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 main, header.top, footer { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 header.top { padding-top: 28px; }
@@ -126,7 +111,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ranks .ruler { position: absolute; top: 5px; height: 3px; background: var(--ink); border-radius: 2px; }
 
 /* ---- methods ---- */
-.method img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--hairline); background: #fcfcfb; }
+.method img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--hairline); background: var(--surface); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
 
 footer { color: var(--muted); font-size: 13px; padding-top: 26px; padding-bottom: 40px; }
@@ -196,3 +181,7 @@ footer { color: var(--muted); font-size: 13px; padding-top: 26px; padding-bottom
 /* links between the pages */
 nav.site-nav a[aria-current] { color: var(--ink); border-bottom-color: var(--model); font-weight: 600; }
 nav.tabs a.live-link { color: var(--model); font-weight: 600; }
+
+/* numbers line up in columns */
+.badge, .meta, .metric-title, table, .when { font-variant-numeric: tabular-nums; }
+h1 { letter-spacing: -0.02em; }

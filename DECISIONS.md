@@ -178,3 +178,10 @@ README rule.
   number changes. RonGPT chat (Ask RonGPT) stays.
 - **Added:** `Start.bat`, `app.py` and `docs/control.html`. The app serves the website on this computer
   only, and the Control panel runs a fixed list of `run.py` steps with buttons. Methodology unchanged.
+
+## 2026-11-29 (later): One dark theme; Streamlit app dropped
+
+- Every page now uses the dark "instrument console" look of the live run; charts and method pictures
+  are redrawn dark. Presentation only.
+- The Streamlit app was removed: it could not show the live, animated model views the website already
+  has. The shareable version is the website in docs/ on GitHub Pages.
