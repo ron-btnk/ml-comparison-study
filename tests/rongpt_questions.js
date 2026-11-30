@@ -13,6 +13,16 @@ const { createEngine } = require(path.resolve(__dirname, "../docs/rongpt.js"));
 const engine = createEngine(K);
 
 const CASES = [
+  // everyday wording, texting and typos
+  ["How was the experiment conducted?", ["setup-protocol"]],
+  ["How were the models compared?", ["setup-comparison"]],
+  ["how did u test the algorithms", ["setup-protocol"]],
+  ["whats the best algorithm", ["overall-friedman", "overall-ranking"]],
+  ["which technique won", ["overall-friedman", "overall-ranking"]],
+  ["random forrest accuracy on heart disease", ["score-heart_disease-random_forest", "result-heart_disease"]],
+  ["how does k nearest nieghbours work", ["method-knn"]],
+  ["is boosting better than a tree", ["pair-gradient_boosting-decision_tree", "pair-decision_tree-gradient_boosting"]],
+  ["how was the forest fire", ["none"]],
   // results
   ["Which method was best overall?", ["overall-friedman", "overall-ranking"]],
   ["which model won on bike share?", ["result-bike_share"]],

@@ -106,7 +106,7 @@ llm:
   # It reads your question plus the knowledge card that matches it, and writes
   # an answer one word-piece at a time, sampling: a different answer each time.
   chat:
-    examples_per_card: 40     # (question, answer) pairs made from each knowledge card
+    examples_per_card: 60     # (question, answer) pairs made from each knowledge card
     max_card_tokens: 110      # long cards are cut to this many tokens (at a sentence end)
     model: {d_model: 128, n_layers: 4, n_heads: 4, block_size: 288, dropout: 0.1}
     train: {steps: 4000, batch_size: 32, lr: 0.0015, warmup_steps: 150, weight_decay: 0.01,

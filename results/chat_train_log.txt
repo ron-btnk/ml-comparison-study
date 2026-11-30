@@ -1,0 +1,3 @@
+
+=== RonGPT chat: training the question-answering language model ===
+  286 knowledge cards -> 18,476 training examples, vocabulary 4,608 pieces, 1,420,032 parameters

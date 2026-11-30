@@ -112,6 +112,26 @@ def setup_cards(cards: Cards, cfg: dict) -> None:
               f"{len(MODULES)} methods are compared: " + ", ".join(m.MODEL.title for m in MODULES) + ". Linear regression "
               "only does regression and logistic regression only does classification, so each sits out the other track.",
               ["models", "methods", "algorithms", "which models", "how many models", "seven"], {"n": len(MODULES)})
+    # Two overview cards for the broad questions ("how was the experiment done?",
+    # "how were the models compared?"), which no single detail card answers.
+    cards.add("setup-protocol", "setup", "How the experiment was run",
+              f"Every method goes through the same steps on every dataset. The data is split into a training part and "
+              f"a test part that stays hidden. Each method tries {t['n_candidates']} settings, each scored by "
+              f"{t['cv_folds']}-fold cross-validation on the training part only. The best setting is trained once and "
+              f"scored once on the hidden test part. Everything is repeated with {len(seeds)} seeds, and market data "
+              "is split by time (walk-forward) instead of shuffled.",
+              ["how was the experiment conducted", "how was it done", "how did you test", "procedure", "protocol",
+               "method of the study", "experiment", "conducted", "process", "steps", "how it works", "test", "tested",
+               "evaluation", "algorithms", "setup"],
+              {"n": t["n_candidates"], "folds": t["cv_folds"], "seeds": len(seeds)})
+    cards.add("setup-comparison", "setup", "How the methods were compared",
+              f"Each method is scored on unseen test data with the same metrics, averaged over {len(seeds)} seeds. "
+              f"On every dataset the best method is compared with the best baseline using a corrected t-test. Across "
+              f"datasets, a Friedman test checks whether the methods' ranks differ, and a Nemenyi post-hoc test says "
+              f"which pairs differ. A difference counts only if its p-value is below {cfg['stats']['alpha']}.",
+              ["how were the models compared", "how were the methods compared", "comparison", "compared", "compare",
+               "how do you know which is best", "fair comparison", "statistics", "statistical test", "ranking"],
+              {"seeds": len(seeds), "alpha": cfg["stats"]["alpha"]})
     cards.add("setup-baselines", "setup", "The baselines",
               f"Every task has {len(cfg['baselines'])} baselines: " + ", ".join(pretty(b) for b in cfg["baselines"]) +
               ". On market data the majority baseline is 'always up'. Same-as-yesterday is n/a where rows have no time order.",
@@ -424,8 +444,8 @@ def self_cards(cards: Cards, cfg: dict) -> None:
     """What RonGPT is, so it can answer questions about itself honestly."""
     cards.add("rongpt-who", "rongpt", "Who is RonGPT?",
               "I am RonGPT, the question-answering part of this study. I answer from a knowledge base that holds every "
-              "score, setting, decision and explanation of the experiment. A search finds the record that fits your "
-              "question, and my own small language model, trained from scratch on this computer, reads it and writes "
+              "score, setting, decision and explanation of the experiment. You pick a question, the record that answers it is looked up, "
+              "and my own small language model, trained from scratch on this computer, reads it and writes "
               "the answer word by word, so it is a little different each time. Every number I state is checked "
               "against the record. "
               "No outside AI service or API key is involved.",
@@ -486,6 +506,136 @@ def _percent(fraction) -> str:
 
 
 
+# ------------------------------------------------------------------ how it was built
+def build_cards(cards: Cards, cfg: dict) -> None:
+    """How the project itself was made. Plain facts about the code; the empty
+    facts dict means any number slipped into these texts fails the build."""
+    add = lambda id, title, text, kw: cards.add(id, "build", title, text, kw, {})   # noqa: E731
+    add("build-overview", "How the project was built",
+        "The study is written in Python. scikit-learn provides six of the methods and XGBoost the gradient boosting; "
+        "pandas, NumPy and SciPy do the data handling and the statistics. One entry point, run.py, runs every step, "
+        "and every setting lives in one file, config.yaml. Each run saves a new results file named with its date and "
+        "time, so no result is ever overwritten.",
+        ["built", "build", "made", "python", "code", "tools", "libraries", "technology", "stack"])
+    add("build-plan", "Planning before coding",
+        "The plan and its rules were written in the README before any code or results existed: the same tuning budget "
+        "for every method, walk-forward splits for markets, costs included, and a statistical test before any claim. "
+        "Every later judgment call is logged in DECISIONS.md, and changes made after seeing a result are marked as such.",
+        ["plan", "planning", "pre-registered", "rules", "decisions", "honest"])
+    add("build-order", "The order it was built in",
+        "First the project setup and the medical datasets, then the day-to-day and game datasets, then the markets. "
+        "After that came the statistics and charts, then the results website. RonGPT, the hands-on practicals, the live "
+        "run in the browser, the control panel and the hosting were added on top of the finished study.",
+        ["order", "phases", "steps", "timeline", "first", "history"])
+    add("build-website", "How the website works",
+        "The website is plain HTML, CSS and JavaScript, with no framework and no server. The trained models are exported "
+        "from Python as numbers (coefficients, trees, support vectors) into data files, and the browser rebuilds the very "
+        "same predictions from them. Tests check that the browser gives the same answers as Python before anything is published.",
+        ["website", "web", "browser", "html", "javascript", "frontend", "pages"])
+    add("build-live", "How the live run was built",
+        "For the live run page, the six classification methods were written again from scratch in JavaScript, with no "
+        "libraries, following the scikit-learn and XGBoost definitions. Each method runs in its own Web Worker, a "
+        "separate CPU thread, so all of them train at the same time while the page draws what happens inside.",
+        ["live run", "javascript", "from scratch", "web workers", "threads"])
+    add("build-rongpt", "How RonGPT was built",
+        "Python turns the finished study into a few hundred fact cards, each tied to the questions it answers. RonGPT "
+        "itself is a small transformer, the architecture behind GPT, written and trained from scratch with PyTorch on a "
+        "laptop CPU, with no pretrained weights. Its weights are exported to the browser, which runs the same arithmetic "
+        "in JavaScript. A fact-check compares every answer with its card.",
+        ["rongpt", "transformer", "pytorch", "language model", "llm", "trained", "from scratch"])
+    add("build-tests", "How the code is tested",
+        "Python tests (pytest) check the loaders, models, statistics, reports and RonGPT. Node scripts check that every "
+        "model in the browser gives the same answer as in Python. A quick mode with a much smaller tuning budget "
+        "checks that a whole run works in minutes; its results are marked and never reported.",
+        ["tests", "testing", "pytest", "checks", "quality", "bugs"])
+    add("build-pingpong", "How the ping pong game was built",
+        "Ping pong is simulated in Python: thousands of game moments, each labelled with the move a hand-written program "
+        "(The Program) would make. The models learn that move from the moments, and the same models then play the game, "
+        "both in a desktop window and in the browser. They can also keep learning from their own games.",
+        ["ping pong", "game", "simulation", "pong", "how it was made"])
+    add("build-app", "Running it without commands",
+        "Start.bat sets everything up on the first start and opens a control panel in the browser. Each button runs one "
+        "fixed step of run.py on the laptop, so the whole study can be run without typing commands.",
+        ["start.bat", "control panel", "app", "buttons", "no commands"])
+    add("build-hosting", "How the site is hosted, and why it is safe",
+        "The website is hosted as static files on Netlify. There is no backend, no account and no API key anywhere, and "
+        "the models run inside each visitor's own browser, so there is nothing to break into and nothing that costs money "
+        "to use. Security headers stop other sites from embedding it and block scripts from anywhere else.",
+        ["hosting", "netlify", "online", "security", "safe", "deploy", "api"])
+    add("build-design", "The design of the pages",
+        "Pages you read (results, how it works, Ask RonGPT) look like a lab notebook: light paper, serif text, rules "
+        "instead of boxes. Pages where something runs (the live run, the practicals, the control panel) look like a dark "
+        "instrument console. The two games get a brighter arcade version of the console.",
+        ["design", "look", "style", "theme", "colours"])
+    add("build-hard", "What was hardest",
+        "The laptop is slow, so full runs take hours and next-day market data had to start later than long-term data. "
+        "Keeping the browser's answers exactly equal to Python's needed careful tests. RonGPT is small enough to train "
+        "on a laptop, which limits its English, so the facts are kept outside the model and checked.",
+        ["hardest", "difficult", "problems", "challenges", "lessons", "limits"])
+
+
+def questions(items: list[dict], cfg: dict) -> list[dict]:
+    """Every question the Ask RonGPT page offers, grouped, each tied to the one
+    card that answers it. Built from the cards, so no question is without an answer."""
+    by = {c["id"]: c for c in items}
+    titles = {m.MODEL.name: m.MODEL.title for m in MODULES}
+    groups: list[dict] = []
+
+    def group(name: str, pairs: list[tuple[str, str]]):
+        qs = [{"q": q, "card": cid} for q, cid in pairs if cid in by]
+        if qs:
+            groups.append({"group": name, "questions": qs})
+
+    group("How it was built", [
+        ("How was the project built?", "build-overview"), ("Was it planned before coding?", "build-plan"),
+        ("In what order was it built?", "build-order"), ("How does the website work?", "build-website"),
+        ("How was the live run built?", "build-live"), ("How was RonGPT built?", "build-rongpt"),
+        ("How is the code tested?", "build-tests"), ("How was the ping pong game made?", "build-pingpong"),
+        ("Can it be run without commands?", "build-app"), ("Where is it hosted, and is it safe?", "build-hosting"),
+        ("Why do the pages look different?", "build-design"), ("What was hardest?", "build-hard")])
+    group("The experiment", [
+        ("How was the experiment conducted?", "setup-protocol"), ("How were the models compared?", "setup-comparison"),
+        ("Which methods are compared?", "setup-models"), ("Which datasets are used?", "setup-domains"),
+        ("How is the data split?", "setup-splits"), ("Did every method get the same chance?", "setup-budget"),
+        ("How many times was each test repeated?", "setup-seeds"), ("What are the baselines?", "setup-baselines"),
+        ("When is a result called significant?", "setup-alpha"), ("How is market data handled?", "setup-markets"),
+        ("How was data leakage checked?", "leakage"), ("What rules were fixed before starting?", "rules")])
+    res = [("Do the methods really differ?", "overall-friedman"), ("What is the ranking of the methods?", "overall-ranking")]
+    res += [(f"How did the {c['title'].split(': ', 1)[1].lower()} domain go?", c["id"]) for c in items if c["kind"] == "domain"]
+    res += [(f"Which method won on {c['title'].split(': ', 1)[1]}?", c["id"]) for c in items if c["kind"] == "result"]
+    res += [(f"How good is {titles.get(c['id'].split('-', 1)[1], '?')} overall?", c["id"])
+            for c in items if c["kind"] == "overall" and c["id"].split("-", 1)[1] in titles]
+    group("Results", res)
+    def low(s: str) -> str:              # "Random forest" -> "random forest", but keep "K-nearest", "SVM"
+        return s if s[:2].isupper() else s[0].lower() + s[1:]
+    group("Head to head", [(f"Which is better: {low(a)} or {low(b)}?", c["id"]) for c in items if c["kind"] == "pair"
+                           for a, b in [c["title"].split(" versus ", 1)]])
+    meth = []
+    for m in MODULES:
+        n, title = m.MODEL.name, m.MODEL.title
+        meth += [(f"How does {title.lower() if n != 'svm' else title} work?", f"method-{n}"),
+                 (f"What are the strengths and weaknesses of {title.lower() if n != 'svm' else title}?", f"method-{n}-pros"),
+                 (f"What is tuned in {title.lower() if n != 'svm' else title}?", f"method-{n}-tuning")]
+    group("The methods", meth)
+    group("Ideas explained", [(f"What does \"{c['title'] if c['title'][:3].isupper() else c['title'].lower()}\" mean?", c["id"])
+                              for c in items if c["kind"] == "concept"])
+    group("The datasets", [(f"What is the {c['title'].split(': ', 1)[1]} data?", c["id"])
+                           for c in items if c["kind"] == "dataset" and "=" not in c["id"] and not c["id"][8:].isupper()])
+    dec = []
+    for c in items:
+        # Decisions about the report-writing model that was later removed are history, not questions.
+        if c["kind"] == "decision" and "language model" not in c["text"][:60] and "transformer" not in c["text"][:120]:
+            first = re.split(r"(?<=[.!?])\s|\bReason:", c["text"], maxsplit=1)[0].strip().rstrip(".")
+            if len(first) > 90:
+                first = first[:87].rsplit(" ", 1)[0] + "..."
+            dec.append((f"Why? {first}", c["id"]))
+    group("Decisions and why", dec)
+    group("Ping pong learning", [("How do the models learn from their own games?", "learning-how"),
+                                 ("Where do the learning models stand now?", "learning-overall")])
+    group("About RonGPT", [("Who are you?", "rongpt-who"), ("What can't you do?", "rongpt-limits")])
+    return groups
+
+
 def build_knowledge(cfg: dict, log=print) -> Path:
     stats, stats_path = latest_stats(cfg, quick=cfg["quick"])
     cards = Cards()
@@ -499,6 +649,7 @@ def build_knowledge(cfg: dict, log=print) -> Path:
     glossary_cards(cards)
     self_cards(cards, cfg)
     learning_cards(cards, cfg)
+    build_cards(cards, cfg)
     if cards.failures:
         raise StudyError(
             f"{len(cards.failures)} knowledge card(s) contain a number that is not in their facts: {cards.failures[:3]}",
@@ -513,7 +664,7 @@ def build_knowledge(cfg: dict, log=print) -> Path:
         "domains": {k: d.get("title", k) for k, d in cfg["domains"].items()},
     }
     data = {"generated": stats["generated"], "stats_file": stats_path.name, "quick": bool(cfg["quick"]),
-            "names": names, "cards": cards.items}
+            "names": names, "cards": cards.items, "questions": questions(cards.items, cfg)}
     out = path_of(cfg, "docs_dir") / "data"
     out.mkdir(parents=True, exist_ok=True)
     target = out / "knowledge.js"

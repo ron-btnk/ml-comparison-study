@@ -35,7 +35,9 @@ function createEngine(K) {
     // The same wrappers are in src/llm/english.py (FRAMES), so the model learned them too.
     "sorry quick question questions hi hello hey ok okay um student new m teacher asked ask help want learn " +
     "thanks thank understand don dont get simple simply easy words wondering need school one thing really exactly " +
-    "maybe like think something mean meant").split(" "));
+    "maybe like think something mean meant " +
+    // Texting spellings.
+    "u ur r ya whats wats wat whos hows pls plz thx im ive dunno gonna wanna kinda").split(" "));
 
   // Nicknames and other spellings people use, mapped to the words on the cards.
   const SYNONYMS = [
@@ -84,6 +86,18 @@ function createEngine(K) {
     [/\byou\b|\byour\b|\byourself\b/g, "rongpt"],
     // "can't" would otherwise vanish: it splits into "can" and "t", both ignored words
     [/\bcan'?t\b|\bcannot\b|\bunable\b|\blimit\w*/g, "cannot limitations"],
+    // Everyday words for the study's own terms.
+    [/\balgorithms?\b|\btechniques?\b|\bapproach(es)?\b|\bclassifiers?\b/g, "method"],
+    [/\baccura\w*|\bperform\w*|\bresults?\b|\boutcomes?\b|\bnumbers?\b/g, "score result"],
+    [/\bdifference between\b|\bwhich is better\b/g, "versus compare"],
+    [/\btest(ed|ing)?\b|\bevaluat\w*|\bmeasur\w*|\bjudg\w*/g, "test evaluation"],
+    [/\bfair(ly|ness)?\b|\bsame budget\b|\bequal\w*/g, "fair tuning budget"],
+    [/\bexperiments?\b|\bstudy\b|\bproject\b|\bresearch\b/g, "experiment study"],
+    [/\bconduct\w*|\bcarried out\b|\bset ?up\b|\bprocedure\b|\bprocess\b|\bsteps?\b|\bprotocol\b/g, "protocol setup"],
+    [/\bguess(ing|es)?\b|\bdumb\b|\bcoin flip\b/g, "baseline"],
+    [/\bseeds?\b|\brepeat\w*|\bshuffl\w*/g, "seed"],
+    [/\b(a|one|single|the) trees?\b/g, " decision tree decision_tree "],
+    [/\b(the )?forest\b(?! fire)/g, " random forest random_forest "],
   ];
 
   /** Question or card text -> list of plain words.
@@ -91,10 +105,13 @@ function createEngine(K) {
       consists of nothing else, e.g. "who are you?"). */
   function words(text, keepCommon = false, isQuestion = false) {
     let t = " " + String(text).toLowerCase().replace(/=x\b/g, "").replace(/(\d),(?=\d)/g, "$1") + " ";   // 4,000 -> 4000
-    for (const [pattern, add] of isQuestion ? [...SYNONYMS, ...QUESTION_WORDS] : SYNONYMS) {
+    for (const [pattern, add] of SYNONYMS) {
       pattern.lastIndex = 0;                      // these patterns are reused, so always start at the beginning
       if (pattern.test(t)) t += " " + add;
     }
+    // Ways of asking REPLACE the words they match: "which technique won" becomes "which method best".
+    // Kept, "technique" and "won" (on no card) would make the question look off-topic.
+    if (isQuestion) for (const [pattern, add] of QUESTION_WORDS) t = t.replace(pattern, " " + add + " ");
     return t.replace(/[^a-z0-9_.]+/g, " ").split(" ")
       .map((w) => w.replace(/^\.+|\.+$/g, ""))
       .filter((w) => w && (keepCommon || !STOP.has(w)))
@@ -124,9 +141,50 @@ function createEngine(K) {
   const domainNames = Object.keys(K.names.domains).map((id) => ({ id, words: [id] }));
   const mentions = (qset, list) => list.filter((n) => n.words.every((w) => qset.has(w)));
 
+  // ---- typos: a word that is on no card is replaced by the closest word that is,
+  // if one is close enough ("forrest" -> "forest", "nieghbours" -> "neighbour").
+  // Short words are left alone: too many real words are one letter apart.
+  const vocab = [...seenIn.keys()].filter((w) => w.length >= 4 && !/\d/.test(w));
+  function distance(a, b, max) {            // Damerau-Levenshtein: a swap of two neighbours counts as one
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+    return d[a.length][b.length];
+  }
+  const fixed = new Map();
+  function fix(w) {
+    if (seenIn.has(w) || w.length < 5 || /\d/.test(w)) return w;
+    if (fixed.has(w)) return fixed.get(w);
+    let out = w;
+    for (const end of ["ing", "ed", "ly", "es", "er"]) {          // "trained" -> "train"
+      if (w.endsWith(end) && seenIn.has(w.slice(0, -end.length))) { out = w.slice(0, -end.length); break; }
+    }
+    if (out === w) {
+      const max = w.length >= 8 ? 2 : 1;
+      let best = null, bestD = max + 1;
+      for (const v of vocab) {
+        if (v[0] !== w[0]) continue;                               // the first letter is rarely the typo
+        const dd = distance(w, v, max);
+        if (dd < bestD || (dd === bestD && seenIn.get(v) > seenIn.get(best))) { best = v; bestD = dd; }
+      }
+      if (best && bestD <= max) out = best;
+    }
+    fixed.set(w, out);
+    return out;
+  }
+
   /** The main function: question -> {answer, cards, related, known}. */
   function ask(question) {
-    let q = [...new Set(words(question, false, true))];
+    // Correct typos first, so names spelled wrong ("random forrest") are still recognised.
+    question = String(question).replace(/[A-Za-z]+/g, (w) => (STOP.has(w.toLowerCase()) ? w : fix(w.toLowerCase())));
+    let q = [...new Set(words(question, false, true).map(fix))];
     if (!q.length) q = [...new Set(words(question, true, true))];      // e.g. "who are you?"
     const qset = new Set(q);
     if (!q.length) return { known: false, answer: "Ask me something about the experiment.", cards: [], related: [] };
@@ -154,6 +212,10 @@ function createEngine(K) {
       for (const d of domains) if (card.id === `domain-${d.id}`) score *= 2.5;
       // Gentle nudges from the kind of question.
       if (models.length >= 2 && card.kind === "pair") score *= 1.5;
+      // "How were the models compared?" names no method: it asks how comparing worked, not about one pair.
+      if (models.length < 2 && /compar/.test(lower)) score *= card.id === "setup-comparison" ? 3 : card.kind === "pair" ? 0.4 : 1;
+      // "Did any model beat guessing?" names nothing: the overall verdict answers it, not one dataset.
+      if (wantsOutcome && !datasets.length && !models.length && !domains.length) score *= card.kind === "overall" ? 1.6 : card.kind === "result" ? 0.6 : 1;
       if (models.length === 1 && datasets.length === 1 && card.kind === "score") score *= 1.5;
       if (wantsWhy && (card.kind === "decision" || card.kind === "concept")) score *= 1.7;
       if (wantsOutcome && !wantsWhy && ["result", "domain", "overall", "pair"].includes(card.kind)) score *= 1.5;
@@ -308,8 +370,7 @@ if (typeof module !== "undefined") module.exports = { createEngine, createWriter
 
 // ======================================================================== page
 if (typeof document !== "undefined") (function page() {
-  const K = window.KNOWLEDGE, log = document.getElementById("chat"), form = document.getElementById("ask");
-  const input = document.getElementById("q"), chips = document.getElementById("suggest");
+  const K = window.KNOWLEDGE, log = document.getElementById("chat"), list = document.getElementById("questions");
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   if (!K) { log.append(el("div", "banner warn", "No knowledge base yet. Run:  python run.py knowledge")); return; }
   const engine = createEngine(K);
@@ -356,7 +417,7 @@ if (typeof document !== "undefined") (function page() {
     for (const c of result.related) {
       const b = el("button", "chip", c.title);
       b.type = "button";
-      b.addEventListener("click", () => submit(c.title));
+      b.addEventListener("click", () => submit(questionFor[c.id] || c.title, c.id));
       row.append(b);
     }
     return row;
@@ -416,12 +477,18 @@ if (typeof document !== "undefined") (function page() {
     busy = false;
   }
 
-  function submit(text) {
-    const question = text.trim();
-    if (!question || busy) return;
+  // Every question on the page is tied to one card (knowledge.js: questions), so no search is needed.
+  const cardById = Object.fromEntries(K.cards.map((c) => [c.id, c]));
+  const questionFor = {};
+  for (const g of K.questions || []) for (const q of g.questions) questionFor[q.card] = questionFor[q.card] || q.q;
+  // "Related": other cards of the same kind that also have a question on the page.
+  const related = (card) => K.cards.filter((c) => c.id !== card.id && c.kind === card.kind && questionFor[c.id]).slice(0, 3);
+
+  function submit(question, cardId) {
+    const card = cardById[cardId];
+    if (!card || busy) return;
     addQuestion(question);
-    input.value = "";
-    const result = engine.ask(question);
+    const result = { known: true, answer: card.text, cards: [card], related: related(card) };
     if (!writer) { addAnswer(result); return; }
     const box = el("div", "msg bot pending");
     log.append(box);
@@ -429,16 +496,22 @@ if (typeof document !== "undefined") (function page() {
     writeAnswer(question, result, box);
   }
 
-  form.addEventListener("submit", (e) => { e.preventDefault(); submit(input.value); });
-  const firstDataset = K.names.datasets[0].replace(/_/g, " ");
-  for (const s of ["Which method was best overall?", `Which model won on ${firstDataset}?`, "Did anything beat the baselines in markets?",
-    "How does a random forest work?", "Is gradient boosting better than a decision tree?", "What is walk-forward?",
-    "How many seeds were used?", "How did you check for data leakage?", "Why was the tuning metric changed?", "Who are you?"]) {
-    const b = el("button", "chip", s);
-    b.type = "button";
-    b.addEventListener("click", () => submit(s));
-    chips.append(b);
-  }
+  // ---- the question list, grouped; the first group starts open
+  (K.questions || []).forEach((g, i) => {
+    const det = el("details", "qgroup");
+    det.open = i === 0;
+    det.append(el("summary", "", `${g.group} (${g.questions.length})`));
+    const ul = el("ul");
+    for (const q of g.questions) {
+      const b = el("button", "q", q.q);
+      b.type = "button";
+      b.addEventListener("click", () => { submit(q.q, q.card); log.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      const li = el("li"); li.append(b); ul.append(li);
+    }
+    det.append(ul);
+    list.append(det);
+  });
+
   if (writer) {
     document.getElementById("kb-note").textContent +=
       ` Answers are written by RonGPT's own language model: ${C.n_parameters.toLocaleString("en-US")} weights, trained from scratch` +
@@ -449,10 +522,13 @@ if (typeof document !== "undefined") (function page() {
     r.addEventListener("input", () => { temperature = +r.value; val.textContent = temperature.toFixed(2); });
     dial.append("Creativity (temperature) ", val, " ", r,
       el("span", "", " low = safe and repetitive, high = more varied and more mistakes (the fact-check catches them)"));
-    form.after(dial);
-    submit("hi");
+    document.getElementById("dial").append(dial);
+    log.append(el("div", "msg bot", "Hi, I'm RonGPT. Pick any question below and I'll answer it from the study's records."));
+    // A link ending in #q-<card id> opens with that question asked (handy for sharing one answer).
+    const wanted = decodeURIComponent(location.hash.replace(/^#q-/, ""));
+    if (location.hash.startsWith("#q-") && questionFor[wanted]) submit(questionFor[wanted], wanted);
   } else {
     log.append(el("div", "banner warn", "RonGPT's language model is not trained yet, so answers are the records themselves. To train it:  python run.py chat"));
-    addAnswer(engine.ask("who are you"));
+    log.append(el("div", "msg bot", "Pick any question below. The answers are the study's own records."));
   }
 })();

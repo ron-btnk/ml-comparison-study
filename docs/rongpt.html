@@ -9,7 +9,7 @@
 <body>
   <header class="top">
     <h1>Ask RonGPT</h1>
-    <p class="sub">Questions about the experiment, answered from its own records.</p>
+    <p class="sub">Tap a question about the experiment, or about how it was built.</p>
     <nav class="tabs site-nav">
       <a href="control.html">Control panel</a>
       <a href="index.html">Results</a>
@@ -26,12 +26,13 @@
 
     <section class="card chat-card">
       <div id="chat" class="chat" aria-live="polite"></div>
-      <form id="ask" class="ask" autocomplete="off">
-        <input id="q" type="text" placeholder="e.g. How did the SVM do on heart disease?" aria-label="Your question">
-        <button type="submit">Ask</button>
-      </form>
-      <div id="suggest" class="chips" aria-label="Example questions"></div>
+      <div id="dial"></div>
     </section>
+
+    <h2>Pick a question</h2>
+    <p>RonGPT can only answer the questions below. Each one is tied to a record of the study, so every answer
+      comes from the experiment itself and is checked before you see it.</p>
+    <div id="questions" class="qlist"></div>
 
     <h2>How RonGPT answers</h2>
     <ol class="steps">
@@ -40,14 +41,12 @@
         and rule, and an explanation of every method and concept.</li>
       <li><b>Numbers are checked.</b> Each card built from computed results is verified: a card containing a
         number that is not in the statistics is rejected and the build stops.</li>
-      <li><b>Your question is matched to cards.</b> Nicknames are expanded (KNN, SVM, AUC), the datasets and
-        methods you name are spotted, and each card is scored by the words it shares with your question. Rare
-        words count more than common ones.</li>
+      <li><b>You pick a question.</b> Every question on this page belongs to exactly one card, so RonGPT never
+        has to guess what you meant, and it never answers something it has no record of.</li>
       <li><b>The language model writes the answer.</b> A small transformer (the architecture behind GPT), trained
-        from scratch on this laptop by <code>python run.py chat</code>, reads your question and the card, then writes
+        from scratch on this laptop by <code>python run.py chat</code>, reads the question and its card, then writes
         an answer one word piece at a time. Each piece is drawn at random from its most likely candidates, so the
-        same question gets a different answer each time. From your words it learned how to respond: a "why" gets a
-        reason, a "hi" gets a greeting, a question about something else gets an honest "I don't know".</li>
+        same question gets a different answer each time. From the question's words it learned how to open: a "why" gets a reason, a "how" an explanation.</li>
       <li><b>The answer is fact-checked.</b> Every number and every model or dataset name in it must be on the card,
         and it must really use the card. If three attempts fail, the card itself is shown. It never makes up a result.</li>
     </ol>

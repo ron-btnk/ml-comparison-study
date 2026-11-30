@@ -132,14 +132,27 @@ REWORD = [(" does not ", " doesn't "), (" did not ", " didn't "), (" is not ", "
           ("For example,", "For instance,"), (" is the same for ", " is identical for "), (" It is ", " It's ")]
 # Question phrasings, by kind of card. {t} = the card's title or one of its keywords.
 ASK_ANY = ["{t}", "{t}?", "tell me about {t}", "what about {t}?", "what do you know about {t}?", "can you explain {t}?",
-           "i want to know about {t}", "info on {t} please", "{t}, what can you tell me?", "anything on {t}?"]
+           "i want to know about {t}", "info on {t} please", "{t}, what can you tell me?", "anything on {t}?",
+           # more angles on the same request
+           "i don't get {t}", "help with {t}", "more on {t}", "and {t}?", "what about {t} then?",
+           "talk me through {t}", "give me the short version of {t}", "summarise {t}", "{t} in one sentence",
+           "what should i know about {t}?", "i heard about {t}, what is it?", "could you tell me something about {t}?",
+           "say more about {t}", "{t} explained", "what's the story with {t}?", "quick summary of {t}?"]
 ASK_BY_KIND = {
-    "explain": ["what is {t}?", "how does {t} work?", "explain {t}", "what does {t} mean?", "what's {t}?", "describe {t}"],
-    "why": ["why {t}?", "why was {t} decided?", "what was the reason for {t}?", "why did you do {t}?", "explain the decision on {t}"],
-    "howto": ["how do i {t}?", "how can i {t}?", "where is {t}?", "how to {t}", "which command for {t}?"],
+    "explain": ["what is {t}?", "how does {t} work?", "explain {t}", "what does {t} mean?", "what's {t}?", "describe {t}",
+                "what is the idea behind {t}?", "how would you explain {t} to a beginner?", "what's the point of {t}?",
+                "what does {t} do?", "{t} meaning", "definition of {t}", "how was {t} done?", "how did {t} work here?"],
+    "why": ["why {t}?", "why was {t} decided?", "what was the reason for {t}?", "why did you do {t}?", "explain the decision on {t}",
+            "what was the thinking behind {t}?", "why was {t} needed?", "what made you choose {t}?",
+            "was there a reason for {t}?", "why bother with {t}?"],
+    "howto": ["how do i {t}?", "how can i {t}?", "where is {t}?", "how to {t}", "which command for {t}?",
+              "steps for {t}", "what do i click to {t}?", "i want to {t}", "how would i {t}?"],
     "result": ["how did {t} go?", "what was the result for {t}?", "did {t} work?", "is {t} good?", "how good was {t}?",
                "what score for {t}?", "results for {t}?", "was {t} better than the baseline?",
-               "which was best on {t}?", "what was the best for {t}?", "did it work for {t}?"],
+               "which was best on {t}?", "what was the best for {t}?", "did it work for {t}?",
+               "how did {t} perform?", "how accurate was {t}?", "was {t} any good?", "what were the numbers for {t}?",
+               "what happened with {t}?", "who won {t}?", "{t} results", "{t} score", "did {t} beat guessing?",
+               "how strong was {t}?", "how does {t} compare?", "where does {t} rank?"],
 }
 KIND_GROUP = {"concept": "explain", "method": "explain", "dataset": "explain", "llm": "explain", "rongpt": "explain",
               "setup": "explain", "leakage": "explain", "decision": "why", "rule": "why", "howto": "howto",
@@ -175,6 +188,19 @@ def typo(q: str, rng: random.Random) -> str:
     w = words[i]
     words[i] = w[:j] + w[j + 1] + w[j] + w[j + 2:]
     return " ".join(words)
+
+
+CASUAL = [(" you ", " u "), (" are ", " r "), ("what is ", "whats "), ("what is ", "wat is "), (" please", " pls"),
+          (" because ", " cuz "), ("i am ", "im "), (" your ", " ur ")]
+
+
+def casual(q: str, rng: random.Random) -> str:
+    """Texting style: no question mark, short forms. The meaning stays the same."""
+    q = " " + q.rstrip("?").strip() + " "
+    for a, b in CASUAL:
+        if a in q and rng.random() < 0.6:
+            q = q.replace(a, b, 1)
+    return q.strip()
 
 
 # ----------------------------------------------------------------- the knowledge cards
@@ -232,8 +258,12 @@ def make_examples(K: dict, per_card: int, max_card: int, seed: int) -> list[dict
             # everyday extra words ("sorry, quick question: ..."), so it has to find
             # the "why" or "how" wherever it is.
             q = english.frame(core, rng)
-            if rng.random() < 0.15:
+            if rng.random() < 0.25:
                 q = typo(q, rng)
+                if rng.random() < 0.3:
+                    q = typo(q, rng)
+            if rng.random() < 0.2:
+                q = casual(q, rng)
             out.append({"q": q, "card": text, "a": make_answer(core, body, rng), "id": card["id"]})
     n_extra = max(20, len(out) // 15)
     form, things = OFF_TOPIC

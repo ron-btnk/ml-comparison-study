@@ -123,6 +123,59 @@ var KNOWLEDGE = {
    "verified": true
   },
   {
+   "id": "setup-protocol",
+   "kind": "setup",
+   "title": "How the experiment was run",
+   "text": "Every method goes through the same steps on every dataset. The data is split into a training part and a test part that stays hidden. Each method tries 20 settings, each scored by 5-fold cross-validation on the training part only. The best setting is trained once and scored once on the hidden test part. Everything is repeated with 5 seeds, and market data is split by time (walk-forward) instead of shuffled.",
+   "keywords": [
+    "algorithms",
+    "conducted",
+    "evaluation",
+    "experiment",
+    "how did you test",
+    "how it works",
+    "how was it done",
+    "how was the experiment conducted",
+    "method of the study",
+    "procedure",
+    "process",
+    "protocol",
+    "setup",
+    "steps",
+    "test",
+    "tested"
+   ],
+   "facts": {
+    "n": 20,
+    "folds": 5,
+    "seeds": 5
+   },
+   "verified": true
+  },
+  {
+   "id": "setup-comparison",
+   "kind": "setup",
+   "title": "How the methods were compared",
+   "text": "Each method is scored on unseen test data with the same metrics, averaged over 5 seeds. On every dataset the best method is compared with the best baseline using a corrected t-test. Across datasets, a Friedman test checks whether the methods' ranks differ, and a Nemenyi post-hoc test says which pairs differ. A difference counts only if its p-value is below 0.05.",
+   "keywords": [
+    "compare",
+    "compared",
+    "comparison",
+    "fair comparison",
+    "how do you know which is best",
+    "how were the methods compared",
+    "how were the models compared",
+    "ranking",
+    "statistical test",
+    "statistics"
+   ],
+   "facts": {
+    "seeds": 5,
+    "alpha": 0.05
+   },
+   "verified": true
+  },
+  {
    "id": "setup-baselines",
    "kind": "setup",
    "title": "The baselines",
@@ -4903,7 +4956,7 @@ var KNOWLEDGE = {
    "verified": true
   },
   {
-   "id": "command-189",
+   "id": "command-191",
    "kind": "howto",
    "title": "Command: python run.py list",
    "text": "The command `python run.py list` does this: Show the configured models, baselines, seeds and datasets.",
@@ -4920,7 +4973,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-190",
+   "id": "command-192",
    "kind": "howto",
    "title": "Command: python run.py medical",
    "text": "The command `python run.py medical` does this: Run one domain (medical, daytoday, games, markets_short, markets_long).",
@@ -4936,7 +4989,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-191",
+   "id": "command-193",
    "kind": "howto",
    "title": "Command: python run.py all",
    "text": "The command `python run.py all` does this: Run every domain. Takes hours; results are saved domain by domain.",
@@ -4952,7 +5005,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-192",
+   "id": "command-194",
    "kind": "howto",
    "title": "Command: python run.py <domain> --quick",
    "text": "The command `python run.py <domain> --quick` does this: Small-budget smoke test. Never used for reporting.",
@@ -4970,7 +5023,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-193",
+   "id": "command-195",
    "kind": "howto",
    "title": "Command: python run.py leakage",
    "text": "The command `python run.py leakage` does this: Data-leakage checks on the market datasets.",
@@ -4986,7 +5039,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-194",
+   "id": "command-196",
    "kind": "howto",
    "title": "Command: python run.py stats",
    "text": "The command `python run.py stats` does this: Friedman and post-hoc tests, saved as results/stats_<time>.json.",
@@ -5003,7 +5056,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-195",
+   "id": "command-197",
    "kind": "howto",
    "title": "Command: python run.py charts",
    "text": "The command `python run.py charts` does this: Charts with error bars in docs/charts/.",
@@ -5017,7 +5070,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-196",
+   "id": "command-198",
    "kind": "howto",
    "title": "Command: python run.py methods",
    "text": "The command `python run.py methods` does this: A picture of how each method works in docs/methods/.",
@@ -5033,7 +5086,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-197",
+   "id": "command-199",
    "kind": "howto",
    "title": "Command: python run.py dashboard",
    "text": "The command `python run.py dashboard` does this: Write the verified report and the website data in docs/.",
@@ -5050,7 +5103,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-198",
+   "id": "command-200",
    "kind": "howto",
    "title": "Command: python run.py finish",
    "text": "The command `python run.py finish` does this: stats, charts, methods, leakage and dashboard in one go.",
@@ -5067,7 +5120,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "command-199",
+   "id": "command-201",
    "kind": "howto",
    "title": "Command: pytest -q",
    "text": "The command `pytest -q` does this: Quick tests.",
@@ -5081,7 +5134,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-200",
+   "id": "file-202",
    "kind": "howto",
    "title": "Where: config.yaml",
    "text": "config.yaml contains: Every setting: datasets, tickers, models, metrics, seeds, tuning budget.",
@@ -5103,7 +5156,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-201",
+   "id": "file-203",
    "kind": "howto",
    "title": "Where: run.py",
    "text": "run.py contains: The single entry point.",
@@ -5120,7 +5173,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-202",
+   "id": "file-204",
    "kind": "howto",
    "title": "Where: mlstudy/methods/",
    "text": "mlstudy/methods/ contains: One file per method: explanation, the MODEL definition, a visualise() picture.",
@@ -5142,7 +5195,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-203",
+   "id": "file-205",
    "kind": "howto",
    "title": "Where: mlstudy/loaders/",
    "text": "mlstudy/loaders/ contains: One small loader per dataset, all returning the same Dataset format.",
@@ -5163,7 +5216,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-204",
+   "id": "file-206",
    "kind": "howto",
    "title": "Where: mlstudy/evaluate.py",
    "text": "mlstudy/evaluate.py contains: The shared evaluation loop used by every model on every dataset.",
@@ -5184,7 +5237,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-205",
+   "id": "file-207",
    "kind": "howto",
    "title": "Where: mlstudy/splits.py, baselines.py, metrics.py",
    "text": "mlstudy/splits.py, baselines.py, metrics.py contains: Train/test splitting, baselines, metrics.",
@@ -5204,7 +5257,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-206",
+   "id": "file-208",
    "kind": "howto",
    "title": "Where: mlstudy/leakage.py, stats.py, charts.py, report.py, dashboard.py",
    "text": "mlstudy/leakage.py, stats.py, charts.py, report.py, dashboard.py contains: Leakage checks, statistics, charts, verified report, website data.",
@@ -5227,18 +5280,17 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-207",
+   "id": "file-209",
    "kind": "howto",
    "title": "Where: src/llm/",
-   "text": "src/llm/ contains: The small language model trained from scratch (see docs/LLM.md).",
+   "text": "src/llm/ contains: RonGPT, the chat model trained from scratch.",
    "keywords": [
     "code",
     "file",
     "folder",
-    "language",
     "model",
+    "rongpt",
     "scratch",
-    "small",
     "trained",
     "where"
    ],
@@ -5246,7 +5298,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-208",
+   "id": "file-210",
    "kind": "howto",
    "title": "Where: data/",
    "text": "data/ contains: Downloaded datasets (not in git; re-created by the code).",
@@ -5264,7 +5316,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-209",
+   "id": "file-211",
    "kind": "howto",
    "title": "Where: results/",
    "text": "results/ contains: Timestamped result files. Old files are never overwritten.",
@@ -5284,7 +5336,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-210",
+   "id": "file-212",
    "kind": "howto",
    "title": "Where: docs/",
    "text": "docs/ contains: The static dashboard (GitHub Pages serves this folder).",
@@ -5304,7 +5356,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-211",
+   "id": "file-213",
    "kind": "howto",
    "title": "Where: tests/",
    "text": "tests/ contains: Quick tests.",
@@ -5320,7 +5372,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-212",
+   "id": "file-214",
    "kind": "howto",
    "title": "Where: HOWTO.md",
    "text": "HOWTO.md contains: The few steps only you can do, with exact commands.",
@@ -5338,7 +5390,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "file-213",
+   "id": "file-215",
    "kind": "howto",
    "title": "Where: DECISIONS.md",
    "text": "DECISIONS.md contains: Every judgment call the plan left open, and every change made after seeing a result.",
@@ -5796,7 +5848,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "change-235",
+   "id": "change-237",
    "kind": "decision",
    "title": "Change after a result: 2026-11-11: medical tuning metric changed from ROC-AUC to F1",
    "text": "What was seen. First full medical run (results/medical_20261111_095603.csv, kept). On heart disease, SVM recall was 0.329 +/- 0.450 and logistic regression 0.579 +/- 0.376, although both had ROC-AUC above 0.9. In 3 of 5 seeds the SVM found zero sick patients. Cause. The search optimised ROC-AUC, which only measures how well patients are *ranked*. It picked extremely regularised settings (for example SVM C = 0.01) that rank well but put everyone on the \"healthy\" side of the decision line. This is a flaw in the tuning setup, not a property of the models. Change. tune_on: f1 for the medical domain. F1 depends on the actual yes/no predictions, so such settings are no longer chosen. Reported metrics (recall, ROC-AUC) are unchanged, as are the models, grids, budget, seeds and splits. Caveat. This change was made after looking at test results, which is exactly what a pre-written plan is meant to limit. It is recorded here so a reader can judge it, and the original results file is kept for comparison.",
@@ -5815,7 +5867,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "change-236",
+   "id": "change-238",
    "kind": "decision",
    "title": "Change after a result: 2026-11-23: ping pong bots ask the model once per decision (no effect on results)",
    "text": "A bot used to call predict_proba (for the confidence bars) and then predict (for the move), so every model did its work twice. The 300-tree random forest needed ~94 ms per decision, far too slow for the live window (25 decisions a second). Now the move is the most likely class from the one predict_proba call. For every classifier here that is exactly what predict returns, so moves, arena matches and results are unchanged. Models without predict_proba (SVM) still use predict. The window also follows the real clock now (it ran at about one fifth of the intended speed). This changes only what is shown, not the game rules.",
@@ -5834,7 +5886,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "change-237",
+   "id": "change-239",
    "kind": "decision",
    "title": "Change after a result: 2026-11-24: fact-check check 5, \"who is ahead\" (changes the fact-check pass rates)",
    "text": "What was seen. A report written by the trained transformer said \"the random baseline held off the decision tree model, 0.494 to 0.524\" when the decision tree was ahead. It passed checks 1-4: right names, right numbers, right verdict phrase, but the wrong story. Change. src/llm/check.py check 5 rejects any sentence built from the wrong direction's comparison templates, a comparison with the two scores swapped, and a \"best model\" or \"baseline\" sentence carrying the other one's score. It accepts all 3,000 correct generator reports in the test (no false alarms). Effect. Fact-check pass rates from earlier llm-eval runs were measured with the weaker check and are too high. Re-run python run.py llm-eval for current figures. ## Additions outside the plan (exploratory)",
@@ -5853,7 +5905,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "change-238",
+   "id": "change-240",
    "kind": "decision",
    "title": "Change after a result: 2026-11-24: ping pong models that learn from their own games",
    "text": "Why. The user asked for the interactive part to become part of the experiment, with the models training on their own games and improving over time. Not pre-registered. README.md does not mention this, and it is reported separately from the main comparison. Its results are exploratory. Design (fixed before the first full run). Labels come from hindsight: every decision moment is labelled with where the ball actually reached that player's edge (up/down/stay, with the expert's dead zone of 0.05). No expert labels are used. Generation 0 = 300 moments from random play. Each generation = 24 games (12 vs the Expert, 12 against itself), then retraining on its own experience, with the settings each model chose in the study. Test = 16 fixed games against the Expert, 20 s each, identical serves and sensor noise every time; the metric is the return rate (balls returned / balls that reached the model's edge). Matches the user plays in the window against a learning model are added to that model's experience (logged with source \"you\", not tested). References, measured with the same test: Random Rick, the Expert, and each model as trained in the study on 4,000 expert-labelled simulated moments. Files. Progress is in models/learning/ (not in git). Each session writes results/learning_<date>.csv and a chart, never overwritten. Change during the first full run (2026-11-24). The first run kept the newest 12,000 moments, but one generation records about 19,000, so every generation replaced the whole memory and a model only knew its latest games. Stopped after generation 1 and restarted from scratch with: a random 4,000 of each generation's moments are kept, memory 20,000 (about 5 generations). This fixes the memory, not a result; the stopped run's numbers were deleted with its folder, but are quoted here: generation 0 (300 random-play moments) returned more balls than the study's expert-taught models for logistic regression (42% vs 29%), KNN (75% vs 65%) and the decision tree (54% vs 36%). The study's simulated moments evidently differ from real game situations (distribution shift); this is worth a closer look.",
@@ -5872,7 +5924,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "change-239",
+   "id": "change-241",
    "kind": "decision",
    "title": "Change after a result: 2026-11-24: tic tac toe practical, and RonGPT chat as a real language model",
    "text": "Why. The user asked for tic tac toe on the Practicals page, and for RonGPT to be \"actually a small scale LLM\" that understands words and gives a different answer every time. Until now the Ask RonGPT page returned the matching knowledge card word for word. Not pre-registered. Neither is in README.md; both are exploratory additions and change no result. Tic tac toe. Uses the study's own task and data: the models are trained (with the settings they chose in the study) on the train part of the UCI endgame boards, \"has x won?\". In the browser they also rate half-finished boards to choose a move, which they were never trained for; the page says so. Only finished boards are used to grade them. RonGPT chat (src/llm/chat.py). A second decoder-only transformer (same code as the report writer), trained from scratch on (question, card, answer) examples generated from the knowledge cards: many question phrasings (lower case, occasional typos), answers that open according to the kind of question, retell the card's sentences (sometimes a subset, sometimes with contractions) and copy every number digit by digit. Small talk and off-topic questions are included. Facts stay outside the model. The search (unchanged) chooses the card; the model reads it and writes. Rule kept from the project: every answer is fact-checked (no number or model/dataset name that is not on the card, and the answer must use the card), up to 3 attempts, otherwise the card itself is shown. The check is identical in Python and JavaScript (tests/test_chat.js, test_chat.py). Known limit. The model only saw the cards that existed when it was trained. After python run.py knowledge it should be retrained (python run.py chat); until then a new word on a card becomes <unk>, which fails the check and falls back to the card.",
@@ -5891,7 +5943,7 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "change-240",
+   "id": "change-242",
    "kind": "decision",
    "title": "Change after a result: 2026-11-25: live study page, Expert removed as a player, RonGPT chat retrained",
    "text": "Live study (docs/run.html, not pre-registered, exploratory). The classification datasets are re-run in the browser with the study's grids, seeds, budget, folds and test share (read from config.yaml by python run.py live). The six methods are reimplemented from scratch in JavaScript (Newton's method for logistic regression, brute-force KNN, CART with cost-complexity pruning, bootstrap forests, second-order boosting on 64 value bins, SMO as in libsvm). Splits are stratified like Python's but drawn by another random generator, so results are comparable within the spread, not identical. Regression and market datasets are not included. Its numbers never replace the Python results. Expert removed as a player in the ping pong game (browser, window and demo) at the user's request. Its rule still defines \"the right move\" for decision accuracy, and the learning experiment still tests against it, because that test was fixed before its first full run. RonGPT chat retrained. The first model's vocabulary lacked the space-marked form of the first word of every answer, so every answer began with <unk> and failed the fact-check (18 of 60 passed). Fixed in src/llm/chat.py; the model was made smaller (128 wide) so more training steps fit in the time limit on this laptop.",
@@ -5910,10 +5962,10 @@ var KNOWLEDGE = {
    "verified": null
   },
   {
-   "id": "change-241",
+   "id": "change-243",
    "kind": "decision",
    "title": "Change after a result: 2026-11-25 (later): The Program, and a stricter RonGPT fact-check",
-   "text": "The Program. At the user's request the Expert is back as a player, shown everywhere as \"The Program\" (internal key still expert, so the learning experiment is unchanged). The Practicals pages explain that it is hand-written rules, not machine learning: the older way of making game AI, often better for games with exact rules, but perfect and so not much fun to play. In tic tac toe the perfect minimax player is renamed The Program as well. RonGPT chat, code. (1) No-repeat 3-gram blocking while sampling (Python and browser). (2) A fifth fact-check rule: at least 80% of an answer's three-piece phrases must come from the card or from RonGPT's fixed phrases (two \"join\" phrases per sentence allowed). The old rules let fluent-looking nonsense stitched from real fragments pass. All generated training answers pass it. (3) Training saves a resumable state (python run.py chat --resume). RonGPT chat, model. The retraining run was stopped by the system at low memory. The exported model is its best checkpoint (step 500 of 4,000, validation loss 0.57): small talk and short cards work, long cards often fall back to the card text. It needs a full run to improve. ## 2026-11-25 (evening): RonGPT learns basic English What: new src/llm/english.py: about 900 A2-level words (all get their own token), families of words that mean the same (\"best\" = \"strongest\" = \"number one\"), everyday wrappers (\"sorry, quick question: ...\"), everyday-life questions it must refuse, and more small talk (confused, \"what can you do\", \"are you a robot\", rude). Why: questions were built from ~40 templates, so everyday wordings reached the model as <unk>. A model only understands words it has seen used in context; this gives it that context. Search page: wrapper words are ignored and the plain-English families are read in docs/rongpt.js, so \"how come you used seeds?\" finds the same card as \"why seeds?\". Cost: about 15,000 training examples instead of ~9,000; the model must be retrained (python run.py chat) for the change to show on the page.",
+   "text": "The Program. At the user's request the Expert is back as a player, shown everywhere as \"The Program\" (internal key still expert, so the learning experiment is unchanged). The Practicals pages explain that it is hand-written rules, not machine learning: the older way of making game AI, often better for games with exact rules, but perfect and so not much fun to play. In tic tac toe the perfect minimax player is renamed The Program as well. RonGPT chat, code. (1) No-repeat 3-gram blocking while sampling (Python and browser). (2) A fifth fact-check rule: at least 80% of an answer's three-piece phrases must come from the card or from RonGPT's fixed phrases (two \"join\" phrases per sentence allowed). The old rules let fluent-looking nonsense stitched from real fragments pass. All generated training answers pass it. (3) Training saves a resumable state (python run.py chat --resume). RonGPT chat, model. The retraining run was stopped by the system at low memory. The exported model is its best checkpoint (step 500 of 4,000, validation loss 0.57): small talk and short cards work, long cards often fall back to the card text. It needs a full run to improve. ## 2026-11-25 (evening): RonGPT learns basic English What: new src/llm/english.py: about 900 A2-level words (all get their own token), families of words that mean the same (\"best\" = \"strongest\" = \"number one\"), everyday wrappers (\"sorry, quick question: ...\"), everyday-life questions it must refuse, and more small talk (confused, \"what can you do\", \"are you a robot\", rude). Why: questions were built from ~40 templates, so everyday wordings reached the model as <unk>. A model only understands words it has seen used in context; this gives it that context. Search page: wrapper words are ignored and the plain-English families are read in docs/rongpt.js, so \"how come you used seeds?\" finds the same card as \"why seeds?\". Cost: about 15,000 training examples instead of ~9,000; the model must be retrained (python run.py chat) for the change to show on the page. ## 2026-11-29: Report-writing model removed; Start.bat and a Control panel Removed (user's request): the transformer that wrote the dashboard reports (llm-data, llm-train, llm-eval, llm-sample, src/llm/generator|tokenizer|evaluate|check.py, docs/LLM.md, demos/rongpt_write.py, the RonGPT tab in Practicals, the token-by-token section of How it works). Dashboard reports are the number-verified templates, which were already the fallback, so no reported number changes. RonGPT chat (Ask RonGPT) stays. Added: Start.bat, app.py and docs/control.html. The app serves the website on this computer only, and the Control panel runs a fixed list of run.py steps with buttons. Methodology unchanged. ## 2026-11-29 (later): One dark theme; Streamlit app dropped Every page now uses the dark \"instrument console\" look of the live run; charts and method pictures are redrawn dark. Presentation only. The Streamlit app was removed: it could not show the live, animated model views the website already has. The shareable version is the website in docs/ on GitHub Pages. ## 2026-11-29 (evening): Three looks, one per kind of page Reading pages (results, how it works, Ask RonGPT): a light \"lab notebook\", serif text, rules instead of boxes; charts and method pictures redrawn to match. Pages where something runs (control panel, practicals, live run): the dark console. The two game practicals: the console with a brighter scoreboard. Presentation only.",
    "keywords": [
     "after seeing",
     "change",
@@ -6619,7 +6671,7 @@ var KNOWLEDGE = {
    "id": "rongpt-who",
    "kind": "rongpt",
    "title": "Who is RonGPT?",
-   "text": "I am RonGPT, the question-answering part of this study. I answer from a knowledge base that holds every score, setting, decision and explanation of the experiment. A search finds the record that fits your question, and my own small language model, trained from scratch on this computer, reads it and writes the answer word by word, so it is a little different each time. Every number I state is checked against the record. No outside AI service or API key is involved.",
+   "text": "I am RonGPT, the question-answering part of this study. I answer from a knowledge base that holds every score, setting, decision and explanation of the experiment. You pick a question, the record that answers it is looked up, and my own small language model, trained from scratch on this computer, reads it and writes the answer word by word, so it is a little different each time. Every number I state is checked against the record. No outside AI service or API key is involved.",
    "keywords": [
     "about you",
     "assistant",
@@ -6867,6 +6919,868 @@ var KNOWLEDGE = {
     "expert": "100.0"
    },
    "verified": true
+  },
+  {
+   "id": "build-overview",
+   "kind": "build",
+   "title": "How the project was built",
+   "text": "The study is written in Python. scikit-learn provides six of the methods and XGBoost the gradient boosting; pandas, NumPy and SciPy do the data handling and the statistics. One entry point, run.py, runs every step, and every setting lives in one file, config.yaml. Each run saves a new results file named with its date and time, so no result is ever overwritten.",
+   "keywords": [
+    "build",
+    "built",
+    "code",
+    "libraries",
+    "made",
+    "python",
+    "stack",
+    "technology",
+    "tools"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-plan",
+   "kind": "build",
+   "title": "Planning before coding",
+   "text": "The plan and its rules were written in the README before any code or results existed: the same tuning budget for every method, walk-forward splits for markets, costs included, and a statistical test before any claim. Every later judgment call is logged in DECISIONS.md, and changes made after seeing a result are marked as such.",
+   "keywords": [
+    "decisions",
+    "honest",
+    "plan",
+    "planning",
+    "pre-registered",
+    "rules"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-order",
+   "kind": "build",
+   "title": "The order it was built in",
+   "text": "First the project setup and the medical datasets, then the day-to-day and game datasets, then the markets. After that came the statistics and charts, then the results website. RonGPT, the hands-on practicals, the live run in the browser, the control panel and the hosting were added on top of the finished study.",
+   "keywords": [
+    "first",
+    "history",
+    "order",
+    "phases",
+    "steps",
+    "timeline"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-website",
+   "kind": "build",
+   "title": "How the website works",
+   "text": "The website is plain HTML, CSS and JavaScript, with no framework and no server. The trained models are exported from Python as numbers (coefficients, trees, support vectors) into data files, and the browser rebuilds the very same predictions from them. Tests check that the browser gives the same answers as Python before anything is published.",
+   "keywords": [
+    "browser",
+    "frontend",
+    "html",
+    "javascript",
+    "pages",
+    "web",
+    "website"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-live",
+   "kind": "build",
+   "title": "How the live run was built",
+   "text": "For the live run page, the six classification methods were written again from scratch in JavaScript, with no libraries, following the scikit-learn and XGBoost definitions. Each method runs in its own Web Worker, a separate CPU thread, so all of them train at the same time while the page draws what happens inside.",
+   "keywords": [
+    "from scratch",
+    "javascript",
+    "live run",
+    "threads",
+    "web workers"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-rongpt",
+   "kind": "build",
+   "title": "How RonGPT was built",
+   "text": "Python turns the finished study into a few hundred fact cards, each tied to the questions it answers. RonGPT itself is a small transformer, the architecture behind GPT, written and trained from scratch with PyTorch on a laptop CPU, with no pretrained weights. Its weights are exported to the browser, which runs the same arithmetic in JavaScript. A fact-check compares every answer with its card.",
+   "keywords": [
+    "from scratch",
+    "language model",
+    "llm",
+    "pytorch",
+    "rongpt",
+    "trained",
+    "transformer"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-tests",
+   "kind": "build",
+   "title": "How the code is tested",
+   "text": "Python tests (pytest) check the loaders, models, statistics, reports and RonGPT. Node scripts check that every model in the browser gives the same answer as in Python. A quick mode with a much smaller tuning budget checks that a whole run works in minutes; its results are marked and never reported.",
+   "keywords": [
+    "bugs",
+    "checks",
+    "pytest",
+    "quality",
+    "testing",
+    "tests"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-pingpong",
+   "kind": "build",
+   "title": "How the ping pong game was built",
+   "text": "Ping pong is simulated in Python: thousands of game moments, each labelled with the move a hand-written program (The Program) would make. The models learn that move from the moments, and the same models then play the game, both in a desktop window and in the browser. They can also keep learning from their own games.",
+   "keywords": [
+    "game",
+    "how it was made",
+    "ping pong",
+    "pong",
+    "simulation"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-app",
+   "kind": "build",
+   "title": "Running it without commands",
+   "text": "Start.bat sets everything up on the first start and opens a control panel in the browser. Each button runs one fixed step of run.py on the laptop, so the whole study can be run without typing commands.",
+   "keywords": [
+    "app",
+    "buttons",
+    "control panel",
+    "no commands",
+    "start.bat"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-hosting",
+   "kind": "build",
+   "title": "How the site is hosted, and why it is safe",
+   "text": "The website is hosted as static files on Netlify. There is no backend, no account and no API key anywhere, and the models run inside each visitor's own browser, so there is nothing to break into and nothing that costs money to use. Security headers stop other sites from embedding it and block scripts from anywhere else.",
+   "keywords": [
+    "api",
+    "deploy",
+    "hosting",
+    "netlify",
+    "online",
+    "safe",
+    "security"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-design",
+   "kind": "build",
+   "title": "The design of the pages",
+   "text": "Pages you read (results, how it works, Ask RonGPT) look like a lab notebook: light paper, serif text, rules instead of boxes. Pages where something runs (the live run, the practicals, the control panel) look like a dark instrument console. The two games get a brighter arcade version of the console.",
+   "keywords": [
+    "colours",
+    "design",
+    "look",
+    "style",
+    "theme"
+   ],
+   "facts": {},
+   "verified": true
+  },
+  {
+   "id": "build-hard",
+   "kind": "build",
+   "title": "What was hardest",
+   "text": "The laptop is slow, so full runs take hours and next-day market data had to start later than long-term data. Keeping the browser's answers exactly equal to Python's needed careful tests. RonGPT is small enough to train on a laptop, which limits its English, so the facts are kept outside the model and checked.",
+   "keywords": [
+    "challenges",
+    "difficult",
+    "hardest",
+    "lessons",
+    "limits",
+    "problems"
+   ],
+   "facts": {},
+   "verified": true
+  }
+ ],
+ "questions": [
+  {
+   "group": "How it was built",
+   "questions": [
+    {
+     "q": "How was the project built?",
+     "card": "build-overview"
+    },
+    {
+     "q": "Was it planned before coding?",
+     "card": "build-plan"
+    },
+    {
+     "q": "In what order was it built?",
+     "card": "build-order"
+    },
+    {
+     "q": "How does the website work?",
+     "card": "build-website"
+    },
+    {
+     "q": "How was the live run built?",
+     "card": "build-live"
+    },
+    {
+     "q": "How was RonGPT built?",
+     "card": "build-rongpt"
+    },
+    {
+     "q": "How is the code tested?",
+     "card": "build-tests"
+    },
+    {
+     "q": "How was the ping pong game made?",
+     "card": "build-pingpong"
+    },
+    {
+     "q": "Can it be run without commands?",
+     "card": "build-app"
+    },
+    {
+     "q": "Where is it hosted, and is it safe?",
+     "card": "build-hosting"
+    },
+    {
+     "q": "Why do the pages look different?",
+     "card": "build-design"
+    },
+    {
+     "q": "What was hardest?",
+     "card": "build-hard"
+    }
+   ]
+  },
+  {
+   "group": "The experiment",
+   "questions": [
+    {
+     "q": "How was the experiment conducted?",
+     "card": "setup-protocol"
+    },
+    {
+     "q": "How were the models compared?",
+     "card": "setup-comparison"
+    },
+    {
+     "q": "Which methods are compared?",
+     "card": "setup-models"
+    },
+    {
+     "q": "Which datasets are used?",
+     "card": "setup-domains"
+    },
+    {
+     "q": "How is the data split?",
+     "card": "setup-splits"
+    },
+    {
+     "q": "Did every method get the same chance?",
+     "card": "setup-budget"
+    },
+    {
+     "q": "How many times was each test repeated?",
+     "card": "setup-seeds"
+    },
+    {
+     "q": "What are the baselines?",
+     "card": "setup-baselines"
+    },
+    {
+     "q": "When is a result called significant?",
+     "card": "setup-alpha"
+    },
+    {
+     "q": "How is market data handled?",
+     "card": "setup-markets"
+    },
+    {
+     "q": "How was data leakage checked?",
+     "card": "leakage"
+    },
+    {
+     "q": "What rules were fixed before starting?",
+     "card": "rules"
+    }
+   ]
+  },
+  {
+   "group": "Results",
+   "questions": [
+    {
+     "q": "Do the methods really differ?",
+     "card": "overall-friedman"
+    },
+    {
+     "q": "What is the ranking of the methods?",
+     "card": "overall-ranking"
+    },
+    {
+     "q": "How did the medical diagnosis domain go?",
+     "card": "domain-medical"
+    },
+    {
+     "q": "How did the games domain go?",
+     "card": "domain-games"
+    },
+    {
+     "q": "Which method won on heart disease?",
+     "card": "result-heart_disease"
+    },
+    {
+     "q": "Which method won on breast cancer?",
+     "card": "result-breast_cancer"
+    },
+    {
+     "q": "Which method won on diabetes?",
+     "card": "result-diabetes"
+    },
+    {
+     "q": "Which method won on tic tac toe?",
+     "card": "result-tic_tac_toe"
+    },
+    {
+     "q": "Which method won on pingpong mechanics?",
+     "card": "result-pingpong_mechanics"
+    },
+    {
+     "q": "Which method won on pingpong strategy?",
+     "card": "result-pingpong_strategy"
+    },
+    {
+     "q": "Which method won on Logistic regression?",
+     "card": "learning-logistic_regression"
+    },
+    {
+     "q": "Which method won on K-nearest neighbours?",
+     "card": "learning-knn"
+    },
+    {
+     "q": "Which method won on Support vector machine?",
+     "card": "learning-svm"
+    },
+    {
+     "q": "Which method won on Decision tree?",
+     "card": "learning-decision_tree"
+    },
+    {
+     "q": "Which method won on Random forest?",
+     "card": "learning-random_forest"
+    },
+    {
+     "q": "Which method won on Gradient boosting?",
+     "card": "learning-gradient_boosting"
+    },
+    {
+     "q": "Which method won on where they stand?",
+     "card": "learning-overall"
+    },
+    {
+     "q": "How good is Support vector machine overall?",
+     "card": "overall-svm"
+    },
+    {
+     "q": "How good is Gradient boosting overall?",
+     "card": "overall-gradient_boosting"
+    },
+    {
+     "q": "How good is Random forest overall?",
+     "card": "overall-random_forest"
+    },
+    {
+     "q": "How good is Linear regression overall?",
+     "card": "overall-linear_regression"
+    },
+    {
+     "q": "How good is Logistic regression overall?",
+     "card": "overall-logistic_regression"
+    },
+    {
+     "q": "How good is K-nearest neighbours overall?",
+     "card": "overall-knn"
+    },
+    {
+     "q": "How good is Decision tree overall?",
+     "card": "overall-decision_tree"
+    }
+   ]
+  },
+  {
+   "group": "Head to head",
+   "questions": [
+    {
+     "q": "Which is better: support vector machine or gradient boosting?",
+     "card": "pair-svm-gradient_boosting"
+    },
+    {
+     "q": "Which is better: support vector machine or random forest?",
+     "card": "pair-svm-random_forest"
+    },
+    {
+     "q": "Which is better: support vector machine or linear / logistic regression?",
+     "card": "pair-svm-linear_model"
+    },
+    {
+     "q": "Which is better: support vector machine or K-nearest neighbours?",
+     "card": "pair-svm-knn"
+    },
+    {
+     "q": "Which is better: support vector machine or decision tree?",
+     "card": "pair-svm-decision_tree"
+    },
+    {
+     "q": "Which is better: gradient boosting or random forest?",
+     "card": "pair-gradient_boosting-random_forest"
+    },
+    {
+     "q": "Which is better: gradient boosting or linear / logistic regression?",
+     "card": "pair-gradient_boosting-linear_model"
+    },
+    {
+     "q": "Which is better: gradient boosting or K-nearest neighbours?",
+     "card": "pair-gradient_boosting-knn"
+    },
+    {
+     "q": "Which is better: gradient boosting or decision tree?",
+     "card": "pair-gradient_boosting-decision_tree"
+    },
+    {
+     "q": "Which is better: random forest or linear / logistic regression?",
+     "card": "pair-random_forest-linear_model"
+    },
+    {
+     "q": "Which is better: random forest or K-nearest neighbours?",
+     "card": "pair-random_forest-knn"
+    },
+    {
+     "q": "Which is better: random forest or decision tree?",
+     "card": "pair-random_forest-decision_tree"
+    },
+    {
+     "q": "Which is better: linear / logistic regression or K-nearest neighbours?",
+     "card": "pair-linear_model-knn"
+    },
+    {
+     "q": "Which is better: linear / logistic regression or decision tree?",
+     "card": "pair-linear_model-decision_tree"
+    },
+    {
+     "q": "Which is better: K-nearest neighbours or decision tree?",
+     "card": "pair-knn-decision_tree"
+    }
+   ]
+  },
+  {
+   "group": "The methods",
+   "questions": [
+    {
+     "q": "How does linear regression work?",
+     "card": "method-linear_regression"
+    },
+    {
+     "q": "What are the strengths and weaknesses of linear regression?",
+     "card": "method-linear_regression-pros"
+    },
+    {
+     "q": "What is tuned in linear regression?",
+     "card": "method-linear_regression-tuning"
+    },
+    {
+     "q": "How does logistic regression work?",
+     "card": "method-logistic_regression"
+    },
+    {
+     "q": "What are the strengths and weaknesses of logistic regression?",
+     "card": "method-logistic_regression-pros"
+    },
+    {
+     "q": "What is tuned in logistic regression?",
+     "card": "method-logistic_regression-tuning"
+    },
+    {
+     "q": "How does k-nearest neighbours work?",
+     "card": "method-knn"
+    },
+    {
+     "q": "What are the strengths and weaknesses of k-nearest neighbours?",
+     "card": "method-knn-pros"
+    },
+    {
+     "q": "What is tuned in k-nearest neighbours?",
+     "card": "method-knn-tuning"
+    },
+    {
+     "q": "How does Support vector machine work?",
+     "card": "method-svm"
+    },
+    {
+     "q": "What are the strengths and weaknesses of Support vector machine?",
+     "card": "method-svm-pros"
+    },
+    {
+     "q": "What is tuned in Support vector machine?",
+     "card": "method-svm-tuning"
+    },
+    {
+     "q": "How does decision tree work?",
+     "card": "method-decision_tree"
+    },
+    {
+     "q": "What are the strengths and weaknesses of decision tree?",
+     "card": "method-decision_tree-pros"
+    },
+    {
+     "q": "What is tuned in decision tree?",
+     "card": "method-decision_tree-tuning"
+    },
+    {
+     "q": "How does random forest work?",
+     "card": "method-random_forest"
+    },
+    {
+     "q": "What are the strengths and weaknesses of random forest?",
+     "card": "method-random_forest-pros"
+    },
+    {
+     "q": "What is tuned in random forest?",
+     "card": "method-random_forest-tuning"
+    },
+    {
+     "q": "How does gradient boosting work?",
+     "card": "method-gradient_boosting"
+    },
+    {
+     "q": "What are the strengths and weaknesses of gradient boosting?",
+     "card": "method-gradient_boosting-pros"
+    },
+    {
+     "q": "What is tuned in gradient boosting?",
+     "card": "method-gradient_boosting-tuning"
+    }
+   ]
+  },
+  {
+   "group": "Ideas explained",
+   "questions": [
+    {
+     "q": "What does \"baseline\" mean?",
+     "card": "concept-baseline"
+    },
+    {
+     "q": "What does \"majority baseline\" mean?",
+     "card": "concept-majority-baseline"
+    },
+    {
+     "q": "What does \"same-as-yesterday baseline\" mean?",
+     "card": "concept-same-as-yesterday-baseline"
+    },
+    {
+     "q": "What does \"random baseline\" mean?",
+     "card": "concept-random-baseline"
+    },
+    {
+     "q": "What does \"train/test split\" mean?",
+     "card": "concept-train-test-split"
+    },
+    {
+     "q": "What does \"cross-validation\" mean?",
+     "card": "concept-cross-validation"
+    },
+    {
+     "q": "What does \"hyperparameter\" mean?",
+     "card": "concept-hyperparameter"
+    },
+    {
+     "q": "What does \"tuning budget\" mean?",
+     "card": "concept-tuning-budget"
+    },
+    {
+     "q": "What does \"seed\" mean?",
+     "card": "concept-seed"
+    },
+    {
+     "q": "What does \"standard deviation\" mean?",
+     "card": "concept-standard-deviation"
+    },
+    {
+     "q": "What does \"walk-forward\" mean?",
+     "card": "concept-walk-forward"
+    },
+    {
+     "q": "What does \"data leakage\" mean?",
+     "card": "concept-data-leakage"
+    },
+    {
+     "q": "What does \"overfitting\" mean?",
+     "card": "concept-overfitting"
+    },
+    {
+     "q": "What does \"scaling\" mean?",
+     "card": "concept-scaling"
+    },
+    {
+     "q": "What does \"pipeline\" mean?",
+     "card": "concept-pipeline"
+    },
+    {
+     "q": "What does \"accuracy\" mean?",
+     "card": "concept-accuracy"
+    },
+    {
+     "q": "What does \"recall\" mean?",
+     "card": "concept-recall"
+    },
+    {
+     "q": "What does \"roc-auc\" mean?",
+     "card": "concept-roc-auc"
+    },
+    {
+     "q": "What does \"F1\" mean?",
+     "card": "concept-f1"
+    },
+    {
+     "q": "What does \"rmse\" mean?",
+     "card": "concept-rmse"
+    },
+    {
+     "q": "What does \"net return\" mean?",
+     "card": "concept-net-return"
+    },
+    {
+     "q": "What does \"friedman test\" mean?",
+     "card": "concept-friedman-test"
+    },
+    {
+     "q": "What does \"nemenyi test\" mean?",
+     "card": "concept-nemenyi-test"
+    },
+    {
+     "q": "What does \"critical difference\" mean?",
+     "card": "concept-critical-difference"
+    },
+    {
+     "q": "What does \"average rank\" mean?",
+     "card": "concept-average-rank"
+    },
+    {
+     "q": "What does \"statistical significance\" mean?",
+     "card": "concept-statistical-significance"
+    },
+    {
+     "q": "What does \"corrected t-test\" mean?",
+     "card": "concept-corrected-t-test"
+    },
+    {
+     "q": "What does \"holm correction\" mean?",
+     "card": "concept-holm-correction"
+    },
+    {
+     "q": "What does \"non-overlapping windows\" mean?",
+     "card": "concept-non-overlapping-windows"
+    },
+    {
+     "q": "What does \"pre-registration\" mean?",
+     "card": "concept-pre-registration"
+    },
+    {
+     "q": "What does \"learning from their own games: how it works\" mean?",
+     "card": "learning-how"
+    }
+   ]
+  },
+  {
+   "group": "The datasets",
+   "questions": [
+    {
+     "q": "What is the heart disease data?",
+     "card": "dataset-heart_disease"
+    },
+    {
+     "q": "What is the breast cancer data?",
+     "card": "dataset-breast_cancer"
+    },
+    {
+     "q": "What is the diabetes data?",
+     "card": "dataset-diabetes"
+    },
+    {
+     "q": "What is the house prices data?",
+     "card": "dataset-house_prices"
+    },
+    {
+     "q": "What is the bike share data?",
+     "card": "dataset-bike_share"
+    },
+    {
+     "q": "What is the spam data?",
+     "card": "dataset-spam"
+    },
+    {
+     "q": "What is the tic tac toe data?",
+     "card": "dataset-tic_tac_toe"
+    },
+    {
+     "q": "What is the pingpong mechanics data?",
+     "card": "dataset-pingpong_mechanics"
+    },
+    {
+     "q": "What is the pingpong strategy data?",
+     "card": "dataset-pingpong_strategy"
+    },
+    {
+     "q": "What is the long 3m data?",
+     "card": "dataset-long_3m"
+    },
+    {
+     "q": "What is the long 6m data?",
+     "card": "dataset-long_6m"
+    },
+    {
+     "q": "What is the long 12m data?",
+     "card": "dataset-long_12m"
+    }
+   ]
+  },
+  {
+   "group": "Decisions and why",
+   "questions": [
+    {
+     "q": "Why? \"Same as yesterday\" is reported as n/a on datasets with no time order (medical, spam,...",
+     "card": "decision-1"
+    },
+    {
+     "q": "Why? \"Linear regression\" is Ridge regression with the penalty strength tuned; the smallest...",
+     "card": "decision-2"
+    },
+    {
+     "q": "Why? \"Random guess\" is a fair coin over the classes (classification) or a randomly drawn...",
+     "card": "decision-3"
+    },
+    {
+     "q": "Why? Features are scaled for KNN, SVM, logistic and linear regression; not for tree models",
+     "card": "decision-4"
+    },
+    {
+     "q": "Why? House prices use a fixed random subset of 4,000 of the 20,640 rows (max_rows in...",
+     "card": "decision-5"
+    },
+    {
+     "q": "Why? Bike share uses the walk-forward split, and models receive yesterday's and last week's...",
+     "card": "decision-6"
+    },
+    {
+     "q": "Why? Gradient boosting is XGBoost",
+     "card": "decision-7"
+    },
+    {
+     "q": "Why? SVM training stops after 20,000 solver iterations (limits.svm_max_iter)",
+     "card": "decision-8"
+    },
+    {
+     "q": "Why? Long-term market data pools all six tickers per horizon (3, 6, 12 months)",
+     "card": "decision-9"
+    },
+    {
+     "q": "Why? Market strategy for the after-cost metric: hold the asset when the model says \"up\",...",
+     "card": "decision-10"
+    },
+    {
+     "q": "Why? Default tickers: AAPL, MSFT, JPM, EURUSD, GBPUSD, USDJPY, from 2004 to 2025",
+     "card": "decision-11"
+    },
+    {
+     "q": "Why? Next-day market data starts in 2016 (long-term data in 2004)",
+     "card": "decision-12"
+    },
+    {
+     "q": "Why? Inside tuning, a hyperparameter setting that cannot run on a small fold (for example...",
+     "card": "decision-13"
+    },
+    {
+     "q": "Why? A language-model report is shown only if it passes a fact-check of numbers, model and...",
+     "card": "decision-16"
+    },
+    {
+     "q": "Why? Added a score out of 100 per method (python run.py score), next to the Friedman...",
+     "card": "decision-17"
+    },
+    {
+     "q": "Why? Ping pong arena (python run.py arena) and a playable window (python run.py play)",
+     "card": "decision-18"
+    },
+    {
+     "q": "Why? Practicals page (python run.py practicals): the trained models also run in the browser",
+     "card": "decision-19"
+    },
+    {
+     "q": "Why? What was seen",
+     "card": "change-237"
+    },
+    {
+     "q": "Why? A bot used to call predict_proba (for the confidence bars) and then predict (for the...",
+     "card": "change-238"
+    },
+    {
+     "q": "Why? Why",
+     "card": "change-240"
+    },
+    {
+     "q": "Why? Why",
+     "card": "change-241"
+    },
+    {
+     "q": "Why? Live study (docs/run.html, not pre-registered, exploratory)",
+     "card": "change-242"
+    },
+    {
+     "q": "Why? The Program",
+     "card": "change-243"
+    }
+   ]
+  },
+  {
+   "group": "Ping pong learning",
+   "questions": [
+    {
+     "q": "How do the models learn from their own games?",
+     "card": "learning-how"
+    },
+    {
+     "q": "Where do the learning models stand now?",
+     "card": "learning-overall"
+    }
+   ]
+  },
+  {
+   "group": "About RonGPT",
+   "questions": [
+    {
+     "q": "Who are you?",
+     "card": "rongpt-who"
+    },
+    {
+     "q": "What can't you do?",
+     "card": "rongpt-limits"
+    }
+   ]
   }
  ]
 };

@@ -192,3 +192,12 @@ README rule.
   boxes; charts and method pictures redrawn to match. Pages where something runs (control panel,
   practicals, live run): the dark console. The two game practicals: the console with a brighter scoreboard.
   Presentation only.
+
+## 2026-11-30: Ask RonGPT answers only listed questions
+
+- The free-text box is gone. The page lists every question RonGPT can answer (built from the knowledge
+  cards, so each has a verified record), grouped by topic, and the visitor taps one. Twelve new cards
+  describe how the project was built. The search engine stays (tests, demos) and was improved:
+  typo correction, everyday words, two overview cards.
+- Training data for RonGPT chat widened (more phrasings, texting style, 60 examples per card). The full
+  retraining run was stopped by Windows at low memory; the previous model is still the one published.

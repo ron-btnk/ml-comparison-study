@@ -230,3 +230,17 @@ nav.tabs { font-size: 14.5px; }
 body.console { font: 14px/1.5 var(--sans); }
 body.console .card, body.console .banner { border-radius: 6px; }
 body.console code, body.console pre { font-family: var(--mono); }
+
+/* ---- Ask RonGPT: the question list ---- */
+.qlist { columns: 2 380px; column-gap: 40px; margin-top: 8px; }
+.qgroup { break-inside: avoid; margin: 0 0 14px; border-top: 1px solid var(--ink); }
+.qgroup summary { cursor: pointer; font: 600 15px var(--sans); padding: 8px 0; }
+.qgroup ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.qgroup li { border-bottom: 1px solid var(--hairline); }
+.qgroup button.q {
+  all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer;
+  padding: 7px 0; font: 15px/1.4 var(--serif); color: var(--model);
+}
+.qgroup button.q:hover { text-decoration: underline; }
+.qgroup button.q:focus-visible { outline: 2px solid var(--model); outline-offset: 2px; }
+#chat:empty { display: none; }
