@@ -1117,10 +1117,10 @@ window.STUDY = {
   }
  },
  "report": {
-  "generated": "2026-11-29 16:59",
+  "generated": "2026-11-30 17:22",
   "stats_generated": "2026-11-29 16:59",
   "overall": {
-   "text": "Across 6 datasets and 6 methods, the Friedman test gives chi-square 14.86 with p = 0.0110. The methods do differ overall (alpha 0.05). Svm has the best average rank (1.83) and decision tree the worst (5.50). The post-hoc test confirms these pairs as different: svm over decision tree.",
+   "text": "Across 6 datasets and 6 methods, the Friedman test gives chi-square 14.86 with p = 0.0110. The methods do differ overall (alpha 0.05). SVM has the best average rank (1.83) and decision tree the worst (5.50). The post-hoc test confirms these pairs as different: SVM over decision tree.",
    "verified": true
   },
   "domains": {
@@ -1149,7 +1149,7 @@ window.STUDY = {
       }
      },
      "breast_cancer": {
-      "text": "On breast cancer, the best model was svm with roc_auc 0.994 (+/- 0.005 over 5 seeds; higher is better). The best baseline, random, scored 0.530. The model's advantage is statistically significant (corrected p = 0.001).",
+      "text": "On breast cancer, the best model was SVM with roc_auc 0.994 (+/- 0.005 over 5 seeds; higher is better). The best baseline, random, scored 0.530. The model's advantage is statistically significant (corrected p = 0.001).",
       "source": "template",
       "verified": true,
       "block": {
@@ -1195,7 +1195,7 @@ window.STUDY = {
     "verified": true,
     "datasets": {
      "tic_tac_toe": {
-      "text": "On tic tac toe, the best model was svm with accuracy 0.993 (+/- 0.009 over 5 seeds; higher is better). The best baseline, majority, scored 0.651. The model's advantage is statistically significant (corrected p = 0.000).",
+      "text": "On tic tac toe, the best model was SVM with accuracy 0.993 (+/- 0.009 over 5 seeds; higher is better). The best baseline, majority, scored 0.651. The model's advantage is statistically significant (corrected p = 0.000).",
       "source": "template",
       "verified": true,
       "block": {
@@ -1215,7 +1215,7 @@ window.STUDY = {
       }
      },
      "pingpong_mechanics": {
-      "text": "On pingpong mechanics, the best model was svm with rmse 0.086 (+/- 0.007 over 5 seeds; lower is better). The best baseline, majority, scored 0.292. The model's advantage is statistically significant (corrected p = 0.000).",
+      "text": "On pingpong mechanics, the best model was SVM with rmse 0.086 (+/- 0.007 over 5 seeds; lower is better). The best baseline, majority, scored 0.292. The model's advantage is statistically significant (corrected p = 0.000).",
       "source": "template",
       "verified": true,
       "block": {
@@ -1380,7 +1380,7 @@ window.STUDY = {
  ],
  "source": {
   "stats": "stats_20261129_165907.json",
-  "report": "report_20261129_165942.md"
+  "report": "report_20261130_172233.md"
  },
  "quick": false
 };

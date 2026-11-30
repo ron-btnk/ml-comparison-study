@@ -4,13 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ML Comparison Study</title>
+  <meta name="description" content="Seven machine-learning methods compared under one pre-registered protocol, with baselines and significance tests. Interactive results.">
+  <meta property="og:title" content="ML Comparison Study">
+  <meta property="og:description" content="Seven machine-learning methods compared under one pre-registered protocol, with baselines and significance tests. Interactive results.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <h1>ML Comparison Study</h1>
-    <p class="sub">Seven classical machine-learning methods, compared fairly across medicine, markets,
-      everyday predictions and games, with simple baselines beside every result.</p>
+    <p class="lead">Which machine-learning method works best, and can the difference be trusted? Seven classical
+      methods, compared under one fixed protocol on medical, game, market and everyday data, with simple baselines
+      beside every result and a statistical test behind every claim.</p>
     <div id="banner"></div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
   </header>
@@ -26,5 +32,6 @@
   <!-- The data: written by `python run.py dashboard`. -->
   <script src="data/study-data.js"></script>
   <script src="app.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

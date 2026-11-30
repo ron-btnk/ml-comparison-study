@@ -1,4 +1,35 @@
-ML Comparison Study
+# ML Comparison Study
+
+Which machine-learning method works best, and can the difference be trusted? Seven classical methods
+(linear and logistic regression, KNN, SVM, decision tree, random forest, gradient boosting) compared under
+one protocol that was fixed before any result existed.
+
+**Live site:** https://ron-btnk-ml-study.netlify.app
+
+## Findings so far
+
+- The methods do differ: a Friedman test over the 6 finished datasets gives p = 0.011. SVM has the best
+  average rank (1.83), the decision tree the worst (5.50).
+- On all 6 datasets the best model beats the best simple baseline, and the win survives a corrected
+  significance test.
+- Medical and game results are complete. Day-to-day and market runs are pending (they take hours on a
+  laptop); their protocol is already fixed.
+
+## What is in it
+
+| Part | What it shows |
+|---|---|
+| Study pipeline (`run.py`, `mlstudy/`) | Same tuning budget for every method (20 settings, 5-fold CV), 5 seeds, walk-forward splits for time series, trading costs, leakage checks, Friedman and Nemenyi tests |
+| Practicals (`docs/practicals`) | The trained models exported from Python and re-run in the browser, tested to give identical answers |
+| Live run (`docs/run`) | Six classifiers re-implemented from scratch in JavaScript, training in parallel Web Workers |
+| RonGPT (`src/llm`) | A small transformer written and trained from scratch in PyTorch, answering fact-checked questions about the study |
+
+Built with Python, scikit-learn, XGBoost, pandas, SciPy, PyTorch, JavaScript and pytest.
+To run it: double-click `Start.bat` (Windows), or see the setup section further down.
+
+---
+
+## The original plan (unchanged)
 
 Plan written 10.11.2026, before any code or results.
 

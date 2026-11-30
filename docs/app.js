@@ -210,6 +210,45 @@ function show(id) {
   history.replaceState(null, "", "#" + tab[0]);
 }
 
+// ------------------------------------------------------------------ summary
+// The first thing a visitor reads: what was found, what was built, with what.
+// Every number comes from the statistics, so this text cannot drift from the results.
+function summary() {
+  const st = S.stats.settings, f = S.stats.overall && S.stats.overall.friedman;
+  const ranks = f ? Object.entries(f.average_ranks).sort((a, b) => a[1] - b[1]) : [];
+  const comps = Object.values(S.stats.domains).flatMap((d) => Object.values(d.datasets)).map((d) => d.comparison).filter(Boolean);
+  const won = comps.filter((c) => c.significant && c.model_is_better).length;
+  const missing = Object.keys(S.domainTitles).filter((d) => !(d in S.stats.domains));
+  const titles = Object.fromEntries((S.methods || []).map((m) => [m.name, m.title]));
+  const name = (m) => (m === "linear_model" ? "linear / logistic regression" : (titles[m] || pretty(m)).toLowerCase());
+
+  const found = h("ul", {},
+    f ? h("li", {}, `The methods do differ: a Friedman test over ${f.n_datasets} datasets gives p = ${f.p_value.toFixed(3)}. `,
+      `${cap(name(ranks[0][0]))} ranks best on average (${ranks[0][1].toFixed(2)}), ${name(ranks[ranks.length - 1][0])} worst (${ranks[ranks.length - 1][1].toFixed(2)}).`) : null,
+    h("li", {}, `On ${won} of ${comps.length} datasets the best model beats the best simple baseline, and the win survives a corrected significance test.`),
+    h("li", {}, `Every model was tuned with the same budget (${st.n_candidates} settings, cross-validated) and every result repeated over ${st.seeds.length} seeds.`),
+    missing.length ? h("li", { class: "muted-li" }, `Not published yet: ${missing.map((d) => S.domainTitles[d]).join(", ")}. ` +
+      "These runs take hours on a laptop; their protocol is fixed in advance like the rest.") : null);
+
+  const built = h("ul", {},
+    h("li", {}, h("b", {}, "A pre-registered study. "), "Rules written before any result, walk-forward splits for time series, " +
+      "trading costs, leakage checks, and no claim without a statistical test. ", h("a", { href: "how-it-works.html" }, "How it works")),
+    h("li", {}, h("b", {}, "The real models in your browser. "), "Forests, boosted trees and SVMs exported from Python and " +
+      "re-run in JavaScript, tested to give the same answers. Play ping pong against them. ", h("a", { href: "practicals.html" }, "Practicals")),
+    h("li", {}, h("b", {}, "Six learners from scratch. "), "The classifiers re-implemented in plain JavaScript, training live " +
+      "in parallel threads while you watch. ", h("a", { href: "run.html" }, "Run it live")),
+    h("li", {}, h("b", {}, "A transformer from scratch. "), "RonGPT, a small GPT-style model written and trained on a laptop, " +
+      "answering from fact-checked records. ", h("a", { href: "rongpt.html" }, "Ask RonGPT")));
+
+  document.getElementById("banner").append(h("section", { class: "summary" },
+    h("div", {}, h("h2", {}, "What I found"), found),
+    h("div", {}, h("h2", {}, "What I built"), built),
+    h("p", { class: "stack" }, h("b", {}, "Built with "), "Python, scikit-learn, XGBoost, pandas, SciPy, PyTorch, " +
+      "JavaScript (Web Workers, Canvas), pytest. Statistics computed " + S.stats.generated + "."),
+    S.quick ? h("div", { class: "banner warn" }, "These numbers come from a quick smoke test, not the full study.") : null));
+}
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 function start() {
   const tabs = document.getElementById("tabs");
   for (const [id, label] of TABS) {
@@ -221,16 +260,8 @@ function start() {
   tabs.append(h("a", { href: "practicals.html" }, "Practicals"));
   tabs.append(h("a", { href: "rongpt.html" }, "Ask RonGPT"));
   tabs.append(h("a", { href: "how-it-works.html" }, "How it works"));
-  tabs.append(h("a", { href: "control.html" }, "Control panel"));
 
-  const st = S.stats.settings;
-  const banner = document.getElementById("banner");
-  banner.append(h("div", { class: "banner" },
-    `Each model was tuned with ${st.n_candidates} hyperparameter settings chosen by cross-validation, ` +
-    `and every experiment was repeated with ${st.seeds.length} random seeds. Statistics computed ${S.stats.generated}.`));
-  const missing = Object.keys(S.domainTitles).filter((d) => !(d in S.stats.domains));
-  if (S.quick) banner.append(h("div", { class: "banner warn" }, "These numbers come from a quick smoke test with a tiny budget. They are for checking that things work, not for conclusions."));
-  if (missing.length) banner.append(h("div", { class: "banner warn" }, "No results yet for: " + missing.map((d) => S.domainTitles[d]).join(", ") + ". ", h("a", { href: "control.html" }, "Run them from the Control panel.")));
+  summary();
   document.getElementById("source").textContent = `Data: ${S.source.stats}. Report: ${S.source.report}.`;
   show(location.hash.slice(1) || "overview");
 }

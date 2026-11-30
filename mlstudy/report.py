@@ -31,9 +31,18 @@ from .results import fmt, new_run_id
 NUMBER = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?!\w)")
 
 
+# Names that are written differently in a sentence than their code name suggests.
+SAY = {"svm": "SVM", "knn": "KNN", "linear_model": "linear / logistic regression"}
+
+
 def pretty(name: str) -> str:
-    """'heart_disease' -> 'heart disease' (for use in sentences)."""
-    return name.replace("_", " ")
+    """'heart_disease' -> 'heart disease', 'svm' -> 'SVM' (for use in sentences)."""
+    return SAY.get(name, name.replace("_", " "))
+
+
+def first_upper(text: str) -> str:
+    """Capitalise the first letter only ('SVM' stays 'SVM'; str.capitalize would give 'Svm')."""
+    return text[:1].upper() + text[1:]
 
 
 # ------------------------------------------------------------------ stats blocks
@@ -141,7 +150,7 @@ def overall_report(stats: dict) -> tuple[str, dict]:
     if f["significant"]:
         sig = [p for p in f["pairs"] if p["significant"]]
         text += (f"The methods do differ overall (alpha {facts['alpha']}). "
-                 f"{pretty(ranks[0][0]).capitalize()} has the best average rank ({facts['top']}) and "
+                 f"{first_upper(pretty(ranks[0][0]))} has the best average rank ({facts['top']}) and "
                  f"{pretty(ranks[-1][0])} the worst ({facts['bottom']}). ")
         if sig:
             listed = "; ".join(f"{pretty(p['better'])} over {pretty(p['worse'])}" for p in sig)

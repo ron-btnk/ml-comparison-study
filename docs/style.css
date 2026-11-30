@@ -244,3 +244,15 @@ body.console code, body.console pre { font-family: var(--mono); }
 .qgroup button.q:hover { text-decoration: underline; }
 .qgroup button.q:focus-visible { outline: 2px solid var(--model); outline-offset: 2px; }
 #chat:empty { display: none; }
+
+/* ---- front page summary ---- */
+.lead { font-size: 19px; line-height: 1.5; color: var(--ink); max-width: 64ch; margin: 4px 0 18px; }
+.summary { display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px 44px; margin: 6px 0 4px; }
+.summary h2 { font-size: 15px; font-family: var(--sans); margin: 0 0 6px; padding-top: 10px; border-top: 1px solid var(--ink); }
+.summary ul { margin: 0; padding-left: 18px; }
+.summary li { margin: 0 0 9px; max-width: 60ch; }
+.summary li.muted-li { color: var(--muted); }
+.summary .stack { grid-column: 1 / -1; font: 13.5px var(--sans); color: var(--ink-2); max-width: none;
+  border-top: 1px solid var(--hairline); padding-top: 10px; margin: 6px 0 0; }
+@media (max-width: 820px) { .summary { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { main table { display: block; overflow-x: auto; } }
